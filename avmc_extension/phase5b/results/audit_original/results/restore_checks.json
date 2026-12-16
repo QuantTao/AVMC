@@ -1,0 +1,122 @@
+[
+  {
+    "case": "F2_A_s3047731",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59133,
+      59135
+    ],
+    "round1_prompt_sha256": "debe1ab39d8371ba",
+    "exact_delta": null
+  },
+  {
+    "case": "F2_B_s3047731",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59136,
+      59137
+    ],
+    "round1_prompt_sha256": "691e10eac28c4dce",
+    "exact_delta": null
+  },
+  {
+    "case": "F3_A_s3047731",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59144,
+      59152
+    ],
+    "round1_prompt_sha256": "224483c9443ba43a",
+    "exact_delta": 4.523614773069177
+  },
+  {
+    "case": "F3_B_s3047731",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59154,
+      59162
+    ],
+    "round1_prompt_sha256": "8a95a93b8fbd1336",
+    "exact_delta": 4.1927587233657
+  },
+  {
+    "case": "F2_A_s1872952",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59165,
+      59166
+    ],
+    "round1_prompt_sha256": "d2368fe8dec00c53",
+    "exact_delta": null
+  },
+  {
+    "case": "F2_B_s1872952",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59167,
+      59168
+    ],
+    "round1_prompt_sha256": "af234fb0e4bd2e84",
+    "exact_delta": null
+  },
+  {
+    "case": "F3_A_s1872952",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59173,
+      59180
+    ],
+    "round1_prompt_sha256": "4f0b079af2b4397f",
+    "exact_delta": 4.380745570671245
+  },
+  {
+    "case": "F3_B_s1872952",
+    "fields": 16,
+    "r1_eq_r2": 16,
+    "r1_eq_live": 16,
+    "mismatch_r1_r2": [],
+    "mismatch_live": [],
+    "pass_": true,
+    "pids": [
+      59181,
+      59182
+    ],
+    "round1_prompt_sha256": "b8a9202efd06a765",
+    "exact_delta": 4.405769180837593
+  }
+]

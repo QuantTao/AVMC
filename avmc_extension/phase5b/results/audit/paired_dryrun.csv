@@ -1,0 +1,9 @@
+case,checkpoint_copies_identical_to_original,observation_identical,payload_identical,user_message_identical,private_exact_hidden,reference_actions_hidden,api_calls_attempted,ledger_unchanged,first_observation_step,first_observation_failed_steps,observation_sha256
+F2_A_s3047731,True,True,True,True,True,True,0,True,2,[2],a48e7abb05d92d7cb9cec6e1ff1b2926e5dae09e50e49ed050dc70954fe8da74
+F2_B_s3047731,True,True,True,True,True,True,0,True,2,[2],3ccc7fd9024e71efb57a5cb41650724a7e3b69d565ebf06ac30e3189fd3093ea
+F3_A_s3047731,True,True,True,True,True,True,0,True,0,[0],18012c7defd2d52b88785b7c1f5e08536930251910a2770ed3e6007a6c9792fa
+F3_B_s3047731,True,True,True,True,True,True,0,True,0,[0],eceb5e0b014f02405d7c8dd2ef0f950019b6c17708f56760b61261d2ea4655f9
+F2_A_s1872952,True,True,True,True,True,True,0,True,2,[2],f09f24b2056445190e3232c53c0effdb601cc182b7dd20bbcfa5a3b362dae86a
+F2_B_s1872952,True,True,True,True,True,True,0,True,2,[2],da4f7d8d9fe2966ecf8cc19bd496dcb15ae0fc0c4945cc6cb1d86ea2719385f9
+F3_A_s1872952,True,True,True,True,True,True,0,True,0,[0],14761240bd56b6fc1699c36315c903eecdb8f91f25e4d1f81b357a1dab5e5a16
+F3_B_s1872952,True,True,True,True,True,True,0,True,0,[0],271882fe7172990bcd64d50010060182b1d8e8789d721277cfde6a2b5eda16b8

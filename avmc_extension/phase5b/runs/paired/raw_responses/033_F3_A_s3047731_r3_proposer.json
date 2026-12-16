@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi0iUOIBxJITsiSrtMkgHVlUSq4n",
+  "object": "chat.completion",
+  "created": 1796707596,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"Restoring the ridge was the only optimizer change. All 200 subsequent steps were accepted, with no zero-information batches. At step 100, the fresh-chain energy of -2.959 \u00b1 0.013 J agreed with the training mean of -2.965 J. The last 50 steps averaged -2.998 J.\",\n      \"evidence_against\": \"The independent estimate tested the step-100 weights, not the current step-200 weights. The training energy alone does not certify the current state.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 7.5% of proposals moved the configuration in the last 50 steps. Persistent training chains could underrepresent rare configurations.\",\n      \"evidence_against\": \"About half the chains changed per batch in that segment. The earlier fresh-chain check found 73 configurations and no frozen chains. A 65% unit-filling weight helps explain the low move rate without implying trapping.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the energy and its SE on fresh chains at the step-200 weights. Leave those weights fixed so the estimate applies to the state assessed at declaration.\"\n    }\n  ],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": null,\n    \"details\": \"No training batch will be taken. I predict a fresh-chain energy near -3.00 J for the six-site ring, within 0.10 J of the recent mean, with a finite SE and an upper two-SE limit below 0 J.\"\n  },\n  \"falsifier\": \"A fresh estimate more than 0.10 J from -2.998 J and more than three reported SEs away would challenge agreement with the training trajectory. A missing SE, nonfinite local energies, or an upper two-SE limit at or above zero would fail the proposed physical-recovery check.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"Numerical recovery is supported. Check physical recovery at the final weights before declaring it; agreement below the trial bound would not establish proximity to the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9571,
+    "completion_tokens": 759,
+    "total_tokens": 10330,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9568,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 205,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

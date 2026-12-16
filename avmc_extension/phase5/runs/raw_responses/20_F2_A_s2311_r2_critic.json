@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscpX87RETPTYuY0QozqZkB2jXhh1",
+  "object": "chat.completion",
+  "created": 1796687683,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"All 100 restarted steps were accepted, with no nonfinite energies. The final 20-step mean was \u22120.715 J, below the predicted zero threshold. The last batch was more negative than the \u22120.55 J point forecast (\u22120.771 J), but the predicted trend and stability held. Late batches averaged about five distinct configurations, consistent with the predicted concentration.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.89,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\"chains\": 512, \"sweeps\": 12, \"p_local\": 0.5},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Increase the expected number of rare defects sampled per batch and allow more moves between updates. Changing the chain count triggers re-equilibration but leaves the weights and variational family unchanged.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Test the negative training plateau at frozen step-100 weights using fresh chains. Check whether the estimate has a usable SE and remains below zero at its upper two-SE margin.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"Every batch provided update information, no update reached the cap, and the last two segment means agreed within 0.006 J. With nearly 98% unit filling, low movement alone does not establish poor mixing, but rare defects may still be undersampled. The sampling settings are in bounds; one audit and 100 training steps fit the budget without using the validation reserve. The audit tests step 100, not the state after further training; check the final weights before claiming physical recovery. Neither a negative energy nor a plateau establishes convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9699,
+    "completion_tokens": 499,
+    "total_tokens": 10198,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9696,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 46,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

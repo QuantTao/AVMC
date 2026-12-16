@@ -1,0 +1,1 @@
+{"basis":"momentum","sites":4,"particles":4,"J":1.0,"U":4.0,"steps":8,"chains":16,"sweeps":4,"thermalization":10,"lr":0.01,"shift":0.01,"width":12,"heads":2,"depth":1,"mlp":24}

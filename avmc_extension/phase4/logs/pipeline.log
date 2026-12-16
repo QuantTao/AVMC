@@ -1,0 +1,19 @@
+start Sat Nov 28 20:31:46 EST 2026
+runner check 1 Sat Nov 28 20:32:40 EST 2026
+main 0 Sat Nov 28 20:57:07 EST 2026
+env tests 1 Sat Nov 28 20:57:27 EST 2026
+ablation 0 Sat Nov 28 21:27:33 EST 2026
+tau 0 Sat Nov 28 21:27:39 EST 2026
+calibration 143 Sat Nov 28 21:29:46 EST 2026
+qualify 0 Sat Nov 28 21:39:56 EST 2026
+dryrun 0 Sat Nov 28 21:40:05 EST 2026
+done Sat Nov 28 21:40:05 EST 2026
+runner check(2) 0 Sat Nov 28 21:41:12 EST 2026
+env tests(2) 0 Sat Nov 28 21:42:16 EST 2026
+tau(2) 0 Sat Nov 28 21:42:16 EST 2026
+calibration(2) 0 Sat Nov 28 21:48:06 EST 2026
+followup done Sat Nov 28 21:48:06 EST 2026
+qualify(2) 1 Sat Nov 28 21:58:24 EST 2026
+runner check(3) 0 Sat Nov 28 21:59:16 EST 2026
+env tests(3) 0 Sat Nov 28 22:00:20 EST 2026
+qual2 done Sat Nov 28 22:00:20 EST 2026

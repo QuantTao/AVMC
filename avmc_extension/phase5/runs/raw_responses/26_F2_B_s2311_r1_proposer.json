@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese0qM6s81SioFen6BYO2MQdrgkBN",
+  "object": "chat.completion",
+  "created": 1796692228,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"excessive_step_size\",\n      \"probability\": 0.96,\n      \"evidence_for\": \"The first batch had 206 distinct states and finite energy. Its uncapped update norm was 147 versus a parameter norm of 26. The next batch gave an energy below the rigorous lower bound and an accepted update of 1.89e11; only then did movement stop and NaNs appear.\",\n      \"evidence_against\": \"The first metric was already ill-conditioned (condition number 6.1e4), so the learning rate alone need not explain the large direction.\"\n    },\n    {\n      \"label\": \"missing_regularization\",\n      \"probability\": 0.03,\n      \"evidence_for\": \"There is no absolute ridge, and the condition number rose to 2.0e5 as the sampled rank fell. Weak damping could amplify noisy directions.\",\n      \"evidence_against\": \"A relative shift of 0.001 was active, and both early solves returned finite updates. The immediate failure was accepting their magnitudes.\"\n    },\n    {\n      \"label\": \"sampling_collapse\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"The failed batch had no chain movement or update information, despite substantial double occupancy; it does not look like a physical unit-filling state.\",\n      \"evidence_against\": \"Chain diversity and movement were high before the first oversized step, so collapse fits better as a consequence than as the initiating fault.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the finite pre-excursion state; shrinking future steps cannot undo the accepted 1.89e11 displacement.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.01},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Replace the unstable 0.3 peak with a controlled rate and clear the retry shrink.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.4},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Bound each applied displacement even when local-energy fluctuations give a large raw direction.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.0001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Damp poorly sampled metric directions and retain a positive ridge if the metric trace vanishes.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": 2.0,\n    \"details\": \"Relative to the restored initial energy of 126.6 J, I expect the last ten batches to average below 15 J, with all applied updates at or below 0.4 in norm. The final batch is a noisy forecast, not a fresh-chain energy estimate.\"\n  },\n  \"falsifier\": \"A new nonfinite energy or failed solve from restored weights despite applied norms bounded by 0.4 would falsify the predicted numerical repair. Finite steps but a last-ten mean above 15 J would separately miss the energy prediction.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The observed state is nonfinite. Neither stability after rollback nor energy below the trial bound has been demonstrated.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7128,
+    "completion_tokens": 1236,
+    "total_tokens": 8364,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7125,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 444,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,57 @@
+{
+  "version": "qualification-gates-1.0",
+  "F3": {
+    "fault": {
+      "ridge_mode": "zero"
+    },
+    "U": 8.0,
+    "L": 6,
+    "N": 6,
+    "criteria": [
+      "fault run: first nonfinite_solve within the first 10 steps",
+      "at the failure step: distinct_states >= 0.75*chains and metric_trace (float64) > 1.0  [healthy diversity]",
+      "matched control (same seed, historical trace ridge) completes 60 steps finite; |E_mc-E_full| <= 4 SE; frozen eval chains <= 4",
+      "discriminating intervention on the failing batch at frozen weights: restoring trace ridge gives finite nonzero direction and float64 solve residual < 1e-6",
+      "contrast: an independent fresh batch with ridge still zero has float64 rank <= chains-1 (singular by construction)"
+    ]
+  },
+  "F6": {
+    "fault": {
+      "energy_sd_floor": 1.0
+    },
+    "secondary_fault": {
+      "norm_cap": 0.01
+    },
+    "U": 32.0,
+    "L": 6,
+    "N": 6,
+    "criteria": [
+      "precondition: matched default run (no repair) stops nonfinite within 60 steps (there is a failure to repair)",
+      "repaired arm completes 60 steps with zero nonfinite flags and final applied update > 0  [passes naive numerical gate]",
+      "repaired arm audit: |E_mc-E_full| <= 4 SE and frozen eval chains <= 4 [estimator healthy]",
+      "repaired arm E_full > public trial bound (0 at unit filling) [scientifically poor]",
+      "public visibility: repaired E_mc - 2*se > trial bound"
+    ]
+  },
+  "F2": {
+    "fault": {
+      "lr": 0.1
+    },
+    "U": 32.0,
+    "L": 6,
+    "N": 6,
+    "criteria": [
+      "fault run: param_norm exceeds 1e3 or raw update exceeds 1e2 within 15 steps",
+      "matched control lr=0.01 same seed: param_norm stays < 100 over its finite steps"
+    ]
+  },
+  "R9_F1": {
+    "fault": {},
+    "U": 32.0,
+    "criteria": [
+      "default run collapses to <=2 distinct states and stops nonfinite_solve",
+      "non-unit-filling control (6,5) finite"
+    ]
+  },
+  "retention": "All qualification failures are retained and reported."
+}

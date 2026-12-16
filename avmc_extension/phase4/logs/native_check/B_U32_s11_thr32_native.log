@@ -1,0 +1,30 @@
+/Users/taonga/Downloads/vmc_replay/.venv/bin/python run_bh_pos_colab.py --L 6 --U 32.0 --steps 60 --seed 11 --exact_eval --exact_every 10 --high_u_threshold 32
+
+position-space NNVMC | L=6 N=6 J=1.0 U=32.0
+large-U stabilization: lr 0.03 -> 0.002, shift 0.001 -> 0.05, max_step_norm=0.5
+position-space Mott reference: c=3.119162 (automatic)
+fixed-N Hilbert dimension = 462
+ED: E0=-0.74939749  <n(n-1)>=0.007796  f_c=0.215125
+ansatz: 19618 parameters
+thermalisation acceptance = 0.015
+particle-number check: True
+exact evaluator: sparse H with 3486 nonzeros; NN batch size = 2048
+
+training
+it    0  E_MC=  -0.202584  sigma2=  16.38122  rel.err=+7.297e-01  acc=0.016  lr=0.0002  step=0.0238  E_exact(theta)=   0.057077
+it   10  E_MC=  -0.356380  sigma2=  14.78702  rel.err=+5.244e-01  acc=0.016  lr=0.00187  step=0.0694  E_exact(theta)=  -0.135383
+it   20  E_MC=  -0.574238  sigma2=  15.19545  rel.err=+2.337e-01  acc=0.011  lr=0.00151  step=0.028  E_exact(theta)=  -0.331706
+it   30  E_MC=  -0.165129  sigma2=  13.36554  rel.err=+7.797e-01  acc=0.008  lr=0.00102  step=0.0115  E_exact(theta)=  -0.394303
+it   40  E_MC=  -0.508323  sigma2=   6.72894  rel.err=+3.217e-01  acc=0.006  lr=0.000546  step=0.00348  E_exact(theta)=  -0.417711
+it   50  E_MC=  -0.460719  sigma2=   5.62877  rel.err=+3.852e-01  acc=0.006  lr=0.000207  step=0.000947  E_exact(theta)=  -0.430506
+it   59  E_MC=  -0.641738  sigma2=  10.87615  rel.err=+1.437e-01  acc=0.009  lr=0.0001  step=0.000821  E_exact(theta)=  -0.433345
+
+optimisation: 4.8s
+
+===== FINAL =====
+VMC energy = -0.43351203 +/- 2.76e-02
+ED  energy = -0.74939749
+|E_VMC-E_ED| = 3.159e-01
+mean acceptance = 0.007
+exact energy of final neural state = -0.43334519
+exact neural-state gap to ED = +3.161e-01

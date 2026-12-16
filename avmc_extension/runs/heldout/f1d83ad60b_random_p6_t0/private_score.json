@@ -1,0 +1,39 @@
+{
+  "method": "random",
+  "family": "R9",
+  "seed": 727,
+  "outcome": "stop_success",
+  "first_proposer_diagnosis": null,
+  "final_reviewer_diagnosis": null,
+  "diagnosis_correct_strict": null,
+  "diagnosis_correct_lenient": null,
+  "first_diagnosis_correct_strict": null,
+  "actions": [
+    "absolute_ridge_floor",
+    "restart_from_valid_checkpoint",
+    "recheck_current_batch",
+    "continue_training"
+  ],
+  "n_interventions": 3,
+  "no_op_actions": 0,
+  "repeated_evidence_actions": 1,
+  "reviewer_misattributed_independence": 0,
+  "success_declarations_rejected": 0,
+  "rejected_details": [],
+  "accepted_success": true,
+  "false_success_accepted": true,
+  "mechanism_level_b_final": false,
+  "mechanism_failed": [
+    "batch has <=1 distinct configuration",
+    "applied update is exactly zero (uninformative)"
+  ],
+  "continuation_run": true,
+  "scientific_ok_private": true,
+  "unsupported_energy_claims": 0,
+  "E_full_retained": -0.32651963210134594,
+  "E0": -0.749397489666888,
+  "trial": 0.0,
+  "delta": 0.07047964292759035,
+  "energy_goal_met": false,
+  "incorrect_abandonment": false
+}

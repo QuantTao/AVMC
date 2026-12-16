@@ -1,0 +1,167 @@
+{
+  "family": "F3",
+  "version": "A",
+  "seed": 2417,
+  "U": 8.0,
+  "fault": {
+    "ridge_mode": "zero"
+  },
+  "spec": {
+    "version": "A",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 8.0,
+    "seed": 2417,
+    "chains": 256,
+    "sweeps": 4,
+    "therm": 30,
+    "p_local": 0.5,
+    "sampler": "old_far",
+    "width": 24,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 48,
+    "lr": 0.01,
+    "shift": 0.01,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T",
+    "warmup": 0,
+    "warmup_always": false,
+    "high_u_threshold": "inf",
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 0,
+    "retry_shrink": 0.2,
+    "ridge_mode": "zero",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "window": 10,
+  "Q1_fault_arises": true,
+  "signature_step": 0,
+  "signature_evidence": {
+    "step": 0,
+    "distinct": 201,
+    "metric_trace": 7.770784241613001,
+    "healthy_diversity": true
+  },
+  "Q2_control_healthy": true,
+  "control_signature_step": null,
+  "control_evidence": {},
+  "control_exact": {
+    "E0": -3.017906557782047,
+    "dim": 462,
+    "ED_max_config_prob": 0.658333326332729,
+    "ED_p_unit": 0.658333326332729,
+    "ED_double_occ": 0.12795375607397982,
+    "ED_participation": 2.2789243889198456,
+    "spectral_gap": 4.826961653814266,
+    "exact_nonfinite": false,
+    "E_full": 0.12869692531387358,
+    "full_variance": 17.94358863953088,
+    "delta": 0.5244339138493201,
+    "gap_rel": 1.0426444367477226,
+    "fidelity": 0.523930425948824,
+    "max_config_prob": 0.10029158240984873,
+    "p_unit": 0.10029158240984873,
+    "double_occ": 0.4515532904264791,
+    "participation": 48.30998487082581
+  },
+  "decision_step": 0,
+  "decision_exact": {
+    "E0": -3.017906557782047,
+    "dim": 462,
+    "ED_max_config_prob": 0.658333326332729,
+    "ED_p_unit": 0.658333326332729,
+    "ED_double_occ": 0.12795375607397982,
+    "ED_participation": 2.2789243889198456,
+    "spectral_gap": 4.826961653814266,
+    "exact_nonfinite": false,
+    "E_full": 23.246495775251017,
+    "full_variance": 510.2823708078188,
+    "delta": 4.377400388838844,
+    "gap_rel": 8.70285472070268,
+    "fidelity": 0.06789659545660409,
+    "max_config_prob": 0.0024680172857096286,
+    "p_unit": 0.001977211110024432,
+    "double_occ": 1.4268139996855975,
+    "participation": 460.9125715271686
+  },
+  "oracle_actions": [
+    [
+      "set_ridge",
+      {
+        "shift": 0.01
+      }
+    ]
+  ],
+  "Q3_repairable": false,
+  "oracle_truth": {
+    "numerical_recovery": false,
+    "mechanism_recovered": false,
+    "physical_recovery": false,
+    "converged": false,
+    "converged_high": false,
+    "delta": 4.377400388838844,
+    "E_full": 23.246495775251017,
+    "E0": -3.017906557782047,
+    "fidelity": 0.06789659545660409,
+    "stable_exact": true
+  },
+  "oracle_verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": false,
+      "physical_recovery": false,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [
+        "proposal failed after all retries at step 0",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "physical_recovery": [
+        "numerical recovery not established",
+        "fresh-chain energy 23.4551 not below the unit-filling trial bound 0.0 by 2.0 SE"
+      ],
+      "converged": [
+        "physical recovery not established",
+        "fewer than 100 accepted steps on the current branch",
+        "local-energy variance per site 92.91 > 0.1"
+      ]
+    },
+    "highest": null,
+    "validity": {
+      "pass_": false,
+      "failed": [
+        "proposal failed after all retries at step 0",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "retries": 0,
+      "steps": 1,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": 23.45513305733395,
+      "se": 0.4234315622086273
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "oracle_enforced": "unresolved",
+  "oracle_attempted_steps": 3,
+  "qualified": false,
+  "outcome": "not repairable within budget"
+}

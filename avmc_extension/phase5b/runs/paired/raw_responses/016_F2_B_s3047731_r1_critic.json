@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshwZqIHZEi8yMIKtdOxRhvagG4XO",
+  "object": "chat.completion",
+  "created": 1796707339,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"not_applicable\",\n  \"previous_prediction_explanation\": \"This is round 1; there is no prior prediction to test.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"excessive_step_size\",\n  \"p_diagnosis\": 0.95,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the weights from before either oversized update.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.006},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Reduce the peak learning rate from 0.3 to 0.006 and clear the retry shrink.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.5},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Bound each applied update norm at 0.5 even when the raw direction is large.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.005, \"abs_ridge\": 0.001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Damp poorly determined directions and retain positive regularization when the metric trace is small.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The first solve was finite on 206 distinct configurations, but its accepted displacement had norm 120. Movement fell afterward, and a second displacement of norm 1.67e11 preceded the NaN. Poor conditioning may have amplified the direction, but sampler freezing was not the initial failure. The checkpoint exists, all settings are in bounds, and 100 steps fit the round and run budgets. Check for finite accepted steps with applied norms at or below 0.5. A near-zero final batch energy is a less certain prediction, not evidence by itself of physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7800,
+    "completion_tokens": 570,
+    "total_tokens": 8370,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7797,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 94,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,14 @@
+{
+  "public": {
+    "evaluator_refused": "Need finite draws [independent chains, retained sweeps].",
+    "trial_upper_bound": null
+  },
+  "private": {
+    "evaluator_refused": "Need finite draws [independent chains, retained sweeps].",
+    "exact_nonfinite": true,
+    "E0": -0.749397489666888,
+    "p_unit_filling_ED": 0.9767795596834999,
+    "max_config_prob_ED": 0.9767795596834999,
+    "dim": 462
+  }
+}

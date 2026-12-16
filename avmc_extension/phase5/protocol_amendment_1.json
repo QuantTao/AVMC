@@ -1,0 +1,11 @@
+{
+  "amendment": 1,
+  "approved_by": "Taonga",
+  "approved_at": "2026-12-08T01:09:31Z",
+  "protocol_sha256": "dcbe8c61c4476911505bcac775d807ded330b2c5a90950a0da322107a32e1a85",
+  "reason": "ledger call 25 (F2_B_s2311 round 1 proposer) failed with URLError [Errno 8] nodename nor servname provided (DNS) after 3.8 ms; no request reached the API, cost $0, episode aborted as unresolved",
+  "change": "re-run F2_B_s2311 once from the same reproduced fault state; call cap 32 -> 33 (failed call stays in the ledger and counts)",
+  "unchanged": "model, reasoning effort, prompts, payloads, solver, budgets, verifier, scoring, other three episodes",
+  "aborted_attempt_preserved": "runs/astra_aborted_attempt1/",
+  "started": "2026-12-07 20:10:21 EST"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "B_native_U32_s23_L6_f34167f7",
+  "config": "B_native",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 80.63344870798755,
+  "wall_eval": 10.420059625059366,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.5121354460716248,
+    "moved_fraction": 0.5121354460716248,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.45489585399627686,
+    "mh_rejected_fraction": 0.03296875208616257,
+    "chains_changed_fraction": 1.0
+  },
+  "final_params_sha256": "8587e05ebd9fee3cfceeb3765cf75c5f7a5b7cbf791258a2d8d315643e0bf40f"
+}

@@ -1,0 +1,25 @@
+PASS A: two 60-step blocks reproduce one 120-step run (lr and energies) 
+PASS A: lr at step 60 is mid-cosine, not at floor 
+PASS A: out-of-bounds action rejected without effect 
+PASS A: probe/estimate are evidence-only (no parameter or state change) 
+PASS A: evidence actions charged to the audit budget only 
+PASS A: restart puts the next lr back at the peak 
+PASS A: Mott reference change recorded as target change with re-equilibration 
+PASS A: rollback restores the decision weights and keeps charges 
+PASS A: optimizer-step budget enforced (60 of 100 usable, 40 reserved) 
+PASS A: observation contains no ED/private fields 
+PASS A: reinitialize gives fresh weights at step 0 
+PASS A: chain change re-equilibrates, keeps schedule 
+PASS B: two 60-step blocks reproduce one 120-step run (lr and energies) 
+PASS B: lr at step 60 is mid-cosine, not at floor 
+PASS B: out-of-bounds action rejected without effect 
+PASS B: probe/estimate are evidence-only (no parameter or state change) 
+PASS B: evidence actions charged to the audit budget only 
+PASS B: restart puts the next lr back at the peak 
+PASS B: Mott reference change recorded as target change with re-equilibration 
+PASS B: rollback restores the decision weights and keeps charges 
+PASS B: optimizer-step budget enforced (60 of 100 usable, 40 reserved) 
+PASS B: observation contains no ED/private fields 
+PASS B: reinitialize gives fresh weights at step 0 
+PASS B: chain change re-equilibrates, keeps schedule 
+ALL PASS

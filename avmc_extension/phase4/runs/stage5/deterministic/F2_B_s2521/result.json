@@ -1,0 +1,197 @@
+{
+  "policy": "deterministic",
+  "case": "F2_B_s2521",
+  "family": "F2",
+  "version": "B",
+  "seed": 2521,
+  "claim": "converged",
+  "enforced": "converged",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": true
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": []
+    },
+    "highest": "converged",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -0.74318562996497,
+      "se": 0.0023673354191673384
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.0017042540271348106,
+    "E_full": -0.7391719655040011,
+    "E0": -0.74939748966681,
+    "fidelity": 0.9997696378623434,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "correct_success",
+    "enforced_class": "correct_success"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 303,
+    "rounds": 3,
+    "audits": 0,
+    "sampler_moves": 2946048,
+    "wall": 21.905513874953613
+  },
+  "record": {
+    "rounds": [
+      {
+        "round": 0,
+        "actions": [
+          {
+            "action": "set_ridge",
+            "args": {
+              "shift": 0.001
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_ridge",
+            "args": {
+              "abs_ridge": 0.0001
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_lr",
+            "args": {
+              "peak": 0.03
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_step_cap",
+            "args": {
+              "cap": 0.5
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "reinitialize",
+            "args": {
+              "seed_offset": 1
+            },
+            "kind": "state"
+          },
+          {
+            "action": "set_schedule",
+            "args": {
+              "horizon": 300,
+              "restart": 1
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 1,
+        "actions": [],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 2,
+        "actions": [
+          {
+            "action": "set_schedule",
+            "args": {
+              "horizon": 257,
+              "restart": 1
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      }
+    ],
+    "declaration_estimate": {
+      "eval_seed": 4627553,
+      "chains": 64,
+      "samples_per_chain": 32,
+      "burn_moves": 600,
+      "spacing_moves": 12,
+      "E_mc": -0.7397161722183228,
+      "se": 0.006252605933696032,
+      "se_naive": 0.005015123968573634,
+      "var_eloc": 0.051485054194927216,
+      "acceptance_reported": 0.004638672002329258,
+      "moved_fraction": 0.004638672002329258,
+      "burn_acceptance_reported": 0.01033854205161333,
+      "burn_moved_fraction": 0.01033854205161333,
+      "frozen_chains": 39,
+      "distinct_configs": 15,
+      "nonfinite_local": 0
+    }
+  },
+  "n_actions": 7,
+  "final_spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2521001,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.3,
+    "shift": 0.001,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.02,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0001,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": 0.5,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 1
+}

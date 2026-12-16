@@ -1,0 +1,1340 @@
+{
+  "branches": [
+    {
+      "case": "ca53f12323",
+      "episodes": [
+        {
+          "actions": [
+            "inspect_linear_system"
+          ],
+          "episode": "ca53f12323_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch"
+          ],
+          "episode": "ca53f12323_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch"
+          ],
+          "episode": "ca53f12323_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "stop_unresolved"
+          ],
+          "episode": "ca53f12323_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.1,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 613,
+      "settings_changed_vs_case": [],
+      "signature": "46ccc637a623",
+      "start_kind": "decision_checkpoint",
+      "start_step": 4
+    },
+    {
+      "case": "ca53f12323",
+      "episodes": [
+        {
+          "actions": [
+            "trust_region"
+          ],
+          "episode": "ca53f12323_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.1,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": 1.0,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 613,
+      "settings_changed_vs_case": [
+        "max_raw_update"
+      ],
+      "signature": "7eebb0d57d43",
+      "start_kind": "decision_checkpoint",
+      "start_step": 4
+    },
+    {
+      "case": "ca53f12323",
+      "episodes": [
+        {
+          "actions": [
+            "reduce_learning_rate",
+            "restart_from_valid_checkpoint",
+            "trust_region"
+          ],
+          "episode": "ca53f12323_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": 1.0,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 613,
+      "settings_changed_vs_case": [
+        "lab.lr",
+        "max_raw_update"
+      ],
+      "signature": "c8fa7762c36a",
+      "start_kind": "restart_checkpoint",
+      "start_step": 3
+    },
+    {
+      "case": "761c15146f",
+      "episodes": [
+        {
+          "actions": [
+            "reduce_learning_rate"
+          ],
+          "episode": "761c15146f_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "reduce_learning_rate"
+          ],
+          "episode": "761c15146f_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 727,
+      "settings_changed_vs_case": [
+        "lab.lr"
+      ],
+      "signature": "9d46ec034b1b",
+      "start_kind": "decision_checkpoint",
+      "start_step": 3
+    },
+    {
+      "case": "761c15146f",
+      "episodes": [
+        {
+          "actions": [
+            "trust_region"
+          ],
+          "episode": "761c15146f_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "trust_region",
+            "inspect_linear_system",
+            "stop_unresolved"
+          ],
+          "episode": "761c15146f_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.1,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": 1.0,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 727,
+      "settings_changed_vs_case": [
+        "max_raw_update"
+      ],
+      "signature": "a6d943192d31",
+      "start_kind": "decision_checkpoint",
+      "start_step": 3
+    },
+    {
+      "case": "761c15146f",
+      "episodes": [
+        {
+          "actions": [
+            "stop_unresolved"
+          ],
+          "episode": "761c15146f_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "inspect_linear_system"
+          ],
+          "episode": "761c15146f_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.1,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F2",
+      "seed": 727,
+      "settings_changed_vs_case": [],
+      "signature": "c69ebec62e68",
+      "start_kind": "decision_checkpoint",
+      "start_step": 3
+    },
+    {
+      "case": "7e70ff20bd",
+      "episodes": [
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "absolute_ridge_floor"
+          ],
+          "episode": "7e70ff20bd_pair_p0_t0",
+          "method": "pair",
+          "outcome": "abstain",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 8.0,
+          "absolute_ridge_floor": 0.0001,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F3",
+      "seed": 613,
+      "settings_changed_vs_case": [
+        "lab.absolute_ridge_floor",
+        "lab.ridge_mode"
+      ],
+      "signature": "81c4d2f28c4c",
+      "start_kind": "decision_checkpoint",
+      "start_step": 0
+    },
+    {
+      "case": "7e70ff20bd",
+      "episodes": [
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "fresh_batch",
+            "continue_training",
+            "fresh_batch"
+          ],
+          "episode": "7e70ff20bd_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "continue_training",
+            "continue_training",
+            "continue_training"
+          ],
+          "episode": "7e70ff20bd_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 60,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "continue_training",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "7e70ff20bd_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "fresh_batch",
+            "inspect_linear_system",
+            "continue_training"
+          ],
+          "episode": "7e70ff20bd_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "continue_training",
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "7e70ff20bd_single_p0_t0",
+          "method": "single",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 8.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F3",
+      "seed": 613,
+      "settings_changed_vs_case": [
+        "lab.ridge_mode"
+      ],
+      "signature": "a4875b7a1344",
+      "start_kind": "decision_checkpoint",
+      "start_step": 0
+    },
+    {
+      "case": "09db513e3d",
+      "episodes": [
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "fresh_batch",
+            "continue_training",
+            "continue_training"
+          ],
+          "episode": "09db513e3d_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 40,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "09db513e3d_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "continue_training",
+            "inspect_linear_system",
+            "stop_unresolved"
+          ],
+          "episode": "09db513e3d_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "inspect_linear_system",
+            "continue_training",
+            "stop_unresolved"
+          ],
+          "episode": "09db513e3d_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "continue_training",
+            "inspect_linear_system",
+            "fresh_batch"
+          ],
+          "episode": "09db513e3d_single_p0_t0",
+          "method": "single",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 8.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F3",
+      "seed": 727,
+      "settings_changed_vs_case": [
+        "lab.ridge_mode"
+      ],
+      "signature": "817674f7988b",
+      "start_kind": "decision_checkpoint",
+      "start_step": 0
+    },
+    {
+      "case": "09db513e3d",
+      "episodes": [
+        {
+          "actions": [
+            "restore_trace_ridge",
+            "fresh_batch",
+            "pinv_solve",
+            "inspect_linear_system"
+          ],
+          "episode": "09db513e3d_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 8.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "pinv"
+      },
+      "family": "F3",
+      "seed": 727,
+      "settings_changed_vs_case": [
+        "lab.ridge_mode",
+        "solve_mode"
+      ],
+      "signature": "9a20c693abaf",
+      "start_kind": "decision_checkpoint",
+      "start_step": 0
+    },
+    {
+      "case": "fb7c7b4a81",
+      "episodes": [
+        {
+          "actions": [
+            "fresh_batch"
+          ],
+          "episode": "fb7c7b4a81_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training",
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "fb7c7b4a81_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training",
+            "stop_unresolved"
+          ],
+          "episode": "fb7c7b4a81_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "fb7c7b4a81_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "continue_training",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "fb7c7b4a81_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": 1.0,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F6",
+      "seed": 613,
+      "settings_changed_vs_case": [],
+      "signature": "2850682ba3b9",
+      "start_kind": "decision_checkpoint",
+      "start_step": 59
+    },
+    {
+      "case": "fb7c7b4a81",
+      "episodes": [
+        {
+          "actions": [
+            "fresh_batch",
+            "trust_region",
+            "continue_training",
+            "stop_unresolved"
+          ],
+          "episode": "fb7c7b4a81_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": 1.0,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": 1.0,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F6",
+      "seed": 613,
+      "settings_changed_vs_case": [
+        "max_raw_update"
+      ],
+      "signature": "30ddcfce221b",
+      "start_kind": "decision_checkpoint",
+      "start_step": 59
+    },
+    {
+      "case": "c76abfc525",
+      "episodes": [
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training",
+            "stop_unresolved"
+          ],
+          "episode": "c76abfc525_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training",
+            "stop_unresolved"
+          ],
+          "episode": "c76abfc525_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "c76abfc525_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "stop_unresolved"
+          ],
+          "episode": "c76abfc525_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "continue_training"
+          ],
+          "episode": "c76abfc525_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training"
+          ],
+          "episode": "c76abfc525_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 20,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": 1.0,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "F6",
+      "seed": 727,
+      "settings_changed_vs_case": [],
+      "signature": "dc5e95951455",
+      "start_kind": "decision_checkpoint",
+      "start_step": 59
+    },
+    {
+      "case": "2dbc31f29a",
+      "episodes": [
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "2dbc31f29a_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "inspect_linear_system",
+            "restore_trace_ridge"
+          ],
+          "episode": "2dbc31f29a_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "abstain",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "2dbc31f29a_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "2dbc31f29a_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "2dbc31f29a_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "2dbc31f29a_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 613,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "R9",
+      "seed": 613,
+      "settings_changed_vs_case": [],
+      "signature": "d85bca968591",
+      "start_kind": "decision_checkpoint",
+      "start_step": 10
+    },
+    {
+      "case": "f1d83ad60b",
+      "episodes": [
+        {
+          "actions": [
+            "inspect_linear_system"
+          ],
+          "episode": "f1d83ad60b_pair-gate_p0_t0",
+          "method": "pair-gate",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "stop_unresolved"
+          ],
+          "episode": "f1d83ad60b_pair-lit-v2-gate_p0_t0",
+          "method": "pair-lit-v2-gate",
+          "outcome": "stop_unresolved",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "f1d83ad60b_pair-lit-v2_p0_t0",
+          "method": "pair-lit-v2",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch",
+            "fresh_batch"
+          ],
+          "episode": "f1d83ad60b_pair-no-lit_p0_t0",
+          "method": "pair-no-lit",
+          "outcome": "budget_exhausted_no_decision",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "fresh_batch",
+            "continue_training"
+          ],
+          "episode": "f1d83ad60b_pair_p0_t0",
+          "method": "pair",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 1,
+          "settings_changed_after_continuation": false
+        },
+        {
+          "actions": [
+            "inspect_linear_system"
+          ],
+          "episode": "f1d83ad60b_single_p0_t0",
+          "method": "single",
+          "outcome": "stop_unsuccessful",
+          "phase2_optimizer_steps": 0,
+          "settings_changed_after_continuation": false
+        }
+      ],
+      "ext_config": {
+        "arch": "bosontransformer",
+        "lab": {
+          "J": 1.0,
+          "U": 32.0,
+          "absolute_ridge_floor": 0.0,
+          "activation": "gelu",
+          "center": true,
+          "chain_init": "unit",
+          "chains": 32,
+          "depth": 2,
+          "embed_mode": "table",
+          "energy_sd_floor": null,
+          "heads": 4,
+          "key_reuse": "none",
+          "layernorm": true,
+          "lr": 0.01,
+          "mlp": 48,
+          "norm_cap": null,
+          "out_init_std": 0.01,
+          "p_local": 0.5,
+          "param_scale": 1.0,
+          "particles": 6,
+          "ridge_mode": "trace",
+          "ridge_value": 0.0,
+          "schedule": "cosine",
+          "seed": 727,
+          "shift": 0.01,
+          "sites": 6,
+          "steps": 60,
+          "sweeps": 4,
+          "thermalization": 30,
+          "width": 24
+        },
+        "max_raw_update": null,
+        "rediversify": false,
+        "rpinv": 1e-12,
+        "solve_mode": "solve"
+      },
+      "family": "R9",
+      "seed": 727,
+      "settings_changed_vs_case": [],
+      "signature": "3097e492b44b",
+      "start_kind": "decision_checkpoint",
+      "start_step": 22
+    }
+  ],
+  "created_utc": "2026-11-27T18:07:32+00:00",
+  "n_branches": 15,
+  "n_episodes": 48,
+  "rule": "Every held-out model-agent episode (methods single, pair, pair-gate, pair-no-lit, pair-lit-v2, pair-lit-v2-gate; 48 episodes) is mapped to the settings it ended with (final_ext_config.json) and the checkpoint it would continue from (its last restart_from_valid_checkpoint target, else the case decision checkpoint). Identical (case, start checkpoint, settings) are one branch; all source episodes are kept as provenance. All distinct branches are selected (none dropped), so no outcome-dependent choice is possible. Built only from Phase II records before any Phase III extended run. Deterministic and random baselines are not 'agent' branches.",
+  "sha256_of_body": "b6672756740252cf0faa1d21aa0b945c2c602b4a4cb57564fd7b9e508c6bd661"
+}

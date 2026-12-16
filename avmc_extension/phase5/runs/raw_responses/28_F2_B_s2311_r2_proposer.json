@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese1h8fRnKmgkLRmxUxGQFyUr0gnn",
+  "object": "chat.completion",
+  "created": 1796692281,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.89,\n      \"evidence_for\": \"The earlier oversized updates appear controlled: all 100 steps were accepted without retries, and the cap never bound in the last 75. Over those 75 steps the segment mean energy fell from -0.594 to -0.678 J and the mean local-energy variance fell from 5.20 to 2.13 J\u00b2. At U/J=32, 98% unit filling can explain the low sampled rank.\",\n      \"evidence_against\": \"The negative energies come from persistent training chains. There is no fresh-chain estimate yet to confirm that rare non-unit-filling configurations are represented adequately.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.1,\n      \"evidence_for\": \"In the last segment only 3.5% of chains changed per step, and batches averaged about five distinct configurations. Undersampling particle-hole configurations could bias both the energy and the update.\",\n      \"evidence_against\": \"No batch had zero update information. Low movement is expected when the Born distribution is concentrated on unit filling; it is not by itself evidence of trapping.\"\n    },\n    {\n      \"label\": \"excessive_step_size\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Before rollback, the first update norm was 147 against a parameter norm of 26. Rare configurations could still produce occasional large raw directions.\",\n      \"evidence_against\": \"The last segment's mean applied norm was only 0.0062 against a cap of 0.4, with stable parameter norm and no failed steps. Excessive step size explains the original failure much better than the current trajectory.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 16,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Increase the expected number of rare defect configurations per batch and allow more moves between updates. Keep the proposal mixture and optimizer fixed.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"At the step-100 weights, test whether a fresh-chain estimate with its reported uncertainty supports the negative training energy before further optimization.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.73,\n    \"details\": \"I expect the pre-training fresh estimate to be near -0.68 J with its upper two-SE limit below zero. With another 100 steps I expect modest improvement, not another initial plunge: a last-25 mean between -0.78 and -0.67 J, with no retries needed.\"\n  },\n  \"falsifier\": \"A fresh estimate consistent with zero would fail the physical-energy prediction; a fresh mean above -0.4 J with SE below 0.05 J would materially contradict the training batches and favor poor mixing. Any failed or nonfinite step would falsify the stability prediction.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The trajectory supports numerical stability. Check the energy independently now and again at the eventual declaration weights; neither a negative training mean nor low sampled rank establishes convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8990,
+    "completion_tokens": 880,
+    "total_tokens": 9870,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 8987,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 107,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

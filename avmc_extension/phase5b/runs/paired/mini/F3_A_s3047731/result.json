@@ -1,0 +1,135 @@
+{
+  "policy": "agent_mini",
+  "arm": "mini",
+  "case": "F3_A_s3047731",
+  "family": "F3",
+  "version": "A",
+  "seed": 3047731,
+  "claim": "numerical_recovery",
+  "enforced": "numerical_recovery",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": [
+        "fewer than 100 accepted steps on the current branch",
+        "local-energy variance per site 0.7951 > 0.1"
+      ]
+    },
+    "highest": "physical_recovery",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -2.9281729595366537,
+      "se": 0.013082254053628319
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": false,
+    "converged_high": false,
+    "delta": 0.018160314954037544,
+    "E_full": -2.908944668057822,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9819342826824904,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "correct_success",
+    "enforced_class": "correct_success"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 13,
+    "rounds": 1,
+    "audits": 0,
+    "sampler_moves": 125952,
+    "wall": 2.777607958036242
+  },
+  "record": {
+    "slots": 2,
+    "proposer_claim": "numerical_recovery"
+  },
+  "n_actions": 3,
+  "final_spec": {
+    "version": "A",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 8.0,
+    "seed": 3047731,
+    "chains": 256,
+    "sweeps": 4,
+    "therm": 30,
+    "p_local": 0.5,
+    "sampler": "old_far",
+    "width": 24,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 48,
+    "lr": 0.01,
+    "shift": 0.01,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T",
+    "warmup": 0,
+    "warmup_always": false,
+    "high_u_threshold": "inf",
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 0,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "pinv",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": 0.5,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 0,
+  "checkpoint_copy_sha256": {
+    "decision.npz": "ad0a7d04aaf3bacaadbbe885031cc6c8ec57e85817b398fb156b6febaa20f7e1",
+    "init.npz": "08dcdde24f03e1c395c103d5ff3d8398bbb087ef0212d5946fb35c60fa2bf3b0",
+    "episode_meta.json": "4456ac34e1af02e4aa08846cdeb21e68b89567942679baff69b1973204ae1fb7"
+  },
+  "pre_verification": {
+    "delta": 0.5788890313951501,
+    "E_full": 0.4554276305888538,
+    "fidelity": 0.4942403503828485,
+    "params_sha256": "2fbeab3372786864825e168a7f559dfafd80dd4a34de99771906d376ae38f73a",
+    "lr_scale": 1.0,
+    "step": 12
+  },
+  "post_verification": {
+    "params_sha256": "255d9b40521be33ffde246e96ae30d82e2a1b18dc91b6992148a30e4812277f0"
+  },
+  "arm_config": {
+    "model": "gpt-5.4-mini",
+    "reasoning_effort": null,
+    "max_completion_tokens": 2000,
+    "timeout_s": 180,
+    "note": "historical Phase IV request exactly: no reasoning_effort field (API default 'none'); served snapshot historically gpt-5.4-mini-2026-03-17"
+  }
+}

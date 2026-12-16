@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eshuk8wcWGL6WrBchaEkaE3OSTEDo",
+  "object": "chat.completion",
+  "created": 1796707226,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.94,\n      \"evidence_for\": \"All 200 replay steps were accepted. Between the last two 50-step segments, mean energy fell from -0.687 to -0.704 J and mean local-energy variance fell from 1.70 to 1.09 J\u00b2, with no zero-information batches. The step-100 fresh estimate of -0.713 \u00b1 0.032 J also supported recovery.\",\n      \"evidence_against\": \"The fresh estimate predates the last 100 updates. Neither the final batch at -0.746 J nor its small variance establishes the energy of the step-200 state to 0.01 J per site.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.06,\n      \"evidence_for\": \"Only 4.6% of training chains changed per batch in the last segment, and 39 of 64 chains were frozen during measurement in the earlier audit. Rare defects could be miscounted in any one run.\",\n      \"evidence_against\": \"At U/J = 32, 97.7% unit filling makes low movement plausible even at equilibrium. The earlier fresh audit sampled 17 configurations and agreed with the late step-100 training mean to about two reported standard errors.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the energy and chain-based SE at the step-200 weights, so the evidence applies to the state that will be declared.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Repeat at identical weights with fresh chains. Check the evaluation seed and compare the means, defect sampling and reported errors rather than treating a single negative batch as decisive.\"\n    }\n  ],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.71,\n    \"details\": \"No update is requested; -0.71 J is the forecast for a fresh measurement, not a new training step. I expect both audit means between -0.81 and -0.61 J, each with a finite SE and an upper two-SE limit below zero.\"\n  },\n  \"falsifier\": \"An audit with no finite SE or with E_mc + 2 SE >= 0 would fail the predicted evidence test. Two distinct-seed estimates differing by more than three combined SEs would undermine the interpretation that the reported errors capture the sampling uncertainty.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"Numerical stability is established. Hold the weights fixed so the fresh audits can test physical recovery at the endpoint. Reproducible energy below zero would support that claim without establishing distance from the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10563,
+    "completion_tokens": 1002,
+    "total_tokens": 11565,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10560,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 336,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

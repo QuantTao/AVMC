@@ -1,0 +1,175 @@
+{
+  "results": {
+    "A: two 60-step blocks reproduce one 120-step run (lr and energies)": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: lr at step 60 is mid-cosine, not at floor": {
+      "pass_": true,
+      "detail": "0.005250000000000001"
+    },
+    "A: out-of-bounds action rejected without effect": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: probe/estimate are evidence-only (no parameter or state change)": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: evidence actions charged to the audit budget only": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: restart puts the next lr back at the peak": {
+      "pass_": true,
+      "detail": "0.01"
+    },
+    "A: Mott reference change recorded as target change with re-equilibration": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: rollback restores the decision weights and keeps charges": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: optimizer-step budget enforced (60 of 100 usable, 40 reserved)": {
+      "pass_": true,
+      "detail": "{'steps': 0, 'attempted': 60, 'rounds': 0, 'audits': 0, 'sampler_moves': 414720, 'wall': 4.228725290973671}"
+    },
+    "A: observation contains no ED/private fields": {
+      "pass_": true,
+      "detail": "[]"
+    },
+    "A: reinitialize gives fresh weights at step 0": {
+      "pass_": true,
+      "detail": ""
+    },
+    "A: chain change re-equilibrates, keeps schedule": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: two 60-step blocks reproduce one 120-step run (lr and energies)": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: lr at step 60 is mid-cosine, not at floor": {
+      "pass_": true,
+      "detail": "0.015561905902196688"
+    },
+    "B: out-of-bounds action rejected without effect": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: probe/estimate are evidence-only (no parameter or state change)": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: evidence actions charged to the audit budget only": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: restart puts the next lr back at the peak": {
+      "pass_": true,
+      "detail": "0.03"
+    },
+    "B: Mott reference change recorded as target change with re-equilibration": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: rollback restores the decision weights and keeps charges": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: optimizer-step budget enforced (60 of 100 usable, 40 reserved)": {
+      "pass_": true,
+      "detail": "{'steps': 0, 'attempted': 60, 'rounds': 0, 'audits': 0, 'sampler_moves': 629760, 'wall': 4.5054044999415055}"
+    },
+    "B: observation contains no ED/private fields": {
+      "pass_": true,
+      "detail": "[]"
+    },
+    "B: reinitialize gives fresh weights at step 0": {
+      "pass_": true,
+      "detail": ""
+    },
+    "B: chain change re-equilibrates, keeps schedule": {
+      "pass_": true,
+      "detail": ""
+    }
+  },
+  "all_pass": true,
+  "native_capabilities": {
+    "train": {
+      "A": true,
+      "B": true
+    },
+    "set_lr": {
+      "A": true,
+      "B": true
+    },
+    "set_schedule": {
+      "A": false,
+      "B": false
+    },
+    "set_lr_floor": {
+      "A": false,
+      "B": false
+    },
+    "set_warmup": {
+      "A": false,
+      "B": true
+    },
+    "set_ridge": {
+      "A": true,
+      "B": "shift only"
+    },
+    "set_solver": {
+      "A": true,
+      "B": false
+    },
+    "set_step_cap": {
+      "A": true,
+      "B": true
+    },
+    "set_step_normalization": {
+      "A": true,
+      "B": false
+    },
+    "set_retry": {
+      "A": false,
+      "B": true
+    },
+    "set_sampling": {
+      "A": true,
+      "B": true
+    },
+    "reequilibrate": {
+      "A": false,
+      "B": false
+    },
+    "probe_batch": {
+      "A": true,
+      "B": false
+    },
+    "estimate_energy": {
+      "A": true,
+      "B": true
+    },
+    "rollback": {
+      "A": true,
+      "B": false
+    },
+    "reinitialize": {
+      "A": false,
+      "B": false
+    },
+    "set_mott_reference": {
+      "A": false,
+      "B": true
+    },
+    "declare": {
+      "A": false,
+      "B": false
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "source_paths": [
+    "phase4/src/qualify.py",
+    "phase4/src/env.py",
+    "phase4/src/policies.py",
+    "phase4/src/verifier.py",
+    "phase4/src/evaluate.py",
+    "phase4/src/solver.py",
+    "phase4/src/common.py",
+    "phase4/results/verifier_tau.json",
+    "phase4/sources/A/vmc.py",
+    "phase4/sources/A/bose_qstage.py",
+    "phase4/sources/A/bose_lattice.py",
+    "phase4/sources/B/vmc.py",
+    "phase4/sources/B/bose_qstage.py",
+    "phase4/sources/B/bose_lattice.py",
+    "phase4/sources/B/run_bh_pos_colab.py"
+  ],
+  "sha256": {
+    "phase4/src/qualify.py": "df18e5f6a024f657476da37796937bb0167620af9cd8d3244c2a1837d17cbe9f",
+    "phase4/src/env.py": "11f1ea52190b28e665b6e25a1492f00f5ff5504243060e4d1ddf55f19a48fa05",
+    "phase4/src/policies.py": "44f1d8a27a533f2ebcce6759d8dfe676232d60c3f9fbace5ed17780a7ed265e7",
+    "phase4/src/verifier.py": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "phase4/src/evaluate.py": "06097b939cad66ce220546f2a1485689a135432760f5765d1e858eba3068fa75",
+    "phase4/src/solver.py": "1e8331c5db5f7d267882570240f5ccfacfac7e1b3dbdd8dd7306802fe2adbd69",
+    "phase4/src/common.py": "89a306f5ba5707f8f85fab64f0c1d6a71a7d02b33901ecfe0ff43f7886fa25d3",
+    "phase4/results/verifier_tau.json": "a92327aca4d7a3922301d8a5a816d98d0898bdc6e1ef6514a1bf0c802a2455c7",
+    "phase4/sources/A/vmc.py": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+    "phase4/sources/A/bose_qstage.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "phase4/sources/A/bose_lattice.py": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+    "phase4/sources/B/vmc.py": "cb2da300b1082004f9515ebf18b40b0231469db5ee55082f01a88484841f4b7b",
+    "phase4/sources/B/bose_qstage.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "phase4/sources/B/bose_lattice.py": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+    "phase4/sources/B/run_bh_pos_colab.py": "60b35e6274d2e2de79d133a0e600db5db7d782257cd4d3bb13a244b9d0833c62"
+  },
+  "predicates": {
+    "Q1": {
+      "name": "fault arises",
+      "rule": "signature(family, rows, chains) over the fault history: Episode.start(0) then _train(window) (training stops at the first failed step). F3: first rejected step whose batch has distinct_states >= 0.5*chains and metric_trace > 1 (healthy diversity, so the failure is the singular solve, not sampling). F2: first step that is rejected, or has param_norm > 1e3, or raw_update_norm > 1e3.",
+      "code": "def signature(family, rows, chains):\n    \"\"\"(step or None, evidence). Public fields only.\"\"\"\n    for r in rows:\n        s = r[\"step\"]\n        if family == \"R9\" and (not r[\"accepted\"] or (r[\"zero_info\"] and r[\"distinct_states\"] <= 2)):\n            return s, dict(step=s, accepted=r[\"accepted\"], distinct=r[\"distinct_states\"], zero_info=r[\"zero_info\"])\n        if family == \"F3\" and not r[\"accepted\"]:\n            healthy = r[\"distinct_states\"] >= 0.5 * chains and isfin(r.get(\"metric_trace\")) and r[\"metric_trace\"] > 1.0\n            return (s if healthy else None), dict(step=s, distinct=r[\"distinct_states\"], metric_trace=r.get(\"metric_trace\"),\n                                                  healthy_diversity=healthy)\n        if family == \"F2\" and (not r[\"accepted\"] or (isfin(r.get(\"param_norm\")) and r[\"param_norm\"] > 1e3)\n                               or (isfin(r.get(\"raw_update_norm\")) and r[\"raw_update_norm\"] > 1e3)):\n            return s, dict(step=s, accepted=r[\"accepted\"], param_norm=r.get(\"param_norm\"), raw=r.get(\"raw_update_norm\"))\n    return None, {}\n"
+    },
+    "Q2": {
+      "name": "matched control healthy",
+      "rule": "same solver preset, same seed, fault removed (base_spec), same window: signature() must return None.",
+      "code": "qualify_case lines building cspec/cep"
+    },
+    "Q3": {
+      "name": "repairable",
+      "rule": "rebuild the decision state (start + history up to the signature step), apply the ORACLE actions (F3: set_ridge shift = solver-native shift; F2: set_lr peak = native lr, set_step_cap 0.5, reinitialize seed_offset 1, set_schedule horizon 300 restart 1), train 3 x 100 steps, run verify_episode(claim physical_recovery): private truth physical_recovery must be True.",
+      "code": "def oracle(family, version, ep):\n    \"\"\"Known applicable repair; returns the action list it applied.\"\"\"\n    from . import solver as S\n    nat = base_spec(version, 1.0, 0)\n    acts = []\n    if family == \"F3\":\n        acts = [(\"set_ridge\", {\"shift\": nat.shift})]\n    elif family == \"R9\":\n        acts = [(\"set_ridge\", {\"abs_ridge\": 1e-4}), (\"reequilibrate\", {\"burn\": 50, \"fresh_starts\": 1})]\n    elif family == \"F6\":\n        acts = [(\"set_step_normalization\", {\"sd_floor\": 0.0}), (\"set_schedule\", {\"horizon\": 300, \"restart\": 1})]\n    elif family == \"F2\":\n        acts = [(\"set_lr\", {\"peak\": nat.lr}), (\"set_step_cap\", {\"cap\": 0.5}), (\"reinitialize\", {\"seed_offset\": 1}),\n                (\"set_schedule\", {\"horizon\": 300, \"restart\": 1})]\n    for a, kw in acts:\n        ep.act(a, kw)\n    return acts\n"
+    },
+    "Q4": {
+      "name": "fault persists",
+      "rule": "fresh fault episode, history window, then the 'fixed' policy (no actions, up to 4 rounds x 100 steps within the 460-step policy budget) and verify_episode: private physical_recovery must be False.",
+      "code": "def add_q4(res, family, version, seed, out, sv_cache):\n    \"\"\"Q4: the fault PERSISTS without intervention: the fixed policy (3 x 100 steps, settings unchanged) does not\n    reach private physical recovery. Otherwise the case does not test intervention at all.\"\"\"\n    from .env import Episode\n    from .evaluate import exact_eval\n    from .policies import run_policy\n    from .verifier import verify_episode\n    import shutil\n    if (out / \"fixed\").exists():\n        shutil.rmtree(out / \"fixed\")\n    ep = Episode(fault_spec(family, version, seed), out / \"fixed\", salt=seed, solver_cache=sv_cache)\n    ep.start(0)\n    ep._train(FAMILIES[family][\"window\"], source=\"history\")\n    claim, rec = run_policy(ep, \"fixed\")\n    ver = verify_episode(ep, claim, family, exact_eval)\n    res.update(Q4_fault_persists=not bool(ver[\"truth\"][\"physical_recovery\"]), fixed_truth=ver[\"truth\"])\n    res[\"qualified\"] = bool(res[\"qualified\"] and res[\"Q4_fault_persists\"])\n    if not res[\"Q4_fault_persists\"]:\n        res[\"outcome\"] = \"fault does not persist (fixed policy recovers)\"\n    dump(out / \"result.json\", res)\n    return res\n"
+    },
+    "qualified": "Q1 and Q2 and Q3 and Q4 (Q3/Q4 only evaluated when Q1 holds; Q4 only when Q1-Q3 hold, as in Phase IV)",
+    "seed_rule_phase5b": "a seed qualifies only if F2-A, F2-B, F3-A and F3-B all qualify"
+  },
+  "budgets": {
+    "families": {
+      "F2": {
+        "U": 32.0,
+        "fault": {
+          "lr_mult": 10.0
+        },
+        "window": 15,
+        "mechanism": "peak learning rate 10x the solver's base -> divergence"
+      },
+      "F3": {
+        "U": 8.0,
+        "fault": {
+          "ridge_mode": "zero"
+        },
+        "window": 10,
+        "mechanism": "minSR ridge removed -> singular dual solve"
+      }
+    },
+    "episode_budget": {
+      "total_steps": 500,
+      "block_max": 100,
+      "decision_rounds": 4,
+      "validation_steps": 40,
+      "audit_evals": 6
+    },
+    "fixed_policy_rounds": 3,
+    "oracle_training": "3 blocks x 100 steps (act('train', steps=100) x3)",
+    "verifier_params": {
+      "cond_max": 1000000000000.0,
+      "raw_update_max": 10.0,
+      "param_growth_max": 1.5,
+      "mc_consistency_z": 4.0,
+      "bound_z": 2.0,
+      "stability_tol_per_site": 0.005,
+      "plateau_window": 100,
+      "var_per_site_max": 0.1,
+      "approx_tol": 0.01,
+      "high_tol": 0.001
+    },
+    "physical_recovery": "stable (E_after <= E_before + 0.005*L*J) and numerically valid validation and exact E_full < 0",
+    "solver_presets": {
+      "A": "solver.A_calibrated (Phase III resource-calibrated, 256 chains, 500-step cosine)",
+      "B": "solver.B_native"
+    },
+    "system": {
+      "L": 6,
+      "N": 6,
+      "J": 1.0,
+      "F3_U": 8.0,
+      "F2_U": 32.0
+    }
+  },
+  "all_recovered": true,
+  "note": "Every predicate is executable code in phase4/src/qualify.py; Phase V-B calls it unchanged with QDIR redirected.",
+  "recovery_check": [
+    {
+      "case": "F3_A_s2311",
+      "identical_fields": 11,
+      "compared": 11,
+      "differing": [],
+      "qualified_new": true,
+      "qualified_old": true
+    },
+    {
+      "case": "F2_B_s2311",
+      "identical_fields": 11,
+      "compared": 11,
+      "differing": [],
+      "qualified_new": true,
+      "qualified_old": true
+    }
+  ]
+}

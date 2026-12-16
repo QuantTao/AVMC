@@ -1,0 +1,21 @@
+{
+  "public": {
+    "evaluator_refused": "min() iterable argument is empty",
+    "trial_upper_bound": null
+  },
+  "private": {
+    "evaluator_refused": "min() iterable argument is empty",
+    "exact_nonfinite": false,
+    "E_full": 126.13157206808627,
+    "full_variance": 7119.44541152859,
+    "double_occ": 1.4285714285714288,
+    "occ_fluct": 1.4285714285714284,
+    "max_config_prob": 0.0021645021645021645,
+    "p_unit_filling": 0.0021645021645021645,
+    "condensate_fraction": 0.9313392413035375,
+    "E0": -0.749397489666888,
+    "p_unit_filling_ED": 0.9767795596834999,
+    "max_config_prob_ED": 0.9767795596834999,
+    "dim": 462
+  }
+}

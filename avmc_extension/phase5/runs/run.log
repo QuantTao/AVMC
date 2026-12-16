@@ -1,0 +1,32 @@
+phase5-astra [------------------------------] 0/4   0.0m eta   nanm                                         /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:357: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:363: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:365: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+phase5-astra [#######-----------------------] 1/4   2.0m eta   5.9m F3_A_s2311 calls=8                      phase5-astra [###############---------------] 2/4   4.2m eta   4.2m F3_B_s2311 calls=16                     /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:356: RuntimeWarning: Mean of empty slice
+  retries=int(sum(r["attempts"] - 1 for r in rr)), energy_mean=np.nanmean(E), energy_sd=np.nanstd(E),
+/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:370: RuntimeWarning: Mean of empty slice
+  trend = dict(first_mean=np.nanmean(E[:k]), last_mean=np.nanmean(E[-k:]),
+phase5-astra [######################--------] 3/4   9.1m eta   3.0m F2_A_s2311 calls=24                     /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+phase5-astra [##############################] 4/4   9.3m eta   0.0m F2_B_s2311 calls=25                     
+ledger: 25 calls (cap 32), cost $2.43
+phase5-astra [------------------------------] 0/4   0.0m eta   nanm                                         phase5-astra [#######-----------------------] 1/4   0.0m eta   0.0m F3_A_s2311 (done/started: not re-run)   phase5-astra [###############---------------] 2/4   0.0m eta   0.0m F3_B_s2311 (done/started: not re-run)   phase5-astra [######################--------] 3/4   0.0m eta   0.0m F2_A_s2311 (done/started: not re-run)   /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:356: RuntimeWarning: Mean of empty slice
+  retries=int(sum(r["attempts"] - 1 for r in rr)), energy_mean=np.nanmean(E), energy_sd=np.nanstd(E),
+/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:357: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:363: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:365: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:370: RuntimeWarning: Mean of empty slice
+  trend = dict(first_mean=np.nanmean(E[:k]), last_mean=np.nanmean(E[-k:]),
+phase5-astra [##############################] 4/4   3.3m eta   0.0m F2_B_s2311 calls=33                     
+ledger: 33 calls (cap 33), cost $3.30

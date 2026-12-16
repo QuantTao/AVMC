@@ -1,0 +1,26 @@
+{
+  "step": 11,
+  "stage": "training",
+  "measurements": {
+    "pre_update_index": 11,
+    "learning_rate": 0.009233685197740765,
+    "acceptance": 0.1028645858168602,
+    "distinct_states": 1,
+    "energy": -0.7723005414009094,
+    "variance": 0.0,
+    "local_real_min": -0.7723005414009094,
+    "local_real_max": -0.7723005414009094,
+    "local_abs_max": 0.7723005414009094,
+    "applied_update_norm": null,
+    "direction_norm": null,
+    "metric_trace": 0.0,
+    "nonfinite_direction": 11258,
+    "nonfinite_local": 0,
+    "nonfinite_solve": 32,
+    "nonfinite_weights": 11258,
+    "raw_update_norm": null,
+    "rhs_norm": 1.1920928244535389e-07,
+    "ridge": 0.0
+  },
+  "wall_seconds": 3.539814863999709
+}

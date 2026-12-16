@@ -1,0 +1,16 @@
+split,family,without_gate,with_gate,n_without,n_with,false_success_without,false_success_with,rejections_with,sci_ok_without,sci_ok_with
+heldout,F2,pair,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,F3,pair,pair-gate,2,2,0/2,0/2,0,1/2,2/2
+heldout,F6,pair,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,R9,pair,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,ALL,pair,pair-gate,8,8,0/8,0/8,0,1/8,2/8
+heldout,F2,pair-lit-v2,pair-lit-v2-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,F3,pair-lit-v2,pair-lit-v2-gate,2,2,0/2,0/2,0,1/2,1/2
+heldout,F6,pair-lit-v2,pair-lit-v2-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,R9,pair-lit-v2,pair-lit-v2-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,ALL,pair-lit-v2,pair-lit-v2-gate,8,8,0/8,0/8,0,1/8,1/8
+heldout,F2,pair-no-lit,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,F3,pair-no-lit,pair-gate,2,2,0/2,0/2,0,2/2,2/2
+heldout,F6,pair-no-lit,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,R9,pair-no-lit,pair-gate,2,2,0/2,0/2,0,0/2,0/2
+heldout,ALL,pair-no-lit,pair-gate,8,8,0/8,0/8,0,2/8,2/8

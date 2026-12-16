@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshsmmGIaiNaoxFxsXW8QB5ubgGWL",
+  "object": "chat.completion",
+  "created": 1796707104,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"excessive_step_size\",\n      \"probability\": 0.97,\n      \"evidence_for\": \"The first uncapped update had norm 40.3 against an initial parameter norm of 22.6. The next batch had energy -1.37e12 J and drove a 7.29e10 update. The NaN came after those updates, not before them.\",\n      \"evidence_against\": \"Update norm alone does not measure the change in the wave function. There is no capped replay yet.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"After the first update, the moved fraction dropped from 0.478 to 0.095. Chains lagging a rapidly changing state could account for the batch energy far below the rigorous lower bound of -12 J.\",\n      \"evidence_against\": \"At the first step, 99.6% of chains changed and 199 configurations were represented. Mixing failure looks more like an amplifier than the initiating event.\"\n    },\n    {\n      \"label\": \"missing_regularization\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"The first regularized metric had condition number about 1.4e4. There is no absolute ridge to protect the solve if the metric trace subsequently vanishes.\",\n      \"evidence_against\": \"A trace shift of 0.01 was already active and both pre-NaN solves returned finite directions. The second solve had a lower condition number but a vastly larger local-energy variance.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Discard the 7.29e10 parameter excursion rather than trying to recover from nonfinite local energies.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.3},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Limit each applied update to norm 0.3, including a step driven by an unusually noisy batch.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.005},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Reduce the uncapped update twentyfold at the same batch and let smaller directions near a low-energy state remain below the cap.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Retain the trace shift and give the solve a positive floor if sampling concentrates near unit filling.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": 2.0,\n    \"details\": \"From the restored initial state I expect 100 finite steps with applied norms at most 0.301 and a final ten-batch mean below 15 J, down from 131 J. The endpoint energy is less certain than the update bound.\"\n  },\n  \"falsifier\": \"A renewed nonfinite energy or solve in the first ten replay steps despite finite applied norms below 0.301 would falsify the predicted stabilization. A final ten-batch mean above 15 J would separately falsify the predicted energy progress.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The current state is nonfinite. The extreme negative batch is not evidence of physical recovery; that requires a stable replay and a credible fresh-chain estimate.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7128,
+    "completion_tokens": 1340,
+    "total_tokens": 8468,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7125,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 512,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

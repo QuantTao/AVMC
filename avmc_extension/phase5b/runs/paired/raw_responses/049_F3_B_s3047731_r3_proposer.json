@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi3R0QmP5WU68ClbuwrlI0rlhIrE",
+  "object": "chat.completion",
+  "created": 1796707765,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"All 100 post-repair steps were accepted. The fresh-chain energy was -2.929 J (SE 0.012 J), close to the final 25-step mean of -2.959 J. The audit found no frozen chains or nonfinite local energies.\",\n      \"evidence_against\": \"Only one fresh-chain energy audit was run. Its nonzero local-energy variance leaves uncertainty about rare configurations and distance from the optimum.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 8.1% of audit proposals moved, so sequential samples can be correlated.\",\n      \"evidence_against\": \"All 64 audit chains moved, 79 configurations were observed, and the separate probe found 31 distinct states with metric rank 30. Its energy of -2.944 J agrees with the fresh-chain estimate.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.95,\n    \"details\": \"At the declared weights, I expect an independent fresh-chain total energy near -2.93 J with E + 2 SE below zero. I expect no failed solves during validation.\"\n  },\n  \"falsifier\": \"A well-equilibrated independent estimate with E + 2 SE at or above 0 J would fail to confirm physical recovery. Repeated nonfinite updates during validation would contradict the stability diagnosis.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The repaired optimizer took 100 valid steps, and the fresh-chain estimate at the unchanged weights has E + 2 SE = -2.904 J, below the unit-filling trial bound of 0 J. This supports physical recovery; it does not establish that the energy is within 0.01 J per site of the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10268,
+    "completion_tokens": 463,
+    "total_tokens": 10731,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10265,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

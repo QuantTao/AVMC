@@ -1,0 +1,39 @@
+{
+  "public": {
+    "E_mc": -519734112.0,
+    "se": 519734208.0,
+    "E_mc_2x": 112.32453918457031,
+    "se_2x": 16.18925666809082,
+    "acceptance": 0.048828126600710675,
+    "distinct_states": 9,
+    "frozen_eval_chains": 12,
+    "chains": 16,
+    "trial_upper_bound": 0.0,
+    "eval_seed": 30500,
+    "checkpoint": "f1eeb42110c24bfd0c831b27a67afbc4740d72feeb565c3be620ac50c7b5f586"
+  },
+  "private": {
+    "E0": -0.749397489666888,
+    "E_full": 192.00172754433066,
+    "delta": 32.12518750566626,
+    "energy_goal_met": false,
+    "fidelity": 5.113631309587213e-12,
+    "born_minus_full": 6.111548600529204e-09,
+    "local_action_residual": 3.161870498251287,
+    "mc_minus_full_se": -1.0000001847131208,
+    "flags": [
+      "EVAL_CHAINS_FROZEN",
+      "ABOVE_TRIAL_BOUND"
+    ],
+    "exact_nonfinite": false,
+    "full_variance": 14.057298987644328,
+    "double_occ": 2.0000205789521517,
+    "occ_fluct": 2.0000205789521517,
+    "max_config_prob": 0.9998131277678031,
+    "p_unit_filling": 1.524623668805132e-78,
+    "condensate_fraction": 0.6665420851817005,
+    "p_unit_filling_ED": 0.9767795596834999,
+    "max_config_prob_ED": 0.9767795596834999,
+    "dim": 462
+  }
+}

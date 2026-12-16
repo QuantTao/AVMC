@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscqxgOMqtQXuD1mj4q1gByXyFbW5",
+  "object": "chat.completion",
+  "created": 1796687771,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At unchanged step-200 weights, the two distinct-seed audits gave \u22120.737 and \u22120.728 J, both inside the predicted [\u22120.80, \u22120.68] J range. Their upper two-SE limits were \u22120.720 and \u22120.704 J. The estimates differed by 0.009 J, less than one combined SE (0.015 J). The probe found five distinct configurations, as predicted, and no training steps ran.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 post-rollback updates were accepted without retries or nonfinite energies. The final 50-step mean (\u22120.738 J) agrees with both fresh-chain audits of the declared state. Many audit chains were frozen, so rare-defect coverage limits precision. However, the audits visited 14 and 18 configurations, and both estimates lie well below the 0 J trial bound. This supports physical recovery for the state with the explicit Mott reference; it does not bound the gap to the variational optimum to 0.01 J per site. No further actions or training are requested, preserving the validation reserve.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12966,
+    "completion_tokens": 328,
+    "total_tokens": 13294,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12963,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

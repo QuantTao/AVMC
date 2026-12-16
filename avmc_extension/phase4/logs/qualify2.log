@@ -1,0 +1,17 @@
+qualify [###---------------------------] 4/32   0.0m eta   nanm                                         qualify [####--------------------------] 5/32   0.3m eta   7.8m R9 A 2203 fault did not arise           /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+qualify [#####-------------------------] 6/32   0.6m eta   7.7m R9 B 2203 not repairable within budget  qualify [######------------------------] 7/32   0.8m eta   6.8m R9 A 2311 fault did not arise           qualify [#######-----------------------] 8/32   1.5m eta   9.0m R9 B 2311 control also faulty           qualify [########----------------------] 9/32   1.7m eta   7.9m R9 A 2417 fault did not arise           qualify [#########---------------------] 10/32   2.5m eta   9.0m R9 B 2417 qualified                     qualify [##########--------------------] 11/32   3.2m eta   9.6m R9 A 2521 qualified                     qualify [###########-------------------] 12/32   3.4m eta   8.6m R9 B 2521 fault did not arise           qualify [############------------------] 13/32   4.0m eta   8.5m F3 A 2203 qualified                     qualify [#############-----------------] 14/32   4.6m eta   8.3m F3 B 2203 qualified                     qualify [##############----------------] 15/32   5.1m eta   7.9m F3 A 2311 qualified                     qualify [###############---------------] 16/32   5.7m eta   7.6m F3 B 2311 qualified                     qualify [###############---------------] 17/32   5.7m eta   6.6m F6 A 2203 qualified                     qualify [################--------------] 18/32   5.7m eta   5.7m F6 B 2203 qualified                     qualify [#################-------------] 19/32   5.7m eta   4.9m F6 A 2311 qualified                     qualify [##################------------] 20/32   5.7m eta   4.3m F6 B 2311 qualified                     qualify [###################-----------] 21/32   6.4m eta   4.1m F2 A 2203 qualified                     qualify [####################----------] 22/32   7.0m eta   3.9m F2 B 2203 control also faulty           qualify [#####################---------] 23/32   7.6m eta   3.6m F2 A 2311 qualified                     qualify [######################--------] 24/32   8.2m eta   3.3m F2 B 2311 qualified                     qualify [#######################-------] 25/32   8.8m eta   2.9m F2 A 2417 qualified                     qualify [########################------] 26/32   9.4m eta   2.6m F2 B 2417 qualified                     
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/qualify.py", line 227, in <module>
+    main()
+    ~~~~^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/qualify.py", line 221, in main
+    sel = selection(results)
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/qualify.py", line 187, in selection
+    if b["qualified"] and a["outcome"] == "fault did not arise":
+       ^
+UnboundLocalError: cannot access local variable 'b' where it is not associated with a value

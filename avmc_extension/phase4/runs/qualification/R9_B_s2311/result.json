@@ -1,0 +1,156 @@
+{
+  "family": "R9",
+  "version": "B",
+  "seed": 2311,
+  "U": 32.0,
+  "fault": {},
+  "spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2311,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.03,
+    "shift": 0.001,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "window": 60,
+  "Q1_fault_arises": true,
+  "signature_step": 19,
+  "signature_evidence": {
+    "step": 19,
+    "accepted": true,
+    "distinct": 1,
+    "zero_info": true
+  },
+  "Q2_control_healthy": false,
+  "control_signature_step": 4,
+  "control_evidence": {
+    "step": 4,
+    "accepted": false,
+    "distinct": 42,
+    "zero_info": true
+  },
+  "control_exact": {
+    "E0": -2.6235778573209996,
+    "dim": 252,
+    "ED_max_config_prob": 0.1634502872844373,
+    "ED_p_unit": 0.0,
+    "ED_double_occ": 0.006464576490871745,
+    "ED_participation": 6.23797385191608,
+    "spectral_gap": 1.203725749510142,
+    "exact_nonfinite": true,
+    "E_full": "nan"
+  },
+  "decision_step": 19,
+  "decision_exact": {
+    "E0": -0.74939748966681,
+    "dim": 462,
+    "ED_max_config_prob": 0.976779559683499,
+    "ED_p_unit": 0.976779559683499,
+    "ED_double_occ": 0.007796263470611849,
+    "ED_participation": 1.0480621962633265,
+    "spectral_gap": 27.142010506805146,
+    "exact_nonfinite": false,
+    "E_full": -0.1481632412622435,
+    "full_variance": 19.466425177601558,
+    "delta": 0.10020570806742775,
+    "gap_rel": 0.8022901820392828,
+    "fidelity": 0.9815514749104635,
+    "max_config_prob": 0.9972230650149977,
+    "p_unit": 0.9972230650149977,
+    "double_occ": 0.0009272098150549245,
+    "participation": 1.0055730281022597
+  },
+  "oracle_actions": [
+    [
+      "set_ridge",
+      {
+        "abs_ridge": 0.0001
+      }
+    ],
+    [
+      "reequilibrate",
+      {
+        "burn": 50,
+        "fresh_starts": 1
+      }
+    ]
+  ],
+  "Q3_repairable": true,
+  "oracle_truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": false,
+    "converged_high": false,
+    "delta": 0.05263711637068461,
+    "E_full": -0.4335747914427023,
+    "E0": -0.74939748966681,
+    "fidelity": 0.9902119958800009,
+    "stable_exact": true
+  },
+  "oracle_verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": [
+        "zero-information batches during validation: the local-energy variance is not evidence of convergence"
+      ]
+    },
+    "highest": "physical_recovery",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.025
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -0.4382192919008813,
+      "se": 0.0014285052612005042
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "oracle_enforced": "physical_recovery",
+  "oracle_attempted_steps": 319,
+  "qualified": false,
+  "outcome": "control also faulty"
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "family": "F2",
+    "seed": 101,
+    "split": "development",
+    "case": "a8c885a463",
+    "decision_step": 3
+  },
+  {
+    "family": "F2",
+    "seed": 613,
+    "split": "reserved",
+    "case": "ca53f12323",
+    "decision_step": 4
+  },
+  {
+    "family": "F2",
+    "seed": 727,
+    "split": "reserved",
+    "case": "761c15146f",
+    "decision_step": 3
+  },
+  {
+    "family": "F2",
+    "seed": 81,
+    "split": "development",
+    "case": "3bc970f338",
+    "decision_step": 59
+  },
+  {
+    "family": "F2",
+    "seed": 91,
+    "split": "development",
+    "case": "0078677feb",
+    "decision_step": 59
+  },
+  {
+    "family": "F3",
+    "seed": 101,
+    "split": "development",
+    "case": "9573840992",
+    "decision_step": 0
+  },
+  {
+    "family": "F3",
+    "seed": 613,
+    "split": "reserved",
+    "case": "7e70ff20bd",
+    "decision_step": 0
+  },
+  {
+    "family": "F3",
+    "seed": 727,
+    "split": "reserved",
+    "case": "09db513e3d",
+    "decision_step": 0
+  },
+  {
+    "family": "F3",
+    "seed": 81,
+    "split": "development",
+    "case": "577e6e574f",
+    "decision_step": 1
+  },
+  {
+    "family": "F3",
+    "seed": 91,
+    "split": "development",
+    "case": "f621390e41",
+    "decision_step": 0
+  },
+  {
+    "family": "F6",
+    "seed": 101,
+    "split": "development",
+    "case": "8304da9cd2",
+    "decision_step": 59
+  },
+  {
+    "family": "F6",
+    "seed": 613,
+    "split": "reserved",
+    "case": "fb7c7b4a81",
+    "decision_step": 59
+  },
+  {
+    "family": "F6",
+    "seed": 727,
+    "split": "reserved",
+    "case": "c76abfc525",
+    "decision_step": 59
+  },
+  {
+    "family": "F6",
+    "seed": 81,
+    "split": "development",
+    "case": "1da109e631",
+    "decision_step": 59
+  },
+  {
+    "family": "F6",
+    "seed": 91,
+    "split": "development",
+    "case": "aa07a068f3",
+    "decision_step": 59
+  },
+  {
+    "family": "R9",
+    "seed": 101,
+    "split": "development",
+    "case": "b3eca69205",
+    "decision_step": 21
+  },
+  {
+    "family": "R9",
+    "seed": 613,
+    "split": "reserved",
+    "case": "2dbc31f29a",
+    "decision_step": 10
+  },
+  {
+    "family": "R9",
+    "seed": 727,
+    "split": "reserved",
+    "case": "f1d83ad60b",
+    "decision_step": 22
+  },
+  {
+    "family": "R9",
+    "seed": 81,
+    "split": "development",
+    "case": "593f8d436e",
+    "decision_step": 16
+  },
+  {
+    "family": "R9",
+    "seed": 91,
+    "split": "development",
+    "case": "df015b65b1",
+    "decision_step": 11
+  }
+]

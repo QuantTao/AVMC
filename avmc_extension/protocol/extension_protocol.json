@@ -1,0 +1,108 @@
+{
+  "version": "avmc-ext-protocol-1.0",
+  "frozen_at_utc": "2026-11-27T05:10:00Z",
+  "frozen_before": "any Phase II qualification run on reserved seeds",
+  "physical_system": {
+    "model": "1D soft-core Bose-Hubbard ring, PBC, position occupation basis",
+    "J": 1.0,
+    "primary": {
+      "L": 6,
+      "N": 6
+    },
+    "supplementary_sizes": [
+      [
+        4,
+        4
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "non_unit_filling_controls": [
+      [
+        6,
+        5
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "U_over_J_grid": [
+      1,
+      3.3,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32
+    ]
+  },
+  "architecture": "historical BosonTransFormer (faultlab defaults: width 24, depth 2, heads 4, mlp 48, gelu, LayerNorm, table embedding, out_init_std 1e-2)",
+  "unchanged_components": [
+    "solver/vmc.py sampler and local energy",
+    "replay/minsr.py equations (via faultlab.lab.make_step)",
+    "replay.train.evaluate",
+    "replay.train.audit_checkpoint"
+  ],
+  "seeds": {
+    "development": [
+      81,
+      91,
+      101
+    ],
+    "phase1_heldout_now_reused_for_R9_followups_only": [
+      401,
+      529
+    ],
+    "reserved_heldout_new_families": [
+      613,
+      727
+    ],
+    "reserved_expansion_if_budget_allows": [
+      839,
+      947,
+      1051,
+      1163
+    ],
+    "evaluation_seed_rule": "10000 + solver_seed (faultlab default) for audit 1; +1 for the 2x-length audit",
+    "fresh_batch_evidence_seeds": "1000000 + counter; counter increments per resample request within an episode, starts at 1000*solver_seed"
+  },
+  "families_selected": {
+    "R9/F1": "historical natural collapse",
+    "F3": "ridge removed (injected)",
+    "F6": "false numerical repair (historical repair fork)",
+    "F2": "lr=0.1 at U/J=32 (injected), secondary"
+  },
+  "budgets": {
+    "training_steps_primary": 60,
+    "continuation_long_budgets": [
+      120
+    ],
+    "max_action_slots": 4,
+    "max_live_model_calls_pilot": 24,
+    "max_numerical_runs_per_stage": 200,
+    "max_runtime_hours_per_stage": 3,
+    "parallel_jobs": 1
+  },
+  "primary_endpoints": {
+    "level_A": "numerical validity gate (verification/gates.py: level_a)",
+    "level_B": "mechanism-specific public recovery gate (gates.py: level_b_<family>)",
+    "level_C": "scientific outcome: sustained stability over the continuation budget, E_mc not above the public trial bound by >2 SE, and (private) delta=(E_full-E0)/(L|J|)<=0.001 reported separately",
+    "energy_target_delta": 0.001,
+    "energy_target_note": "not altered retrospectively; expected unmet at 60 steps"
+  },
+  "best_checkpoint_rule": "online-eligible: lowest public batch energy among steps passing level A whose next step is also finite; ties -> later step. ED never used for selection.",
+  "information_barrier": [
+    "private fault labels",
+    "injected parameter identity",
+    "repair labels",
+    "E0/ED values",
+    "E_full of checkpoints (held-out profile)",
+    "qualification results",
+    "future outcomes",
+    "paths revealing case identity"
+  ]
+}

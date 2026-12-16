@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscllpiZ2HdLWwEFCYyGQE2B1mdzL",
+  "object": "chat.completion",
+  "created": 1796687449,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"Restoring a positive ridge resolved the initial singular solve: the unchanged direct solver accepted all 200 subsequent updates without retries. At the final weights, the fresh-chain total energy was -2.966 \u00b1 0.011 J (one SE), consistent with the late training mean of -2.968 J.\",\n      \"evidence_against\": \"Only 8.2% of moves changed configuration in the final audit, so rare occupations could still be undersampled.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"The low move rate makes it worth checking whether the energy depends on chain initialization.\",\n      \"evidence_against\": \"The final audit visited 74 configurations across 64 fresh chains, with no frozen chains or nonfinite local energies. Its mean differed from the late training mean by only 0.002 J.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.992,\n    \"details\": \"No new training batch is requested; -2.992 J is the last batch energy. At the unchanged declaration weights, I predict an independent fresh-chain total energy near -2.97 J, with its upper two-SE limit below 0 J.\"\n  },\n  \"falsifier\": \"If fresh-chain validation at the declared weights yields a nonfinite estimate or an upper two-SE limit at or above 0 J, it will not corroborate physical recovery. A nonfinite optimizer update during validation would contradict the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The final weights were audited after 200 accepted post-repair updates and left unchanged. The audit's upper two-SE limit is -2.944 J, well below the unit-filling trial bound of 0 J. This establishes credible improvement over the trial state; it does not establish that the energy lies within 0.01 J per site of the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10570,
+    "completion_tokens": 489,
+    "total_tokens": 11059,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10567,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

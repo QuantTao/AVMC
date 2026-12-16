@@ -1,0 +1,6 @@
+{"event": "model_call", "role": "proposer", "requested_model": "gpt-5.4-mini", "latency_s": 0.10894091706722975, "max_completion_tokens": 4096, "error": "URLError"}
+{"event": "rejected", "reason": "URLError"}
+{"event": "model_call", "role": "proposer", "requested_model": "gpt-5.4-mini", "latency_s": 0.044769124942831695, "max_completion_tokens": 4096, "error": "URLError"}
+{"event": "rejected", "reason": "URLError"}
+{"event": "model_call", "role": "proposer", "requested_model": "gpt-5.4-mini", "latency_s": 0.048914500046521425, "max_completion_tokens": 4096, "error": "URLError"}
+{"event": "rejected", "reason": "URLError"}

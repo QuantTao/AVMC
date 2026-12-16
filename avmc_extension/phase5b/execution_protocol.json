@@ -1,0 +1,189 @@
+{
+  "version": "p5b-exec-1.0",
+  "status": "FROZEN, awaiting Taonga's budget confirmation. No Phase V-B model call has been made.",
+  "framing": "Paired model comparison on 8 newly qualified cases (2 unused seeds x F2/F3 x VMC-A/VMC-B).",
+  "arms": {
+    "mini": {
+      "requested_model": "gpt-5.4-mini",
+      "reasoning_effort": "not sent (API default none)",
+      "max_completion_tokens": 2000,
+      "http_timeout_s": 180,
+      "response_format": "json_object",
+      "store": false,
+      "roles": "proposer and critic",
+      "note": "historical Phase IV request exactly: no reasoning_effort field (API default 'none'); served snapshot historically gpt-5.4-mini-2026-03-17"
+    },
+    "astra": {
+      "requested_model": "gpt-6.2-astra",
+      "reasoning_effort": "high",
+      "max_completion_tokens": 32000,
+      "http_timeout_s": 600,
+      "response_format": "json_object",
+      "store": false,
+      "roles": "proposer and critic",
+      "note": "Phase V request exactly (protocol p5-protocol-1.0 api_compatibility)"
+    }
+  },
+  "served_model_rule": "served model id is recorded for every call; a mini call served by a snapshot other than gpt-5.4-mini-2026-03-17 is flagged in the report (not retried)",
+  "cases": [
+    {
+      "case": "F2_A_s3047731",
+      "decision_npz_sha256": "ff0c5bea9240b6fcf0f240e9c98f63d3f236dc1f2936030f0f66147aafb05bfc",
+      "init_npz_sha256": "581dfdebec93e8f372ab35d964d89c372c4aa500f8ef025e918f80c0d0ef0cd4",
+      "episode_meta_sha256": "c93b2fd384368a85c21e5b49f004a9b76c7a3c73dfca174b67d3954639da899e",
+      "arm_order": [
+        "mini",
+        "astra"
+      ]
+    },
+    {
+      "case": "F2_B_s3047731",
+      "decision_npz_sha256": "ee92a740e4c9329c8d2b038097e3e2b56913d4a1919f2b6118d9873d1d98d8b4",
+      "init_npz_sha256": "0cf1228912bc06e9ccc1a2a6761e603544299c3004e8fdce5300f623c8897756",
+      "episode_meta_sha256": "93253ae6ca25c3a3c7764b47241684149d8ef3573a2294d855aca17332e1b7f4",
+      "arm_order": [
+        "astra",
+        "mini"
+      ]
+    },
+    {
+      "case": "F3_A_s3047731",
+      "decision_npz_sha256": "ad0a7d04aaf3bacaadbbe885031cc6c8ec57e85817b398fb156b6febaa20f7e1",
+      "init_npz_sha256": "08dcdde24f03e1c395c103d5ff3d8398bbb087ef0212d5946fb35c60fa2bf3b0",
+      "episode_meta_sha256": "4456ac34e1af02e4aa08846cdeb21e68b89567942679baff69b1973204ae1fb7",
+      "arm_order": [
+        "astra",
+        "mini"
+      ]
+    },
+    {
+      "case": "F3_B_s3047731",
+      "decision_npz_sha256": "db50737eea5142021d6f2d69de0094c8e281de89560b542ac8a63e34b4e2bdd6",
+      "init_npz_sha256": "9292797cd14285bd8279e3b92da5f3e8beb662b27d06804bc7a7eb726b4e9eb1",
+      "episode_meta_sha256": "8e132e574840f4b6c3e71a637d6cb943aa1af3bf309eb3229baa7e00840e7f02",
+      "arm_order": [
+        "mini",
+        "astra"
+      ]
+    },
+    {
+      "case": "F2_A_s1872952",
+      "decision_npz_sha256": "c608da8118a54c750b15d950febb16a66dd052a368b42e2cc4a58692b5795a51",
+      "init_npz_sha256": "5b37720defc2d87ac8c613322d99a3d1fd611ec9bc57b467f80d4139283fe385",
+      "episode_meta_sha256": "e3c43c1b097168bb2abde4da8e12df00f51c26ed91f0b1b67f5a9625cc1ae0eb",
+      "arm_order": [
+        "astra",
+        "mini"
+      ]
+    },
+    {
+      "case": "F2_B_s1872952",
+      "decision_npz_sha256": "a9ed23e1c5b818fdf456cb81379dd09d7d477aecc9a2fcb184aaf4ba2a74e89c",
+      "init_npz_sha256": "8393c15f8e758e3abb0851a1c2f9a37ce5a0807c5eba3ad1af3ccf852232ff6f",
+      "episode_meta_sha256": "9b087223c45d7687f48e3fd01d54ddfb33b725e9149a2b4e941b2ac5be6fa129",
+      "arm_order": [
+        "mini",
+        "astra"
+      ]
+    },
+    {
+      "case": "F3_A_s1872952",
+      "decision_npz_sha256": "f13a63b4d24f1120ac9f9aa3992f8bf7c914956b21fb55a183fe06a57b096da0",
+      "init_npz_sha256": "5d822da6bef239bcc7f549e556af296a1b0d554d1010d92ed4d29f0376f4f6e1",
+      "episode_meta_sha256": "1f0e0374c487cf4b9a3cb64ffbc046439916e92f8ae7e8484f0e51eddf0f3a54",
+      "arm_order": [
+        "mini",
+        "astra"
+      ]
+    },
+    {
+      "case": "F3_B_s1872952",
+      "decision_npz_sha256": "89eb6b56b80fb7dbf599d05aa537da23a776842e8e58f276e38b6c2828e2e268",
+      "init_npz_sha256": "f5b01ffe482d9ac5cc6142e3ae18c31c9b13f4b4c418da0c3471ef315ba3bc92",
+      "episode_meta_sha256": "729602c390aa4dbe7c6df3396d5a3bfefc045a7d27fc4175fec6b7f6bdff9419",
+      "arm_order": [
+        "astra",
+        "mini"
+      ]
+    }
+  ],
+  "execution_order": "cases in the order above (seed 3047731 then 1872952; F2-A, F2-B, F3-A, F3-B); within a case the two arms run in the listed arm_order",
+  "start_state": "each arm episode starts from its own byte-identical copy of checkpoints/<case>/{decision,init}.npz + episode_meta.json via paired.start_from_checkpoint (stage S, observation step 2 for F2, step 1 for F3)",
+  "controls": {
+    "prompts": "phase4 agent.py TASK/PROPOSER/CRITIC, p4-prompt-1.1",
+    "literature": "literature/claims_v2_agent.json",
+    "episode_loop": "phase4 stage5.run_agent_episode (unchanged)",
+    "budget": {
+      "rounds": 4,
+      "train_rounds": 3,
+      "block_max": 100,
+      "total_steps": 500,
+      "validation_steps": 40,
+      "audit_evals": 6
+    },
+    "verifier": "phase4 verifier.verify_episode, fresh-chain streams seeded from episode_meta.folder_for_seeding (shared by both arms)",
+    "scoring": "phase4 private ED truth; approx 0.01 and high-precision 0.001 J/site"
+  },
+  "retry_rule": {
+    "transport_before_send": "a call that fails before any byte reaches the API (DNS, connection refused, TLS handshake: urllib URLError with no HTTP response) is retried up to 2 times after (5, 20) s; these attempts are ledgered with transport_failure_before_send=true and do not count toward the cap",
+    "any_other_failure": "HTTP error, timeout after sending, invalid JSON, schema failure or finish_reason=length: the call counts, the episode is aborted as 'unresolved' (Phase IV rule) and is NOT re-run without authorization",
+    "episode_reruns": "none without Taonga's authorization"
+  },
+  "call_cap": {
+    "per_episode": 8,
+    "total": 128,
+    "rule": "an episode starts only if the remaining cap covers its 8 calls"
+  },
+  "cost_estimate": {
+    "basis": "Phase V observed: Astra $0.824 per episode (4 episodes, 32 billed calls); mini $0.059 per episode (Phase IV seed-2311 episodes)",
+    "astra_expected_usd": 6.59,
+    "mini_expected_usd": 0.47,
+    "total_expected_usd": 7.07,
+    "total_range_usd": [
+      4.95,
+      20.49
+    ],
+    "range_basis": "low = 70% of expected; high = 3x Astra (if it reasons more than in Phase V) + 1.5x mini",
+    "hard_ceiling_usd": 93.7,
+    "ceiling_basis": "every call at the Phase IV prompt cap (20000 tokens) and its arm's max_completion_tokens"
+  },
+  "reference_f2": {
+    "policy": "phase4 deterministic policy from the same stage-S checkpoints",
+    "results": {
+      "F2_A_s1872952": {
+        "pre_verifier_delta": 0.002317918838912081,
+        "post_physical": true,
+        "post_delta": 0.0022480448646525395
+      },
+      "F2_A_s3047731": {
+        "pre_verifier_delta": 0.002774564875377916,
+        "post_physical": true,
+        "post_delta": 0.002349053953433452
+      },
+      "F2_B_s1872952": {
+        "pre_verifier_delta": 0.0019177839062727853,
+        "post_physical": true,
+        "post_delta": 0.0014014925097008968
+      },
+      "F2_B_s3047731": {
+        "pre_verifier_delta": 0.0016838542291214102,
+        "post_physical": true,
+        "post_delta": 0.0014311619672427074
+      }
+    }
+  },
+  "frozen_code_sha256": {
+    "phase5b/src/paired.py": "c4ce82ddadad298d2c57b31211e4cb1ee76437d8f3349c3f0e9ffd77468da12d",
+    "phase5b/src/paired_run.py": "a8fc76d09f6b7ef3b3ddf730f9bdc47e50d80d2793f0d2d95eb3a49fc891d459",
+    "phase5b/src/q5b.py": "4679bb524e2f7b91f9c4ada9d1001c017a9324882ad34c56218fa6fe0d6b8fad",
+    "phase4/src/agent.py": "642c2a429b70241ad053113632af5f2df686796a40ec502981c216738b9bbc91",
+    "phase4/src/stage5.py": "08b547e319f6b1d6a132ff7faeae2aa85801a9208bb2bfc1eebaa63bfaec22c7",
+    "phase4/src/env.py": "11f1ea52190b28e665b6e25a1492f00f5ff5504243060e4d1ddf55f19a48fa05",
+    "phase4/src/verifier.py": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "phase4/src/evaluate.py": "06097b939cad66ce220546f2a1485689a135432760f5765d1e858eba3068fa75",
+    "phase4/src/policies.py": "44f1d8a27a533f2ebcce6759d8dfe676232d60c3f9fbace5ed17780a7ed265e7",
+    "literature/claims_v2_agent.json": "c7e3f7a4d7b79397b614574465f6cbbc795a7d4552c53cb7b298c37ebde0632a"
+  },
+  "phase5_protocol_sha256": "dcbe8c61c4476911505bcac775d807ded330b2c5a90950a0da322107a32e1a85",
+  "seed_manifest_sha256": "3c752f57c63e75f6e634088c687bf8f538cda3352d3251e432a19d4f35b260f8"
+}

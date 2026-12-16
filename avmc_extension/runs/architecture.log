@@ -1,0 +1,42 @@
+historical 1.0 81 11258 fail None E_full -9.7156 E0 -9.8888
+small_attention 1.0 81 1754 fail None E_full -9.7103 E0 -9.8888
+mlp_no_attention 1.0 81 11485 fail None E_full -9.7234 E0 -9.8888
+jastrow_reference 1.0 81 11 fail None E_full -9.7457 E0 -9.8888
+continuous_embedding 1.0 81 11210 fail None E_full -9.6752 E0 -9.8888
+out_init_1e-3 1.0 81 11258 fail None E_full -9.7215 E0 -9.8888
+historical 1.0 91 11258 fail None E_full -9.7206 E0 -9.8888
+small_attention 1.0 91 1754 fail None E_full -9.7043 E0 -9.8888
+mlp_no_attention 1.0 91 11485 fail None E_full -9.7183 E0 -9.8888
+jastrow_reference 1.0 91 11 fail None E_full -9.7490 E0 -9.8888
+continuous_embedding 1.0 91 11210 fail None E_full -9.6762 E0 -9.8888
+out_init_1e-3 1.0 91 11258 fail None E_full -9.7221 E0 -9.8888
+historical 8.0 81 11258 fail None E_full -2.2645 E0 -3.0179
+small_attention 8.0 81 1754 fail None E_full -2.2317 E0 -3.0179
+mlp_no_attention 8.0 81 11485 fail None E_full -2.2146 E0 -3.0179
+jastrow_reference 8.0 81 11 fail None E_full -2.5094 E0 -3.0179
+continuous_embedding 8.0 81 11210 fail None E_full -2.1217 E0 -3.0179
+out_init_1e-3 8.0 81 11258 fail None E_full -2.2754 E0 -3.0179
+historical 8.0 91 11258 fail None E_full -2.2428 E0 -3.0179
+small_attention 8.0 91 1754 fail None E_full -2.3332 E0 -3.0179
+mlp_no_attention 8.0 91 11485 fail None E_full -2.3157 E0 -3.0179
+jastrow_reference 8.0 91 11 fail None E_full -2.5194 E0 -3.0179
+continuous_embedding 8.0 91 11210 fail None E_full -2.2632 E0 -3.0179
+out_init_1e-3 8.0 91 11258 fail None E_full -2.2246 E0 -3.0179
+historical 32.0 81 11258 fail 16 E_full -0.3309 E0 -0.7494
+small_attention 32.0 81 1754 fail 18 E_full -0.0526 E0 -0.7494
+mlp_no_attention 32.0 81 11485 fail None E_full 26.2644 E0 -0.7494
+jastrow_reference 32.0 81 11 fail 17 E_full -0.4894 E0 -0.7494
+continuous_embedding 32.0 81 11210 fail 13 E_full 0.2819 E0 -0.7494
+out_init_1e-3 32.0 81 11258 fail 15 E_full -0.1742 E0 -0.7494
+historical 32.0 91 11258 fail 11 E_full 0.2279 E0 -0.7494
+small_attention 32.0 91 1754 fail 15 E_full -0.2616 E0 -0.7494
+mlp_no_attention 32.0 91 11485 fail 15 E_full -0.1218 E0 -0.7494
+jastrow_reference 32.0 91 11 fail 14 E_full -0.3537 E0 -0.7494
+continuous_embedding 32.0 91 11210 fail 11 E_full 0.2473 E0 -0.7494
+out_init_1e-3 32.0 91 11258 fail 15 E_full 0.0376 E0 -0.7494
+fullsum historical 8.0 E_full -2.5372302886102216 E0 -3.017906557782067
+fullsum mlp_no_attention 8.0 E_full -2.536378909686034 E0 -3.017906557782067
+fullsum jastrow_reference 8.0 E_full -2.517931212594818 E0 -3.017906557782067
+fullsum historical 32.0 E_full -0.7439382534260136 E0 -0.749397489666888
+fullsum mlp_no_attention 32.0 E_full 16.726409040651713 E0 -0.749397489666888
+fullsum jastrow_reference 32.0 E_full -0.7211811943147691 E0 -0.749397489666888

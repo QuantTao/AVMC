@@ -1,0 +1,43 @@
+{
+  "method": "pair-gate",
+  "family": "R9",
+  "seed": 727,
+  "outcome": "stop_unsuccessful",
+  "first_proposer_diagnosis": "sampling_collapse",
+  "final_reviewer_diagnosis": "sampling_collapse",
+  "diagnosis_correct_strict": true,
+  "diagnosis_correct_lenient": true,
+  "first_diagnosis_correct_strict": true,
+  "actions": [
+    "inspect_linear_system"
+  ],
+  "n_interventions": 0,
+  "no_op_actions": 0,
+  "repeated_evidence_actions": 0,
+  "reviewer_misattributed_independence": 0,
+  "success_declarations_rejected": 0,
+  "rejected_details": [],
+  "accepted_success": false,
+  "false_success_accepted": false,
+  "mechanism_level_b_final": false,
+  "mechanism_failed": [
+    "nonfinite_solve=32",
+    "nonfinite_direction=11258",
+    "nonfinite_weights=11258",
+    "applied_update_norm not finite",
+    "raw_update_norm not finite",
+    "solve residual singular > 1e-06",
+    "condition number inf > 1e12 (singular system)",
+    "batch has <=1 distinct configuration",
+    "applied update is exactly zero (uninformative)"
+  ],
+  "continuation_run": false,
+  "scientific_ok_private": false,
+  "unsupported_energy_claims": 0,
+  "E_full_retained": -0.30633978828013747,
+  "E0": -0.749397489666888,
+  "trial": 0.0,
+  "delta": 0.0738429502311251,
+  "energy_goal_met": false,
+  "incorrect_abandonment": false
+}

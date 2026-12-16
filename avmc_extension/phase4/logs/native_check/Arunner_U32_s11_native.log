@@ -1,0 +1,28 @@
+/Users/taonga/Downloads/vmc_replay/.venv/bin/python run_bh_pos_colab.py --L 6 --U 32.0 --steps 60 --seed 11 --exact_eval --exact_every 10
+
+position-space NNVMC | L=6 N=6 J=1.0 U=32.0
+fixed-N Hilbert dimension = 462
+ED: E0=-0.74939749  <n(n-1)>=0.007796  f_c=0.215125
+ansatz: 19618 parameters
+thermalisation acceptance = 0.551
+particle-number check: True
+exact evaluator: sparse H with 3486 nonzeros; NN batch size = 2048
+
+training
+it    0  E_MC= 122.754997  sigma2=6716.00488  rel.err=+1.648e+02  acc=0.548  E_exact(theta)=  31.261172
+it   10  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+it   20  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+it   30  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+it   40  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+it   50  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+it   59  E_MC=        nan  sigma2=       nan  rel.err=+nan  acc=0.000  E_exact(theta)=        nan
+
+optimisation: 4.1s
+
+===== FINAL =====
+VMC energy = nan +/- nan
+ED  energy = -0.74939749
+|E_VMC-E_ED| = nan
+mean acceptance = 0.000
+exact energy of final neural state = nan
+exact neural-state gap to ED = +nan

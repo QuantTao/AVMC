@@ -1,0 +1,12 @@
+{
+  "checkpoint": "0d8ec78972ed8a7aa8952a62d02256cdc5dd8218db8a95149282cc161713ae4a",
+  "wall_seconds": 1.8521467909449711,
+  "failure": null,
+  "checkpoint_is": "final weights",
+  "start_step": 1,
+  "steps_executed": 59,
+  "tag": "restore_trace_ridge",
+  "n_params": 11258,
+  "jax_version": "0.12.1",
+  "precision": "float32 network/solve; float64 diagnostics"
+}

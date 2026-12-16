@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshxIUp121xksrLQ7GPIviFpeLlIg",
+  "object": "chat.completion",
+  "created": 1796707384,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"All 100 steps were accepted without retries or nonfinite energies. The final batch energy was -0.838 J, within the predicted few joules of zero, and the final 25-step mean was -0.610 J. This supports the combined rollback and safeguards, but does not isolate the effect of the learning rate from that of the cap or ridge.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.84,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\"chains\": 512, \"sweeps\": 16, \"p_local\": 0.5},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Re-equilibrate with more chains and allow more moves between updates to improve sampling of rare departures from unit filling without changing their equilibrium probability.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the fresh-chain energy and its SE at the unchanged step-100 weights for comparison with the persistent-chain mean.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.012},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Double the scheduled peak without restarting the schedule. Test whether larger updates improve the energy while retaining the cap and ridge.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The last segment had about 98% unit filling but no zero-information steps. At U/J=32, low movement alone does not diagnose poor mixing. The fresh estimate tests whether the negative training mean is reproducible. Recent applied norms averaged 0.0064, well below the 0.5 cap, so the peak increase is a reasonable test rather than a required repair. All settings are in bounds; one audit and 100 training steps fit the budgets. The estimate applies to step 100, so obtain fresh evidence at the final weights before claiming physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9730,
+    "completion_tokens": 493,
+    "total_tokens": 10223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9727,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

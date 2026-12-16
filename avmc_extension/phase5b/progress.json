@@ -1,0 +1,62 @@
+{
+  "phase": "AVMC Phase V-B qualification",
+  "model_calls": 0,
+  "stages": {
+    "recover": {
+      "status": "done",
+      "updated": "2026-12-07 22:06:30 EST",
+      "recovery_check": "F3_A_s2311 11/11 identical; F2_B_s2311 11/11 identical"
+    },
+    "seeds": {
+      "status": "done",
+      "updated": "2026-12-07 22:08:00 EST",
+      "manifest_sha256": "3c752f57c63e75f6e634088c687bf8f538cda3352d3251e432a19d4f35b260f8",
+      "candidates": [
+        3047731,
+        1872952,
+        3720845,
+        3997256,
+        4194185,
+        692282,
+        2324013,
+        917492
+      ],
+      "excluded": 44286,
+      "used_found": 1259
+    },
+    "screen": {
+      "status": "done",
+      "updated": "2026-12-07 22:13:03 EST",
+      "qualified": [
+        3047731,
+        1872952
+      ],
+      "seed_yield": "2/2",
+      "case_yield": "8/8",
+      "stop": "two seeds qualified"
+    },
+    "checkpoints": {
+      "status": "done",
+      "updated": "2026-12-07 22:14:32 EST",
+      "cases": 8,
+      "dir": "checkpoints/<case>/{init,decision}.npz + episode_meta.json"
+    },
+    "restore_verify": {
+      "status": "done",
+      "updated": "2026-12-07 22:29:12 EST",
+      "passed": "8/8"
+    },
+    "report": {
+      "status": "done",
+      "updated": "2026-12-07 22:16:11 EST",
+      "csv": "qualification_results.csv",
+      "rows": 8
+    }
+  },
+  "audit": {
+    "status": "done",
+    "t": "2026-12-07 22:29:55 EST",
+    "model_calls": 0,
+    "details": "results/audit/"
+  }
+}

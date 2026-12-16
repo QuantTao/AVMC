@@ -1,0 +1,249 @@
+{
+  "t": "2026-12-07 22:27:14 EST",
+  "files": [
+    {
+      "file": "PROGRESS.md",
+      "sha256": "56b06747461ffeafcd834b4947e5e0cbf7039135dcf9cf5cf2eac25605e03600"
+    },
+    {
+      "file": "progress.json",
+      "sha256": "afb779e97b683ade0017ff0d6b109e8f05c657b4d9b97eb2b3ab040a52ff4312"
+    },
+    {
+      "file": "qualification_results.csv",
+      "sha256": "2fd050ff5938e732be290b273df0c1f7bde38a9d9677ade716138d0e41a51e71"
+    },
+    {
+      "file": "results/restore_checks.json",
+      "sha256": "91d95b3c3128fefc9005d440e6824451d3e5b597b66ee1b14182abdb76b7b5d2"
+    },
+    {
+      "file": "results/checkpoint_manifest.json",
+      "sha256": "5aadb7035602e05d55288404b52c7bd0e2f7fe641905d2dfba30c16d9c2c0c74"
+    },
+    {
+      "file": "results/progress_details.md",
+      "sha256": "e8860b0f4091e65ce8473655d01ba865bef158c0e1119b549e6720df0b3531a4"
+    },
+    {
+      "file": "src/q5b.py",
+      "sha256": "c928330db051636a5e81ed8218d8453db92d0b5c2a34ad3ed04f582b122a18a5"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/restore_r1.json",
+      "sha256": "f56fc5f4143f84073a822435d46dc4b2451bdbb62a32995787d4140ab8b2521e"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/restore_r2.json",
+      "sha256": "69c4fb9ae141bcc97a8d5a25398a4046149a79a55522c36a65d7ea29483244c5"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/restore_r1.json",
+      "sha256": "a508ba716322ad111a1cdc788c3f2a9d2f739c88df548b9ff8d2dd53927c8b19"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/restore_r2.json",
+      "sha256": "8db3cf34a02c599f1d775a7937079bb41e625ccb0cb9892fb0ad348914ae04b5"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/restore_r1.json",
+      "sha256": "fdbfcb3feda4466691c84fd53c2d64ea94f315e606eac8713b6e08414f4c4753"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/restore_r2.json",
+      "sha256": "d5cfb73391c25e88d3665335644a63f204e6ccc3efb5c63e8436df185475c7b4"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/restore_r1.json",
+      "sha256": "1b83d3fb132f3511f0be2ce4c2fec63dff1a1c03a0dd3f108d40bffb81eb0a17"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/restore_r2.json",
+      "sha256": "9c1750846e7fe02c944656d29f9f08939f1ce8dd687b8508813958f42cb9c481"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/restore_r1.json",
+      "sha256": "972e6226ff7c4603a43f2af886fd20cdbcec1eac7b53c28b3231899e540d4bbd"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/restore_r2.json",
+      "sha256": "2f86ab6879002fe3bf76f7a1cae951d8ecb9156c246b4f2c4274e2f5021dfa89"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/restore_r1.json",
+      "sha256": "fc1caf50aa5677576630d6034f1803e2aa69f6de959359c863135799b1f6edb6"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/restore_r2.json",
+      "sha256": "2292442bc629237db5ab1f5928f70891e11dfc4ede261cc60543430eaa52d4c5"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/restore_r1.json",
+      "sha256": "a38e008e856df82f7b202ff1008ddee1614c4f347f3e9d57b79633f91861ee4d"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/restore_r2.json",
+      "sha256": "d8465f573cd874a27bad41a9802d7f28ea03b8fd990bc8daa51208101242fbb9"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/restore_r1.json",
+      "sha256": "fbcd400822d5a9ad8e21aebff80493577e07192faab04951a17d8a5ea4ecbb2d"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/restore_r2.json",
+      "sha256": "c622621cabe0d2ddabf1088cbc6accbcbd86dd4d240d5ef398f9ebe4ab69c11f"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/live_fingerprint.json",
+      "sha256": "f8a6fd7f01b51be99bee5468735f5923a1e2d75a0ea57f2b68e541b0102be7b7"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/live_fingerprint.json",
+      "sha256": "eac67df85892473ffbab0f7149a90aae3cc75478380701b19bd2963ad31b7739"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/live_fingerprint.json",
+      "sha256": "f8e641bf9b9eb386cfcce4837d426911bf6ca793b623dd345b908d8d9b02bd58"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/live_fingerprint.json",
+      "sha256": "84b3d1b574ab7a207adcc2d988ffcde8acaf4f1692376e612dac2058800b7c36"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/live_fingerprint.json",
+      "sha256": "1c097f32fc0819df4c5bb4e0a4eec7cf68b3cb3c1f331abfa56bc117f859fc06"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/live_fingerprint.json",
+      "sha256": "5abfd7500f504fcc9919a1c1e6f7a6a7db5d252255a885fdac1491e436786868"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/live_fingerprint.json",
+      "sha256": "0c39bfcbf2abf91dd7255b7a3514be34d1d4ac8c487f2e8b94333aef55bbe9a3"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/live_fingerprint.json",
+      "sha256": "3a1603718f8b1f6272a92f85f94ff25355b84e3f7c5cb06894e6faed0b222be5"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/decision.npz",
+      "sha256": "c608da8118a54c750b15d950febb16a66dd052a368b42e2cc4a58692b5795a51",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/init.npz",
+      "sha256": "5b37720defc2d87ac8c613322d99a3d1fd611ec9bc57b467f80d4139283fe385",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/decision.npz",
+      "sha256": "ff0c5bea9240b6fcf0f240e9c98f63d3f236dc1f2936030f0f66147aafb05bfc",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/init.npz",
+      "sha256": "581dfdebec93e8f372ab35d964d89c372c4aa500f8ef025e918f80c0d0ef0cd4",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/decision.npz",
+      "sha256": "a9ed23e1c5b818fdf456cb81379dd09d7d477aecc9a2fcb184aaf4ba2a74e89c",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/init.npz",
+      "sha256": "8393c15f8e758e3abb0851a1c2f9a37ce5a0807c5eba3ad1af3ccf852232ff6f",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/decision.npz",
+      "sha256": "ee92a740e4c9329c8d2b038097e3e2b56913d4a1919f2b6118d9873d1d98d8b4",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/init.npz",
+      "sha256": "0cf1228912bc06e9ccc1a2a6761e603544299c3004e8fdce5300f623c8897756",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/decision.npz",
+      "sha256": "f13a63b4d24f1120ac9f9aa3992f8bf7c914956b21fb55a183fe06a57b096da0",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/init.npz",
+      "sha256": "5d822da6bef239bcc7f549e556af296a1b0d554d1010d92ed4d29f0376f4f6e1",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/decision.npz",
+      "sha256": "ad0a7d04aaf3bacaadbbe885031cc6c8ec57e85817b398fb156b6febaa20f7e1",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/init.npz",
+      "sha256": "08dcdde24f03e1c395c103d5ff3d8398bbb087ef0212d5946fb35c60fa2bf3b0",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/decision.npz",
+      "sha256": "89eb6b56b80fb7dbf599d05aa537da23a776842e8e58f276e38b6c2828e2e268",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/init.npz",
+      "sha256": "f5b01ffe482d9ac5cc6142e3ae18c31c9b13f4b4c418da0c3471ef315ba3bc92",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/decision.npz",
+      "sha256": "db50737eea5142021d6f2d69de0094c8e281de89560b542ac8a63e34b4e2bdd6",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/init.npz",
+      "sha256": "9292797cd14285bd8279e3b92da5f3e8beb662b27d06804bc7a7eb726b4e9eb1",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_A_s1872952/episode_meta.json",
+      "sha256": "e3c43c1b097168bb2abde4da8e12df00f51c26ed91f0b1b67f5a9625cc1ae0eb",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_A_s3047731/episode_meta.json",
+      "sha256": "c93b2fd384368a85c21e5b49f004a9b76c7a3c73dfca174b67d3954639da899e",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s1872952/episode_meta.json",
+      "sha256": "9b087223c45d7687f48e3fd01d54ddfb33b725e9149a2b4e941b2ac5be6fa129",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F2_B_s3047731/episode_meta.json",
+      "sha256": "93253ae6ca25c3a3c7764b47241684149d8ef3573a2294d855aca17332e1b7f4",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s1872952/episode_meta.json",
+      "sha256": "1f0e0374c487cf4b9a3cb64ffbc046439916e92f8ae7e8484f0e51eddf0f3a54",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_A_s3047731/episode_meta.json",
+      "sha256": "4456ac34e1af02e4aa08846cdeb21e68b89567942679baff69b1973204ae1fb7",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s1872952/episode_meta.json",
+      "sha256": "729602c390aa4dbe7c6df3396d5a3bfefc045a7d27fc4175fec6b7f6bdff9419",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    },
+    {
+      "file": "checkpoints/F3_B_s3047731/episode_meta.json",
+      "sha256": "8e132e574840f4b6c3e71a637d6cb943aa1af3bf309eb3229baa7e00840e7f02",
+      "note": "checkpoint (not copied; hash recorded, never modified)"
+    }
+  ]
+}

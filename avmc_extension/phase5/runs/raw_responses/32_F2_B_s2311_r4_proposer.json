@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese3IP5kYyr75IZ8SmgY2tM0k6LSl",
+  "object": "chat.completion",
+  "created": 1796692380,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"All 200 post-rollback steps were accepted without retries or nonfinite energies. At unchanged final weights, two fresh-chain estimates agreed with the last 50-step training mean of -0.728 J. The fresh probe found 10 configurations and metric rank 9, consistent with a concentrated but informative batch.\",\n      \"evidence_against\": \"The two fresh estimates had local-energy variances of 0.40 and 1.39 J\u00b2. Rare configurations still affect precision, so the small variance of the last training batch is not a reliable convergence test.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"In the final energy estimates, 37 and 41 of 64 chains stayed frozen during measurement. Slow sampling of particle-hole configurations could bias an estimate.\",\n      \"evidence_against\": \"At U/J = 32, the observed 97.5% unit filling makes low movement plausible without trapping. The two evaluations sampled 15 and 16 configurations; their energies differed by only 0.021 J, less than their combined SE of 0.037 J.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": null,\n    \"details\": \"No further training batch is requested. At the declaration weights, I predict an independent fresh-chain total energy near -0.73 J with its upper two-SE limit below 0 J. I expect no failed steps in reserved validation.\"\n  },\n  \"falsifier\": \"An independent fresh-chain estimate whose upper two-SE limit reaches 0 J would fail to confirm the below-bound claim. A nonfinite energy or failed optimizer step during reserved validation would contradict the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"At the declaration weights, distinct-seed fresh-chain estimates were -0.733 \u00b1 0.014 J and -0.712 \u00b1 0.035 J (one SE). Their upper two-SE limits, -0.705 and -0.643 J, are both below the unit-filling trial bound of 0 J. Together with 200 finite accepted steps, this supports physical recovery. The trial bound does not establish that the state is within 0.01 J per site of the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12437,
+    "completion_tokens": 637,
+    "total_tokens": 13074,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12434,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 73,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

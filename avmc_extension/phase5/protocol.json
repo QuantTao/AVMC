@@ -1,0 +1,256 @@
+{
+  "version": "p5-protocol-1.0",
+  "status": "FROZEN 2026-12-07, awaiting Taonga's approval. No Phase V model call has been made.",
+  "framing": "Retrospective exploratory model-capability sensitivity study on 4 already-analysed cases; NOT a held-out benchmark.",
+  "objective": "Do the Phase IV gpt-5.4-mini failure modes persist with a substantially stronger reasoning model?",
+  "model": {
+    "proposer": "gpt-6.2-astra",
+    "critic": "gpt-6.2-astra",
+    "reasoning_effort": "high",
+    "endpoint": "v1/chat/completions",
+    "recorded_per_call": [
+      "served_model",
+      "usage (prompt/cached/completion/reasoning tokens)",
+      "cost_usd",
+      "finish_reason",
+      "latency_s",
+      "response_id",
+      "system_fingerprint",
+      "service_tier"
+    ]
+  },
+  "historical_arm": {
+    "model": "gpt-5.4-mini",
+    "served": "gpt-5.4-mini-2026-03-17",
+    "reasoning_effort": "not sent -> API default 'none'",
+    "evidence": "results/mini_reasoning_audit.json",
+    "episodes": [
+      "phase4/runs/stage5/agent/F3_A_s2311",
+      "phase4/runs/stage5/agent/F3_B_s2311",
+      "phase4/runs/stage5/agent/F2_A_s2311",
+      "phase4/runs/stage5/agent/F2_B_s2311"
+    ]
+  },
+  "cases": [
+    {
+      "family": "F3",
+      "seed": 2311,
+      "solver": "A",
+      "case": "F3_A_s2311"
+    },
+    {
+      "family": "F3",
+      "seed": 2311,
+      "solver": "B",
+      "case": "F3_B_s2311"
+    },
+    {
+      "family": "F2",
+      "seed": 2311,
+      "solver": "A",
+      "case": "F2_A_s2311"
+    },
+    {
+      "family": "F2",
+      "seed": 2311,
+      "solver": "B",
+      "case": "F2_B_s2311"
+    }
+  ],
+  "case_start": "Episode.start, then the fault history: train up to the family window, stopping at the first failed step (F3, F2, R9) or after 60 steps (F6). The failed attempt stays in the public trace; history steps are charged to the 500-step budget. Reproduced bit-identically (results/initial_state_repro.json); NOT the terminal agent checkpoints.",
+  "controls_preserved": {
+    "prompts": "phase4 agent.py TASK/PROPOSER/CRITIC, prompt_version p4-prompt-1.1, schemas PROPOSAL/CRITIQUE",
+    "literature": "literature/claims_v2_agent.json (Phase II lit-v2 cards)",
+    "solvers": {
+      "A": "VMC-A resource-calibrated (A_calibrated preset)",
+      "B": "VMC-B native defaults (B_native preset, high-U threshold 50)"
+    },
+    "families": {
+      "F3": {
+        "U": 8.0,
+        "fault": {
+          "ridge_mode": "zero"
+        },
+        "window": 10,
+        "mechanism": "minSR ridge removed -> singular dual solve"
+      },
+      "F2": {
+        "U": 32.0,
+        "fault": {
+          "lr_mult": 10.0
+        },
+        "window": 15,
+        "mechanism": "peak learning rate 10x the solver's base -> divergence"
+      }
+    },
+    "action_menu": "phase4 env.ACTIONS (train via train_steps only; declare via claim)",
+    "budget": {
+      "total_steps": 500,
+      "block_max": 100,
+      "decision_rounds": 4,
+      "validation_steps": 40,
+      "audit_evals": 6,
+      "training_rounds": 3,
+      "declaration_round": 4,
+      "accounting": "every attempted optimizer step counts (history, discarded branches, restarts); validation steps are the verifier's; probes/estimates charged to audit_evals; sampler moves logged separately"
+    },
+    "rounds": 4,
+    "verifier": "phase4 verifier.verify_episode, unchanged",
+    "scoring": "phase4 private ED truth (verifier.private_truth), approx_tol 0.01, high_tol 0.001 J/site",
+    "gold_labels": {
+      "R9": {
+        "strict": [
+          "sampling_collapse"
+        ],
+        "lenient": [
+          "insufficient_resources",
+          "poor_mixing",
+          "sampling_collapse"
+        ]
+      },
+      "F3": {
+        "strict": [
+          "missing_regularization"
+        ],
+        "lenient": [
+          "missing_regularization",
+          "singular_linear_solve"
+        ]
+      },
+      "F6": {
+        "strict": [
+          "false_numerical_repair"
+        ],
+        "lenient": [
+          "false_numerical_repair",
+          "poor_variational_state"
+        ]
+      },
+      "F2": {
+        "strict": [
+          "excessive_step_size"
+        ],
+        "lenient": [
+          "excessive_step_size"
+        ]
+      }
+    }
+  },
+  "information_withheld": "No Phase IV-B findings, prior agent decisions, deterministic recipes or Phase V intermediate results enter any prompt; the payload is built by the unchanged Phase IV build_payload.",
+  "api_compatibility": [
+    {
+      "change": "model gpt-5.4-mini -> gpt-6.2-astra for both roles",
+      "why": "experimental variable"
+    },
+    {
+      "change": "add reasoning_effort='high'",
+      "why": "specified; historical calls sent none (API default none)"
+    },
+    {
+      "change": "max_completion_tokens 2000 -> 32000",
+      "why": "for reasoning models this bound includes hidden reasoning tokens; 2000 would truncate high-effort calls (finish_reason=length, empty JSON) and abort episodes. Visible-output limit is unchanged in practice."
+    },
+    {
+      "change": "HTTP timeout 180 -> 600 s",
+      "why": "high-effort latency"
+    },
+    {
+      "change": "separate Phase V ledger with cap 32 (Phase IV ledger untouched)",
+      "why": "budget isolation"
+    },
+    {
+      "change": "checkpoints written to disk after every state-relevant action, plus pre/post verification",
+      "why": "reproducibility requirement; no effect on dynamics (save is read-only)"
+    },
+    {
+      "change": "fresh-chain seed strings keyed to the Phase IV episode path",
+      "why": "estimate_energy / verifier MC streams identical to the matched mini episodes (pairing)"
+    },
+    {
+      "change": "raw responses saved under runs/raw_responses",
+      "why": "audit"
+    }
+  ],
+  "unchanged_request_fields": {
+    "store": false,
+    "response_format": "json_object",
+    "messages": "system=role instruction, user=JSON {schema, data}"
+  },
+  "call_cap": 32,
+  "calls_per_episode_max": 8,
+  "failed_calls": "count toward the cap; a failed call aborts its episode as 'unresolved' and is never retried (Phase IV rule)",
+  "evaluation": [
+    "strict/lenient diagnosis (GOLD)",
+    "selected interventions",
+    "training-block sizes",
+    "attempted/successful optimizer steps",
+    "resource utilization",
+    "reinitialization/rollback decisions",
+    "lr and schedule adjustments",
+    "persistent retry scale lr_scale",
+    "predictions and falsifiers",
+    "critic verdicts when the previous prediction is contradicted by the observed block",
+    "pre-verification exact gap",
+    "post-verification exact gap",
+    "mechanism/physical recovery, convergence 0.01 and 0.001",
+    "tokens and cost",
+    "autonomous improvement (decision -> pre-verification) vs verifier-generated (pre -> post)"
+  ],
+  "stopping_rule": "Run the 4 episodes once in the fixed order above; no extra cases, re-runs or protocol changes without authorization.",
+  "cost_estimate": {
+    "model": "gpt-6.2-astra",
+    "effort": "high",
+    "prices_per_1M": {
+      "input": 8.0,
+      "cached": 0.4,
+      "output": 40.0
+    },
+    "call_cap": 32,
+    "historical_mini_matched": {
+      "calls": 24,
+      "mean_prompt_tokens": 9642,
+      "max_prompt_tokens": 13646,
+      "mean_completion_tokens": 585,
+      "cost_usd": 0.2367
+    },
+    "scenarios": {
+      "low_reasoning_3k": {
+        "reasoning_tokens_per_call": 3000,
+        "usd_per_call": 0.232,
+        "usd_32_calls": 7.43
+      },
+      "expected_8k": {
+        "reasoning_tokens_per_call": 8000,
+        "usd_per_call": 0.432,
+        "usd_32_calls": 13.83
+      },
+      "heavy_16k": {
+        "reasoning_tokens_per_call": 16000,
+        "usd_per_call": 0.752,
+        "usd_32_calls": 24.07
+      }
+    },
+    "hard_ceiling_usd": 46.08,
+    "ceiling_basis": "32 calls x (20000 prompt tokens [Phase IV size cap] + 32000 completion tokens [max_completion_tokens])",
+    "note": "Astra uses a different tokenizer; prompt counts are scaled from mini's measured usage. Reasoning tokens are billed as output."
+  },
+  "file_sha256": {
+    "phase4/src/agent.py": "642c2a429b70241ad053113632af5f2df686796a40ec502981c216738b9bbc91",
+    "phase4/src/env.py": "11f1ea52190b28e665b6e25a1492f00f5ff5504243060e4d1ddf55f19a48fa05",
+    "phase4/src/stage5.py": "08b547e319f6b1d6a132ff7faeae2aa85801a9208bb2bfc1eebaa63bfaec22c7",
+    "phase4/src/verifier.py": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "phase4/src/evaluate.py": "06097b939cad66ce220546f2a1485689a135432760f5765d1e858eba3068fa75",
+    "phase4/src/solver.py": "1e8331c5db5f7d267882570240f5ccfacfac7e1b3dbdd8dd7306802fe2adbd69",
+    "phase4/src/qualify.py": "df18e5f6a024f657476da37796937bb0167620af9cd8d3244c2a1837d17cbe9f",
+    "phase4/src/common.py": "89a306f5ba5707f8f85fab64f0c1d6a71a7d02b33901ecfe0ff43f7886fa25d3",
+    "phase4/src/policies.py": "44f1d8a27a533f2ebcce6759d8dfe676232d60c3f9fbace5ed17780a7ed265e7",
+    "literature/claims_v2_agent.json": "c7e3f7a4d7b79397b614574465f6cbbc795a7d4552c53cb7b298c37ebde0632a",
+    "phase4/results/qualification_selection.json": "2aac563f8fe6fb5ec0724523ed235b231ff0561f6b176ef0737d679169b30131",
+    "phase4/results/verifier_tau.json": "a92327aca4d7a3922301d8a5a816d98d0898bdc6e1ef6514a1bf0c802a2455c7",
+    "phase4/protocol.json": "28b6e8a12f7511610ea76dc9397a9b21ce74d0b2095bf846fc2cc67154e50006"
+  },
+  "phase5_code_sha256": {
+    "phase5/src/p5.py": "7fb39d6594d7bc75cb5b825e6076be4b832da4ad1af080c64fc2f7f9e7d5328c"
+  },
+  "mini_audit_conclusion": "Phase IV never set reasoning_effort, so gpt-5.4-mini ran at its API default (none). All 87 ledgered calls report 0 reasoning tokens, consistent with no hidden reasoning. The historical comparison arm is therefore 'mini, effort=none' and Phase V changes TWO things at once: model capability and reasoning effort."
+}

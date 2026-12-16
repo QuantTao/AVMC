@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esco8A6ArrRzZ8dR3Gxx8CUs9bwmF",
+  "object": "chat.completion",
+  "created": 1796687596,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At unchanged step-200 weights, the fresh-chain energy was \u22122.9693 J, within 0.021 J of the predicted \u22122.99 J. Its upper two-SE limit was \u22122.9507 J, below zero. The probe found 29 distinct configurations, within the predicted range of 20\u201345, and metric rank 28. No training was requested, so this round did not test solve stability.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.99,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 updates after the ridge repair were accepted. At the declaration weights, the fresh audit found no frozen chains or nonfinite local energies, and its energy estimate was well below the 0 J trial bound. This supports physical recovery. The reported SE measures sampling uncertainty, not the gap to the variational optimum, so convergence within 0.01 J per site is not established. No further actions or training are requested; the validation reserve remains intact.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12068,
+    "completion_tokens": 285,
+    "total_tokens": 12353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12065,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

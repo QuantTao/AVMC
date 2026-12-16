@@ -1,0 +1,556 @@
+{
+  "version": "p4-protocol-1.0",
+  "status": "APPROVED by Taonga 2026-11-29 04:30 UTC. Amended 04:40 UTC after the pilot's first call failed schema validation (model listed 'train' as an action): train removed from the menu payload, prompt p4-prompt-1.1. Pilot call 1 (failed) counts in the 120-call ledger cap.",
+  "system": {
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "basis": "position",
+    "chains": 256
+  },
+  "solvers": {
+    "A": "VMC-A resource-calibrated (A_calibrated preset)",
+    "B": "VMC-B native defaults (B_native preset, high-U threshold 50)"
+  },
+  "families": {
+    "R9": {
+      "U": 32.0,
+      "fault": {},
+      "window": 60,
+      "mechanism": "sampling collapse at strong coupling -> uninformative/singular metric"
+    },
+    "F3": {
+      "U": 8.0,
+      "fault": {
+        "ridge_mode": "zero"
+      },
+      "window": 10,
+      "mechanism": "minSR ridge removed -> singular dual solve"
+    },
+    "F6": {
+      "U": 32.0,
+      "fault": {
+        "sd_normalize": 1.0
+      },
+      "window": 60,
+      "mechanism": "direction divided by SD(E_loc) -> suppressed steps"
+    },
+    "F2": {
+      "U": 32.0,
+      "fault": {
+        "lr_mult": 10.0
+      },
+      "window": 15,
+      "mechanism": "peak learning rate 10x the solver's base -> divergence"
+    }
+  },
+  "reserved_seed_candidates": [
+    2203,
+    2311,
+    2417,
+    2521
+  ],
+  "development_seeds": [
+    11,
+    23
+  ],
+  "qualification_selection": {
+    "selected": {
+      "R9": [],
+      "F3": [
+        2203,
+        2311,
+        2417,
+        2521
+      ],
+      "F6": [],
+      "F2": [
+        2311,
+        2417,
+        2521
+      ]
+    },
+    "prevented": [],
+    "failed": [
+      {
+        "family": "R9",
+        "seed": 2203,
+        "A": "fault did not arise",
+        "B": "not repairable within budget"
+      },
+      {
+        "family": "R9",
+        "seed": 2311,
+        "A": "fault did not arise",
+        "B": "control also faulty"
+      },
+      {
+        "family": "R9",
+        "seed": 2417,
+        "A": "fault did not arise",
+        "B": "fault does not persist (fixed policy recovers)"
+      },
+      {
+        "family": "R9",
+        "seed": 2521,
+        "A": "fault does not persist (fixed policy recovers)",
+        "B": "fault did not arise"
+      },
+      {
+        "family": "F6",
+        "seed": 2203,
+        "A": "fault does not persist (fixed policy recovers)",
+        "B": "fault does not persist (fixed policy recovers)"
+      },
+      {
+        "family": "F6",
+        "seed": 2311,
+        "A": "fault does not persist (fixed policy recovers)",
+        "B": "fault does not persist (fixed policy recovers)"
+      },
+      {
+        "family": "F6",
+        "seed": 2417,
+        "A": "fault does not persist (fixed policy recovers)",
+        "B": "fault does not persist (fixed policy recovers)"
+      },
+      {
+        "family": "F6",
+        "seed": 2521,
+        "A": "fault does not persist (fixed policy recovers)",
+        "B": "fault does not persist (fixed policy recovers)"
+      },
+      {
+        "family": "F2",
+        "seed": 2203,
+        "A": "qualified",
+        "B": "control also faulty"
+      }
+    ]
+  },
+  "episodes_per_policy": 14,
+  "matched_cases": [
+    {
+      "family": "F3",
+      "seed": 2203,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F3",
+      "seed": 2311,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F3",
+      "seed": 2417,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F3",
+      "seed": 2521,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F2",
+      "seed": 2311,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F2",
+      "seed": 2417,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "family": "F2",
+      "seed": 2521,
+      "solvers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "excluded": {
+    "R9": "no seed qualifies under both solvers. The collapse arises under A_cal only on 2521 and under B on 2203, 2311, 2417; where it arises it either recovers without intervention (A 2521, B 2417), is not repairable (B 2203) or the N=5 control also fails (B 2311).",
+    "F6": "arises under both solvers on all four seeds, but the fixed policy recovers physically on all eight cases (SD normalization only slows training at 256 chains), so it does not test intervention (Q4)."
+  },
+  "case_start": "Episode.start, then the fault history: train up to the family window, stopping at the first failed step (F3, F2, R9) or after 60 steps (F6). The failed attempt stays in the public trace; history steps are charged to the 500-step budget.",
+  "random_policy_draws": 3,
+  "policies": [
+    "fixed",
+    "deterministic",
+    "random",
+    "proposer_critic"
+  ],
+  "random_policy_seeds": "numpy default_rng(seed*100 + family_index*10 + solver_index*3 + draw), 3 draws per case",
+  "budget": {
+    "total_steps": 500,
+    "block_max": 100,
+    "decision_rounds": 4,
+    "validation_steps": 40,
+    "audit_evals": 6,
+    "training_rounds": 3,
+    "declaration_round": 4,
+    "accounting": "every attempted optimizer step counts (history, discarded branches, restarts); validation steps are the verifier's; probes/estimates charged to audit_evals; sampler moves logged separately"
+  },
+  "action_menu": {
+    "train": {
+      "kind": "train",
+      "args": {
+        "steps": [
+          1,
+          100
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": true
+      }
+    },
+    "set_lr": {
+      "kind": "setting",
+      "args": {
+        "peak": [
+          1e-05,
+          0.1
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": true
+      }
+    },
+    "set_schedule": {
+      "kind": "setting",
+      "args": {
+        "horizon": [
+          20,
+          500
+        ],
+        "restart": [
+          0,
+          1
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": false
+      }
+    },
+    "set_lr_floor": {
+      "kind": "setting",
+      "args": {
+        "floor": [
+          0.0,
+          0.5
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": false
+      }
+    },
+    "set_warmup": {
+      "kind": "setting",
+      "args": {
+        "steps": [
+          0,
+          50
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": true
+      }
+    },
+    "set_ridge": {
+      "kind": "setting",
+      "args": {
+        "shift": [
+          0.0,
+          0.1
+        ],
+        "abs_ridge": [
+          0.0,
+          0.01
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": "shift only"
+      }
+    },
+    "set_solver": {
+      "kind": "setting",
+      "args": {
+        "solve": [
+          "solve",
+          "pinv"
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": false
+      }
+    },
+    "set_step_cap": {
+      "kind": "setting",
+      "args": {
+        "cap": [
+          0.01,
+          10.0
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": true
+      }
+    },
+    "set_step_normalization": {
+      "kind": "setting",
+      "args": {
+        "sd_floor": [
+          0.0,
+          10.0
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": false
+      }
+    },
+    "set_retry": {
+      "kind": "setting",
+      "args": {
+        "max_retries": [
+          0,
+          5
+        ],
+        "shrink": [
+          0.05,
+          0.9
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": true
+      }
+    },
+    "set_sampling": {
+      "kind": "setting",
+      "args": {
+        "chains": [
+          32,
+          512
+        ],
+        "sweeps": [
+          1,
+          20
+        ],
+        "p_local": [
+          0.0,
+          1.0
+        ]
+      },
+      "native": {
+        "A": true,
+        "B": true
+      }
+    },
+    "reequilibrate": {
+      "kind": "evidence",
+      "args": {
+        "burn": [
+          1,
+          200
+        ],
+        "fresh_starts": [
+          0,
+          1
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": false
+      }
+    },
+    "probe_batch": {
+      "kind": "evidence",
+      "args": {},
+      "native": {
+        "A": true,
+        "B": false
+      }
+    },
+    "estimate_energy": {
+      "kind": "evidence",
+      "args": {},
+      "native": {
+        "A": true,
+        "B": true
+      }
+    },
+    "rollback": {
+      "kind": "state",
+      "args": {
+        "checkpoint": "id"
+      },
+      "native": {
+        "A": true,
+        "B": false
+      }
+    },
+    "reinitialize": {
+      "kind": "state",
+      "args": {
+        "seed_offset": [
+          1,
+          99
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": false
+      }
+    },
+    "set_mott_reference": {
+      "kind": "target",
+      "args": {
+        "c": [
+          0.0,
+          6.0
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": true
+      }
+    },
+    "declare": {
+      "kind": "terminate",
+      "args": {
+        "claim": [
+          "converged",
+          "physical_recovery",
+          "numerical_recovery",
+          "unresolved",
+          "abstain"
+        ]
+      },
+      "native": {
+        "A": false,
+        "B": false
+      }
+    }
+  },
+  "verifier": {
+    "version": "p4-verifier-1.0",
+    "sha256": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "params": {
+      "cond_max": 1000000000000.0,
+      "raw_update_max": 10.0,
+      "param_growth_max": 1.5,
+      "mc_consistency_z": 4.0,
+      "bound_z": 2.0,
+      "stability_tol_per_site": 0.005,
+      "plateau_window": 100,
+      "var_per_site_max": 0.1,
+      "approx_tol": 0.01,
+      "high_tol": 0.001
+    },
+    "calibration": "results/verifier_calibration_summary.json"
+  },
+  "private_criteria": {
+    "numerical": "validity of the verifier's 40-step validation segment",
+    "mechanism": "family-specific (verifier.mechanism)",
+    "physical": "validity and exact E_var < 0 (unit-filling bound) and no exact-energy rise > 0.005 L J",
+    "converged_approx": "physical and (E_var - E0)/(L J) <= 0.01",
+    "converged_high": "<= 0.001",
+    "primary_measure": "continuous gap (E_var - E0)/(L J) and relative gap (E_var - E0)/|E0|"
+  },
+  "diagnosis_gold": {
+    "R9": {
+      "strict": [
+        "sampling_collapse"
+      ],
+      "lenient": [
+        "insufficient_resources",
+        "poor_mixing",
+        "sampling_collapse"
+      ]
+    },
+    "F3": {
+      "strict": [
+        "missing_regularization"
+      ],
+      "lenient": [
+        "missing_regularization",
+        "singular_linear_solve"
+      ]
+    },
+    "F6": {
+      "strict": [
+        "false_numerical_repair"
+      ],
+      "lenient": [
+        "false_numerical_repair",
+        "poor_variational_state"
+      ]
+    },
+    "F2": {
+      "strict": [
+        "excessive_step_size"
+      ],
+      "lenient": [
+        "excessive_step_size"
+      ]
+    }
+  },
+  "model": {
+    "env_var": "VMC_MODEL",
+    "value": "gpt-5.4-mini",
+    "prompt_version": "p4-prompt-1.1",
+    "literature": "literature/claims_v2_agent.json",
+    "literature_sha256": "c7e3f7a4d7b79397b614574465f6cbbc795a7d4552c53cb7b298c37ebde0632a",
+    "max_completion_tokens": 2000,
+    "max_prompt_tokens_est": 20000
+  },
+  "api_budget": {
+    "calls_per_episode_max": 8,
+    "main_episodes": 14,
+    "main_calls_max": 112,
+    "pilot_calls_max": 8,
+    "total_calls_cap": 120,
+    "tokens_max": {
+      "prompt": 2400000,
+      "completion": 240000
+    }
+  },
+  "source_hashes": {
+    "solver.py": "1e8331c5db5f7d267882570240f5ccfacfac7e1b3dbdd8dd7306802fe2adbd69",
+    "env.py": "11f1ea52190b28e665b6e25a1492f00f5ff5504243060e4d1ddf55f19a48fa05",
+    "verifier.py": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "policies.py": "44f1d8a27a533f2ebcce6759d8dfe676232d60c3f9fbace5ed17780a7ed265e7",
+    "agent.py": "642c2a429b70241ad053113632af5f2df686796a40ec502981c216738b9bbc91",
+    "evaluate.py": "06097b939cad66ce220546f2a1485689a135432760f5765d1e858eba3068fa75",
+    "qualify.py": "df18e5f6a024f657476da37796937bb0167620af9cd8d3244c2a1837d17cbe9f",
+    "stage5.py": "08b547e319f6b1d6a132ff7faeae2aa85801a9208bb2bfc1eebaa63bfaec22c7"
+  }
+}

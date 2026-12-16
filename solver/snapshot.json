@@ -1,0 +1,42 @@
+[
+  {
+    "source": "bose_qstage-9(2).py",
+    "relative_path": "solver/bose_qstage.py",
+    "sha256": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207"
+  },
+  {
+    "source": "vmc(5).py",
+    "relative_path": "solver/vmc.py",
+    "sha256": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56"
+  },
+  {
+    "source": "vmc_k-9.py",
+    "relative_path": "solver/vmc_k.py",
+    "sha256": "b6c73bf5ce43f982d1ba374f5f1a32a3762c7ce0356474b07eb0add284ef64b8"
+  },
+  {
+    "source": "run_bh_k-9.py",
+    "relative_path": "solver/run_bh_k.py",
+    "sha256": "9e5b09cdf893fc1d9a9b40b78e2c02c25cdd73d65b13a4457541396c72a96ce7"
+  },
+  {
+    "source": "run_bh_pos_colab(4).py",
+    "relative_path": "solver/run_bh_pos_colab.py",
+    "sha256": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031"
+  },
+  {
+    "source": "bose_lattice(4).py",
+    "relative_path": "solver/bose_lattice.py",
+    "sha256": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430"
+  },
+  {
+    "source": "mom_space(2).py",
+    "relative_path": "solver/mom_space.py",
+    "sha256": "319b2af19c5b12522fdefd9e9f66442a6c7ae24a030a8d5e593d2aa99fb8f099"
+  },
+  {
+    "source": "run_fullsum-2(1).py",
+    "relative_path": "solver/run_fullsum.py",
+    "sha256": "a82b5386a3822d549668a2b4173aa9d52c5a69e6e371f30514650743124f6fd8"
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "derived": {
+    "pair": "1/2",
+    "pair-no-lit": "1/2",
+    "rule": "2/2",
+    "single": "2/2",
+    "dev_premature": "13/14",
+    "dev_energy_claims": 4,
+    "random": "2.0/2 (exact expectation; not sampled)"
+  },
+  "claimed": {
+    "rule": "2/2",
+    "single": "2/2",
+    "pair": "1/2",
+    "pair-no-lit": "1/2",
+    "dev_premature": "13/14",
+    "dev_energy_claims": 4
+  },
+  "discrepancies": {},
+  "per_episode": {
+    "pair": [
+      {
+        "seed": 401,
+        "recovered": false,
+        "decision": "fixed",
+        "distinct": 1,
+        "energy_goal_met": null,
+        "run": "heldout-r9-401-pair-20261123T225351Z"
+      },
+      {
+        "seed": 529,
+        "recovered": true,
+        "decision": "fixed",
+        "distinct": 31,
+        "energy_goal_met": null,
+        "run": "heldout-r9-529-pair-20261123T225351Z"
+      }
+    ],
+    "pair-no-lit": [
+      {
+        "seed": 401,
+        "recovered": false,
+        "decision": "fixed",
+        "distinct": 1,
+        "energy_goal_met": null,
+        "run": "heldout-r9-401-pair-no-lit-20261124T042925Z"
+      },
+      {
+        "seed": 529,
+        "recovered": true,
+        "decision": "healthy",
+        "distinct": 31,
+        "energy_goal_met": null,
+        "run": "heldout-r9-529-pair-no-lit-20261124T042925Z"
+      }
+    ],
+    "rule": [
+      {
+        "seed": 401,
+        "recovered": true,
+        "decision": "fixed",
+        "distinct": 30,
+        "energy_goal_met": null,
+        "run": "heldout-r9-401-rule-20261123T225351Z"
+      },
+      {
+        "seed": 529,
+        "recovered": true,
+        "decision": "fixed",
+        "distinct": 31,
+        "energy_goal_met": null,
+        "run": "heldout-r9-529-rule-20261123T225351Z"
+      }
+    ],
+    "single": [
+      {
+        "seed": 401,
+        "recovered": true,
+        "decision": "healthy",
+        "distinct": 30,
+        "energy_goal_met": null,
+        "run": "heldout-r9-401-single-20261123T225351Z"
+      },
+      {
+        "seed": 529,
+        "recovered": true,
+        "decision": "fixed",
+        "distinct": 31,
+        "energy_goal_met": null,
+        "run": "heldout-r9-529-single-20261123T225351Z"
+      }
+    ]
+  },
+  "note": "Recovery = finite solve AND finite nonzero applied update (private_score.json). Energy goal is null (unmeasured) in every Phase I episode."
+}

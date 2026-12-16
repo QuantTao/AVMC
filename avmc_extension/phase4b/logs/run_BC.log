@@ -1,0 +1,49 @@
+B+C [------------------------------] 0/28   0.0m eta   nanm                                         /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py:284: RuntimeWarning: Mean of empty slice
+  batch_energy_last=rows[-1].get("energy"), batch_variance_mean=np.nanmean(a("variance")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py:287: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(a("raw_update_norm")), applied_update_mean=np.nanmean(a("applied_update_norm"))))
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+B+C [#-----------------------------] 1/28   0.2m eta   6.6m B F2_A_s2311 d=None                     B+C [##----------------------------] 2/28   0.4m eta   5.5m B F2_B_s2311 d=None                     B+C [###---------------------------] 3/28   0.6m eta   5.0m B F2_A_s2417 d=None                     B+C [####--------------------------] 4/28   0.7m eta   4.3m B F2_B_s2417 d=None                     B+C [#####-------------------------] 5/28   0.8m eta   3.9m B F2_A_s2521 d=None                     B+C [######------------------------] 6/28   1.0m eta   3.8m B F2_B_s2521 d=None                     B+C [#######-----------------------] 7/28   1.6m eta   4.7m B F3_A_s2203 d=0.003572397201053438     B+C [########----------------------] 8/28   2.1m eta   5.2m B F3_B_s2203 d=1.0900642508623066       B+C [#########---------------------] 9/28   2.6m eta   5.5m B F3_A_s2311 d=0.007950518460515013     B+C [##########--------------------] 10/28   3.1m eta   5.7m B F3_B_s2311 d=3.410772787146048        B+C [###########-------------------] 11/28   3.7m eta   5.7m B F3_A_s2417 d=0.0031564261413588777    B+C [############------------------] 12/28   4.3m eta   5.7m B F3_B_s2417 d=0.004247139496850109     B+C [#############-----------------] 13/28   4.8m eta   5.6m B F3_A_s2521 d=0.003215153823342254     B+C [###############---------------] 14/28   5.3m eta   5.3m B F3_B_s2521 d=1.1239901396952592       B+C [################--------------] 15/28   5.5m eta   4.8m C F2_A_s2311 d=None                     B+C [#################-------------] 16/28   5.7m eta   4.3m C F2_B_s2311 d=None                     B+C [##################------------] 17/28   5.8m eta   3.8m C F2_A_s2417 d=None                     B+C [###################-----------] 18/28   6.0m eta   3.3m C F2_B_s2417 d=None                     B+C [####################----------] 19/28   6.1m eta   2.9m C F2_A_s2521 d=None                     B+C [#####################---------] 20/28   6.3m eta   2.5m C F2_B_s2521 d=None                     B+C [######################--------] 21/28   6.8m eta   2.3m C F3_A_s2203 d=0.0044536858287445025    B+C [#######################-------] 22/28   7.4m eta   2.0m C F3_B_s2203 d=1.4853276978490353       B+C [########################------] 23/28   7.9m eta   1.7m C F3_A_s2311 d=0.06148906420051962      B+C [#########################-----] 24/28   8.5m eta   1.4m C F3_B_s2311 d=3.504053713251381        B+C [##########################----] 25/28   9.0m eta   1.1m C F3_A_s2417 d=0.003482102856608771     Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py", line 535, in <module>
+    main()
+    ~~~~^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py", line 524, in main
+    cmd_run(("B", "C"))
+    ~~~~~~~^^^^^^^^^^^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py", line 351, in cmd_run
+    r = continue_arm(f, s, v, a)
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py", line 308, in continue_arm
+    pts = [eval_point(ep, case, 0, True, t0) | dict(checkpoint=True)]
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4b/src/cf.py", line 270, in eval_point
+    mc = mc_eval(ep.sv, st["params"], mc_seed(case, k))
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/evaluate.py", line 92, in mc_eval
+    x, acc_b, st_b = smp(params, x, lam, k1, burn * s.L)
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/solver.py", line 223, in run
+    x, acc, st, changed = sweep(p, x, lam, key, n_steps)
+                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/solver.py", line 216, in sweep
+    lp = log_psi(p, x, lam)
+  File "/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/sources/A/bose_qstage.py", line 127, in log_psi
+    o = model.apply(p, occ, lam, train=False)
+  File "/Users/taonga/Downloads/vmc_replay/faultlab/lab.py", line 129, in __call__
+    tok = nn.Embed(num_embeddings=c.particles + 1, features=c.width)(jnp.clip(occ, 0, c.particles))
+  File "/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/flax/linen/linear.py", line 1156, in setup
+    self.embedding = self.param(
+                     ~~~~~~~~~~^
+      'embedding',
+      ^^^^^^^^^^^^
+    ...<2 lines>...
+      self.param_dtype,
+      ^^^^^^^^^^^^^^^^^
+    )
+    ^
+flax.errors.ScopeParamShapeError: For parameter "embedding" in "/Embed_0", the given initializer is expected to generate shape (7, 24), but the existing parameter it received has shape (7, 32). (https://flax.readthedocs.io/en/latest/api_reference/flax.errors.html#flax.errors.ScopeParamShapeError)
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.

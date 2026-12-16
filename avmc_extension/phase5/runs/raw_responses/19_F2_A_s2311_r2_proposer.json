@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscpD7F9sX5EoQ5Vu86soWiz1I7oE",
+  "object": "chat.completion",
+  "created": 1796687663,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.88,\n      \"evidence_for\": \"All 100 steps were accepted without retries or nonfinite energies. The last two 25-step means were -0.722 and -0.717 J, and no batch had zero information. At U/J=32, strong concentration on unit filling is physically plausible.\",\n      \"evidence_against\": \"The negative energies come from training chains. With about five distinct configurations per late batch, rare defects could still be underrepresented.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.12,\n      \"evidence_for\": \"Only 3.5% of chains changed in the final segment, and mean local-energy variance varied from 7.42 to 0.94 J\u00b2 between the last two segments. Persistent chains could miss configurations that matter for the energy.\",\n      \"evidence_against\": \"Low movement is expected when nearly 98% of samples have unit filling. Defects continued to appear, and the late energy means agreed despite the variance difference.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 12,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Sample more rare defects per batch and allow more moves between updates. Keep the proposal mixture, variational family, and step controls unchanged.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"At the step-100 weights, test whether a fresh-chain estimate with a usable SE supports the negative training energy before further optimization.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.74,\n    \"details\": \"I expect the fresh estimate to be near -0.72 J total with its upper two-SE margin below zero. I expect 100 accepted steps and a final 25-step mean between -0.80 and -0.65 J, with at most a modest improvement over the current plateau.\"\n  },\n  \"falsifier\": \"A fresh estimate with no usable SE or with E + 2 SE >= 0 would fail the independent-energy test. Any nonfinite or failed step, or a final 25-step mean outside [-0.80, -0.65] J, would contradict the training prediction.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"Numerical stability is observed, but the changed variational family has not yet had a fresh-chain energy check. A negative plateau alone does not establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9198,
+    "completion_tokens": 903,
+    "total_tokens": 10101,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9195,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 267,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

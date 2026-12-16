@@ -1,0 +1,7 @@
+{
+  "checkpoint": "4b3c23a257cb502e6317649272503d2bd53928f30bc2ac7ce98fd3c6d67aa979",
+  "wall_seconds": 12.958407712000053,
+  "failure": null,
+  "checkpoint_is": "final weights",
+  "n_params": 11258
+}

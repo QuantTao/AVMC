@@ -1,0 +1,11 @@
+{
+  "method": "pair",
+  "seed": 401,
+  "first_action": "resample",
+  "immediate_stop": false,
+  "ridge_interventions": 0,
+  "resampling_checks": 1,
+  "decision": "healthy",
+  "claimed_energy_goal": false,
+  "rejected_slots": 0
+}

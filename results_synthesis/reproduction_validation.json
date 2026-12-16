@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "three_output_locations_verified": true,
+  "byte_identical_files": 74,
+  "all_csvs_reports_figures_identical": true,
+  "random_manifest_equal_after_normalizing_output_paths": true,
+  "exception": "Only random_baseline/manifest.json contains differing output directory paths.",
+  "analysis_checks_passed": 24,
+  "source_files_unchanged": true
+}

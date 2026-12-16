@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshvZlR1Azc6oHkLrQlecRIGpvZdW",
+  "object": "chat.completion",
+  "created": 1796707277,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"With no training and unchanged step-200 weights, the two distinct-seed audits returned \u22120.721 \u00b1 0.017 J and \u22120.673 \u00b1 0.042 J. Both means lie in the predicted range of \u22120.81 to \u22120.61 J. Their upper two-SE limits are \u22120.687 J and \u22120.590 J, both below zero. The means differ by 1.1 combined SEs, below the stated three-SE threshold.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 replay steps were finite and accepted. Most audit chains did not move during measurement, which limits precision for rare defects but is plausible given the 97.7% unit-filling fraction in late training. Both fresh audits sampled multiple configurations and place the endpoint energy well below the 0 J trial bound. This supports physical recovery without establishing that the energy is within 0.01 J per site of the variational optimum. No further action or training is requested.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12472,
+    "completion_tokens": 299,
+    "total_tokens": 12771,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12469,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

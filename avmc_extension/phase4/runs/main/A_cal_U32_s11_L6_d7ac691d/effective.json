@@ -1,0 +1,11 @@
+{
+  "large_u": false,
+  "lr": 0.01,
+  "shift": 0.01,
+  "cap": "inf",
+  "warmup_active": false,
+  "warmup": 0,
+  "mott_ref": 0.0,
+  "mott_source": "off",
+  "step_path": "A_native"
+}

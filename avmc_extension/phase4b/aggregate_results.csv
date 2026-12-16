@@ -1,0 +1,49 @@
+arm,arm_label,family,solver,n,numerical,mechanism,physical,converged_001,converged_0001,pre_verification_le_001,pre_verification_below_trial,finite_delta,median_delta_post,median_delta_pre,mean_attempted_total,mean_attempted_cont
+A,historical agent,F2,A,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,5.333333333333333,0.0
+A,historical agent,F2,B,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,5.0,0.0
+A,historical agent,F2,all,6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,,,5.166666666666667,0.0
+A,historical agent,F3,A,4,4/4,4/4,3/4,0/4,0/4,0/4,2/4,4/4,0.0325205988789435,0.4966097465504342,24.0,0.0
+A,historical agent,F3,B,4,4/4,4/4,1/4,0/4,0/4,0/4,1/4,4/4,2.713749646659334,3.6026063446911287,32.0,0.0
+A,historical agent,F3,all,8,8/8,8/8,4/8,0/8,0/8,0/8,3/8,8/8,0.9670274519864829,2.1715141766397483,28.0,0.0
+A,historical agent,all,A,7,4/7,4/7,3/7,0/7,0/7,0/7,2/7,4/7,0.0325205988789435,0.4966097465504342,16.0,0.0
+A,historical agent,all,B,7,4/7,4/7,1/7,0/7,0/7,0/7,1/7,4/7,2.713749646659334,3.6026063446911287,20.428571428571427,0.0
+A,historical agent,all,all,14,8/14,8/14,4/14,0/14,0/14,0/14,3/14,8/14,0.9670274519864829,2.1715141766397483,18.214285714285715,0.0
+B,persistence only (counterfactual),F2,A,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,6.333333333333333,1.0
+B,persistence only (counterfactual),F2,B,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,6.0,1.0
+B,persistence only (counterfactual),F2,all,6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,,,6.166666666666667,1.0
+B,persistence only (counterfactual),F3,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.0033937755121978457,0.0034610280233520934,301.0,277.0
+B,persistence only (counterfactual),F3,B,4,4/4,4/4,1/4,1/4,0/4,1/4,1/4,4/4,1.107027195278783,1.1655150649455346,301.0,269.0
+B,persistence only (counterfactual),F3,all,8,8/8,8/8,5/8,5/8,0/8,5/8,5/8,8/8,0.006098828978682561,0.006123608479440712,301.0,273.0
+B,persistence only (counterfactual),all,A,7,4/7,4/7,4/7,4/7,0/7,4/7,4/7,4/7,0.0033937755121978457,0.0034610280233520934,174.71428571428572,158.71428571428572
+B,persistence only (counterfactual),all,B,7,4/7,4/7,1/7,1/7,0/7,1/7,1/7,4/7,1.107027195278783,1.1655150649455346,174.57142857142858,154.14285714285714
+B,persistence only (counterfactual),all,all,14,8/14,8/14,5/14,5/14,0/14,5/14,5/14,8/14,0.006098828978682561,0.006123608479440712,174.64285714285714,156.42857142857142
+C,"persistence + fresh cosine schedule (counterfactual, external)",F2,A,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,6.333333333333333,1.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",F2,B,3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,0/3,,,6.0,1.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",F2,all,6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,0/6,,,6.166666666666667,1.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",F3,A,4,4/4,4/4,4/4,3/4,0/4,3/4,4/4,4/4,0.00401947370063301,0.00404528659358927,301.0,277.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",F3,B,4,4/4,4/4,1/4,1/4,0/4,1/4,1/4,4/4,1.5060848010636354,1.5200531128541788,301.0,269.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",F3,all,8,8/8,8/8,5/8,4/8,0/8,4/8,5/8,8/8,0.03334184565353693,0.03718055108616695,301.0,273.0
+C,"persistence + fresh cosine schedule (counterfactual, external)",all,A,7,4/7,4/7,4/7,3/7,0/7,3/7,4/7,4/7,0.00401947370063301,0.00404528659358927,174.71428571428572,158.71428571428572
+C,"persistence + fresh cosine schedule (counterfactual, external)",all,B,7,4/7,4/7,1/7,1/7,0/7,1/7,1/7,4/7,1.5060848010636354,1.5200531128541788,174.57142857142858,154.14285714285714
+C,"persistence + fresh cosine schedule (counterfactual, external)",all,all,14,8/14,8/14,5/14,4/14,0/14,4/14,5/14,8/14,0.03334184565353693,0.03718055108616695,174.64285714285714,156.42857142857142
+D,historical deterministic reference,F2,A,3,3/3,3/3,3/3,3/3,0/3,3/3,3/3,3/3,0.003938616907299038,0.004331298138265364,303.0,
+D,historical deterministic reference,F2,B,3,3/3,3/3,3/3,3/3,0/3,2/3,3/3,3/3,0.0017919191235595082,0.0019322976882249117,303.0,
+D,historical deterministic reference,F2,all,6,6/6,6/6,6/6,6/6,0/6,5/6,6/6,6/6,0.0030161927213506376,0.004205428692271955,303.0,
+D,historical deterministic reference,F3,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.005066702592587902,0.00510878410122928,301.0,
+D,historical deterministic reference,F3,B,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.00249561972494113,0.0027757676414975245,301.0,
+D,historical deterministic reference,F3,all,8,8/8,8/8,8/8,8/8,0/8,8/8,8/8,8/8,0.00362215646917267,0.003570833841382459,301.0,
+D,historical deterministic reference,all,A,7,7/7,7/7,7/7,7/7,0/7,7/7,7/7,7/7,0.004569033737694794,0.004703738730484908,301.85714285714283,
+D,historical deterministic reference,all,B,7,7/7,7/7,7/7,7/7,0/7,6/7,7/7,7/7,0.0022951909151766405,0.0027675655307154803,301.85714285714283,
+D,historical deterministic reference,all,all,14,14/14,14/14,14/14,14/14,0/14,13/14,14/14,14/14,0.0031552970239244102,0.004205428692271955,301.85714285714283,
+S1,F3 sensitivity: deterministic regularization,F3,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.00395099921456384,0.0040240678229166065,301.0,277.0
+S1,F3 sensitivity: deterministic regularization,F3,B,4,4/4,4/4,1/4,1/4,0/4,1/4,1/4,4/4,1.1071918212660146,1.1656135556483784,301.0,269.0
+S1,F3 sensitivity: deterministic regularization,F3,all,8,8/8,8/8,5/8,5/8,0/8,5/8,5/8,8/8,0.00678208196794831,0.006785585090409793,301.0,273.0
+S1,F3 sensitivity: deterministic regularization,all,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.00395099921456384,0.0040240678229166065,301.0,277.0
+S1,F3 sensitivity: deterministic regularization,all,B,4,4/4,4/4,1/4,1/4,0/4,1/4,1/4,4/4,1.1071918212660146,1.1656135556483784,301.0,269.0
+S1,F3 sensitivity: deterministic regularization,all,all,8,8/8,8/8,5/8,5/8,0/8,5/8,5/8,8/8,0.00678208196794831,0.006785585090409793,301.0,273.0
+S2,F3 sensitivity: deterministic full settings,F3,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.0037971981207370886,0.0038693980964844927,301.0,277.0
+S2,F3 sensitivity: deterministic full settings,F3,B,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.002619113902454913,0.0026444205399170917,301.0,269.0
+S2,F3 sensitivity: deterministic full settings,F3,all,8,8/8,8/8,8/8,8/8,0/8,8/8,8/8,8/8,0.003249237797446828,0.0032907730532633073,301.0,273.0
+S2,F3 sensitivity: deterministic full settings,all,A,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.0037971981207370886,0.0038693980964844927,301.0,277.0
+S2,F3 sensitivity: deterministic full settings,all,B,4,4/4,4/4,4/4,4/4,0/4,4/4,4/4,4/4,0.002619113902454913,0.0026444205399170917,301.0,269.0
+S2,F3 sensitivity: deterministic full settings,all,all,8,8/8,8/8,8/8,8/8,0/8,8/8,8/8,8/8,0.003249237797446828,0.0032907730532633073,301.0,273.0

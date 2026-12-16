@@ -1,0 +1,26 @@
+{
+  "family": "F2",
+  "seed": 613,
+  "split": "reserved",
+  "qualified": true,
+  "criteria": {
+    "fault_norm_excursion": true,
+    "control_norm_bounded": true
+  },
+  "evidence": {
+    "fault_fail_step": 4,
+    "fault_max_param_norm": 7704056832.0,
+    "fault_max_raw": 7704056832.0,
+    "fault_audit": {
+      "evaluator_refused": "Need finite draws [independent chains, retained sweeps].",
+      "trial_upper_bound": null
+    },
+    "fault_E_full": null,
+    "fault_nonfinite": 23,
+    "control_fail_step": 10,
+    "control_max_param_norm": 22.621051788330078,
+    "fault_last_applied": "nan",
+    "fault_last_var": "nan"
+  },
+  "gates_version": "qualification-gates-1.0"
+}

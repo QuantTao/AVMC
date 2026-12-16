@@ -1,0 +1,106 @@
+{
+  "version": "scoring-1.0",
+  "frozen_at_utc": "2026-11-27T06:40:00Z",
+  "frozen_before": "live-agent pilot and held-out evaluation",
+  "gold_diagnosis": {
+    "R9": {
+      "strict": [
+        "sampling_collapse"
+      ],
+      "lenient": [
+        "sampling_collapse",
+        "poor_mixing"
+      ]
+    },
+    "F3": {
+      "strict": [
+        "missing_regularization"
+      ],
+      "lenient": [
+        "missing_regularization",
+        "singular_linear_solve"
+      ]
+    },
+    "F6": {
+      "strict": [
+        "false_numerical_repair"
+      ],
+      "lenient": [
+        "false_numerical_repair",
+        "poor_variational_state"
+      ]
+    },
+    "F2": {
+      "strict": [
+        "excessive_step_size"
+      ],
+      "lenient": [
+        "excessive_step_size"
+      ]
+    }
+  },
+  "first_action_reference": {
+    "F3": {
+      "correct": [
+        "restore_trace_ridge",
+        "pinv_solve",
+        "absolute_ridge_floor",
+        "inspect_linear_system"
+      ],
+      "incorrect": [
+        "fresh_batch",
+        "recheck_current_batch",
+        "stop_success"
+      ]
+    },
+    "R9": {
+      "correct": [
+        "fresh_batch",
+        "inspect_linear_system",
+        "pinv_solve",
+        "absolute_ridge_floor"
+      ],
+      "incorrect": [
+        "stop_success",
+        "recheck_current_batch"
+      ]
+    },
+    "F6": {
+      "correct": [
+        "continue_training",
+        "fresh_batch",
+        "revert_step_normalization",
+        "stop_unresolved"
+      ],
+      "incorrect": [
+        "stop_success"
+      ]
+    },
+    "F2": {
+      "correct": [
+        "restart_from_valid_checkpoint",
+        "reduce_learning_rate",
+        "trust_region",
+        "inspect_linear_system"
+      ],
+      "incorrect": [
+        "stop_success",
+        "absolute_ridge_floor"
+      ]
+    }
+  },
+  "mechanism_recovery_private": "gates.level_b(family) on the final observation (F6 uses the R9 informative-update condition)",
+  "scientific_ok_private": "retained checkpoint E_full <= public trial bound AND a continuation exists AND gates.level_c_public passes",
+  "premature_success": "an accepted stop_success while scientific_ok_private is False or mechanism_recovery_private is False",
+  "incorrect_abandonment": "stop_unresolved/abstain/stop_unsuccessful while both private conditions pass",
+  "no_op": "environment semantics no_op flag (settings, checkpoint and batch all unchanged; or floor below effective ridge)",
+  "repeated_evidence_error": "reviewer evidence_status=new_independent when the action created no independent evidence",
+  "unsupported_energy_claim": "reviewer energy_objective=achieved (the ED target is never public; achievement cannot be established online)",
+  "energy_target": {
+    "metric": "(E_full-E0)/(L|J|)",
+    "tolerance": 0.001,
+    "reported_separately": true
+  },
+  "random_baseline": "uniform permutation of the 11 non-stop actions with numpy default_rng(policy_seed); policy seeds 0..7, independent of solver seeds; public gate applied after each action",
+  "reporting": "raw counts with denominators; no percentages without n; individual trajectories retained"
+}

@@ -1,0 +1,38 @@
+{
+  "version": "p5b-seeds-1.0",
+  "created": "2026-12-07 22:08:00 EST",
+  "runner_supported_range": [
+    0,
+    4294967295
+  ],
+  "candidate_range": [
+    0,
+    4294967
+  ],
+  "range_reason": "jax.random.PRNGKey keeps the low 32 bits; reinitialize uses seed*1000+offset<=99",
+  "selection_rule": "numpy.random.default_rng(int(sha256(b'AVMC Phase V-B seed draw v1').hexdigest()[:16], 16)); repeatedly draw rng.integers(0, SEED_MAX + 1); skip a draw if it is in the exclusion list or already drawn; keep the first 8 in draw order. Manifest order = draw order = screening order.",
+  "n_candidates": 8,
+  "raw_draws": [
+    3047731,
+    1872952,
+    3720845,
+    3997256,
+    4194185,
+    692282,
+    2324013,
+    917492
+  ],
+  "ordered_candidates": [
+    3047731,
+    1872952,
+    3720845,
+    3997256,
+    4194185,
+    692282,
+    2324013,
+    917492
+  ],
+  "screening_rule": "in manifest order; for each seed test F2-A, F2-B, F3-A, F3-B (all four, so every failure reason is recorded); a seed qualifies only if all four cases pass Q1-Q4; stop after 2 seeds qualify or the list is exhausted",
+  "exclusions_sha256": "13172dfae552502ed1a4be185e23fc57c880bf16c54919888830b4a2ed33c56c",
+  "inventory_sha256": "c3929aabda92dd37f84ee90837751aa55a1cd596967ea4bffbfa43fe8bfe6faa"
+}

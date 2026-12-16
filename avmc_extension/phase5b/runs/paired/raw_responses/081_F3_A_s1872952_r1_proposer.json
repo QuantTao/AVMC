@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsiBVbjLRN7YrwKL1Ia0rERxxPfZ2",
+  "object": "chat.completion",
+  "created": 1796708265,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"singular_linear_solve\",\"probability\":0.52,\"evidence_for\":\"The last step has cond_T_plus_ridge=inf, ridge_effective=0.0, raw_update_norm=nan, applied_update_norm=nan, and lr_applied=nan despite a healthy-looking batch diversity (distinct_states=197, acceptance ~0.54). That pattern is most consistent with a singular or numerically ill-conditioned linear solve rather than pure sampling failure.\",\"evidence_against\":\"The batch is not collapsed: acceptance and moved_fraction are moderate, distinct_states are high, and nonfinite_energy_steps=0. So the singularity may be due to a transient numerical issue or an implementation path rather than an intrinsic rank deficiency.\"},{\"label\":\"missing_regularization\",\"probability\":0.24,\"evidence_for\":\"ridge_effective=0.0 and the condition indicator is infinite. Literature cards emphasize that SR/MinSR often needs damping or pseudo-inverse regularization for stability; a zero ridge with a rank-deficient tangent matrix can produce NaN updates.\",\"evidence_against\":\"The solver already has a pseudo-inverse option available, and the observed failure occurs on the first step before any evidence of repeated instability. Also, the batch diversity suggests rank may not be catastrophically low unless the metric itself is broken.\"},{\"label\":\"poor_initialization\",\"probability\":0.12,\"evidence_for\":\"The initial energy is very high (24.39) with large variance (550.4) and a large parameter norm (22.46), suggesting the current weights may be far from a stable basin for this U=8, N=6 problem.\",\"evidence_against\":\"Poor initialization would more likely give noisy but finite updates, not NaN applied and raw update norms from the very first attempted step. The step failure points more directly to optimizer numerics than to basin placement.\"},{\"label\":\"poor_mixing\",\"probability\":0.12,\"evidence_for\":\"This is a Metropolis-based VMC with only 4 sweeps and p_local=0.5; insufficient chain mixing can degrade the metric estimate and make SR unstable. The double occupancy is substantial, so the chain is not obviously concentrated in the target sector.\",\"evidence_against\":\"Acceptance, moved_fraction, and chain changes are not bad, and the batch has many distinct states. Poor mixing alone does not naturally explain the NaN in the linear solve.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_solver\",\"args\":{\"solve\":\"pinv\"},\"semantics\":\"setting\",\"intended_effect\":\"Replace the direct linear solve with a pseudo-inverse path so rank-deficient or near-singular metric matrices yield a finite minimum-norm update instead of NaN.\"},{\"name\":\"set_ridge\",\"args\":{\"shift\":0.02,\"abs_ridge\":0.001},\"semantics\":\"setting\",\"intended_effect\":\"Add explicit damping to stabilize the tangent-space solve and reduce sensitivity to small eigenvalues while preserving a usable preconditioner.\"},{\"name\":\"set_step_cap\",\"args\":{\"cap\":0.5},\"semantics\":\"setting\",\"intended_effect\":\"Limit the update norm to prevent any single unstable SR step from producing a parameter blow-up if the solve is only marginally stable.\"},{\"name\":\"set_sampling\",\"args\":{\"chains\":256,\"sweeps\":8,\"p_local\":0.5},\"semantics\":\"setting\",\"intended_effect\":\"Increase decorrelation effort without changing the sampler type, improving the quality of the metric estimate and the fresh-batch energy estimate.\"}],\"train_steps\":20,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":18.5,\"details\":\"With pseudo-inverse solve plus mild ridge and a norm cap, I expect the update to become finite and the energy to drop from 24.39. The first measurable sign should be a non-NaN applied update and a finite condition proxy; after 20 steps, a modest decrease to the high-teens is plausible, though not convergence yet.\"},\"falsifier\":\"If the next validated batch still returns NaN/inf updates or the energy fails to move downward after switching to pinv with added ridge and cap, then the diagnosis of singular/ill-conditioned SR is wrong or incomplete.\",\"claim\":\"none\",\"claim_justification\":\"This round is intervention-only. The current evidence supports a numerical instability in the SR solve, but not enough to claim numerical recovery, physical recovery, or convergence yet. An independent verifier still needs post-intervention finite steps and improved energy to support any success claim.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6651,
+    "completion_tokens": 953,
+    "total_tokens": 7604,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

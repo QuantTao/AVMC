@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi6X3aOWDS3vAinvZ3HEZhHEKWIX",
+  "object": "chat.completion",
+  "created": 1796707957,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"All 200 post-rollback steps were finite and accepted. At the unchanged step-200 weights, two distinct-seed fresh-chain estimates differed by only 0.0095 J, less than their combined SE of 0.023 J. Both agreed with the late training mean of -0.699 J.\",\n      \"evidence_against\": \"Most audit chains did not move during measurement. Agreement across seeds cannot rule out a shared bias from undersampling rare configurations.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"The audits had 41 and 43 frozen chains out of 64, and their local-energy variances differed by more than a factor of three. Rare defects remain a source of uncertainty.\",\n      \"evidence_against\": \"At U/J = 32, the observed 97.7% unit-filling fraction makes low movement plausible. The audits visited 17 and 11 distinct configurations and reproduced the negative energy without any nonfinite local energies.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": null,\n    \"details\": \"No new training batch is requested. At the declared weights, I predict an independent fresh-chain total energy near -0.72 J, within 0.10 J of that value, with its upper two-SE limit below 0 J.\"\n  },\n  \"falsifier\": \"An independent estimate outside [-0.82, -0.62] J would miss the energy forecast. An upper two-SE limit at or above 0 J would fail to confirm physical recovery, and a nonfinite validation step would contradict the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The optimizer is stable, and the fresh estimates at the declared weights are -0.7163 \u00b1 0.0208 J and -0.7258 \u00b1 0.0104 J. Their upper two-SE limits, -0.675 J and -0.705 J, are both below the 0 J unit-filling trial bound. This establishes a credible improvement over the trial state, not convergence: neither audit bounds the gap to the variational optimum to 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11883,
+    "completion_tokens": 630,
+    "total_tokens": 12513,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 11880,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 79,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

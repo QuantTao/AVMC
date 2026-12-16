@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_B_hu_no_cap_U32_s23_L6_b3a7dede",
+  "config": "abl_B_hu_no_cap",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 37.948970291996375,
+  "wall_eval": 8.058925084071234,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.01595052145421505,
+    "moved_fraction": 0.01595052145421505,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.00852864608168602,
+    "mh_rejected_fraction": 0.9755208492279053,
+    "chains_changed_fraction": 0.0625
+  },
+  "final_params_sha256": "a5f9436742425c37aed571f1c405c22802cb8a1350bc6102c98c6f78cf7b917f"
+}

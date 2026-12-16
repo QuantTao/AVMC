@@ -1,0 +1,4 @@
+-r requirements.txt
+jax>=0.4.38
+flax>=0.10
+optax>=0.2

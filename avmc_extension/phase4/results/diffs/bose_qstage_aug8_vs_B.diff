@@ -1,0 +1,100 @@
+--- candidates/bose_qstage.py	2026-08-08 14:34:40
++++ B/bose_qstage.py	2026-08-13 16:53:54
+@@ -9,8 +9,9 @@
+   4. optional real-only output                               (Perron-Frobenius: the
+      Bose-Hubbard ground state is nodeless, so phase == 0)
+ 
+-Residual self-attention blocks and the (t,V)-style cross-attention parameter
+-conditioning are kept as in the original so weights stay conceptually portable.
++The model intentionally does not condition on Hamiltonian parameters.  Each
++VMC run trains the ansatz for one fixed Hamiltonian, so the network weights
++themselves learn that parameter point without an extra conditioning pathway.
+ """
+ from typing import Sequence
+ import jax, jax.numpy as jnp
+@@ -38,20 +39,12 @@
+         return x + h
+ 
+ 
+-class CrossAttentionParams(nn.Module):
+-    d_model: int
+-    n_heads: int
++class BosonTransFormer(nn.Module):
++    """occ: int32[B,L] occupations 0..n_max
+ 
+-    @nn.compact
+-    def __call__(self, sites, params_tok):
+-        attn = nn.MultiHeadDotProductAttention(num_heads=self.n_heads,
+-                                               dropout_rate=0.0,
+-                                               deterministic=True)
+-        return attn(sites, params_tok)
++       params is retained for compatibility with existing VMC call sites but
++       is intentionally unused by this fixed-Hamiltonian ansatz.
+ 
+-
+-class BosonTransFormer(nn.Module):
+-    """occ: int32[B,L] occupations 0..n_max ; params: float32[B,P] = (J, U, N/L)
+        returns log_psi: float32[B,2] = (log|psi|, arg psi)"""
+     n_sites: int
+     n_max: int = 6
+@@ -60,11 +53,16 @@
+     n_heads: int = 4
+     mlp_dims: Sequence[int] = (64,)
+     complex_out: bool = False
+-    embed_mode: str = "table"      # "table" (real space) | "continuous" (k space)
++    # Both real- and momentum-space inputs are DISCRETE integer occupations.
++    # "continuous" only means a shared smooth feature map is used instead of
++    # an embedding lookup; it does not make the physical configuration space
++    # continuous.  Table embeddings are the safer default for fixed-N runs.
++    embed_mode: str = "table"      # "table" | "continuous"
+     reference: bool = False        # k-space: multiply in a Bogoliubov-like baseline
+ 
+     @nn.compact
+     def __call__(self, occ, params, *, train: bool = False):
++        del params  # Kept only so existing model.apply(..., occ, lam) calls work.
+         B, L = occ.shape
+         assert L == self.n_sites, "Mismatch n_sites"
+ 
+@@ -72,17 +70,26 @@
+             occ_c = jnp.clip(occ, 0, self.n_max)
+             tok = nn.Embed(num_embeddings=self.n_max + 1,
+                            features=self.d_model)(occ_c)
+-        else:
+-            # k-space: n_k spans 0..N (macroscopic at k=0), so a lookup table is
+-            # both huge and unable to interpolate. Use a smooth feature map.
++        elif self.embed_mode == "continuous":
++            # Smooth/shared encoding of the same integer n.  This can be useful
++            # when transferring across particle numbers, but a fixed-N VMC run
++            # does not require interpolation between occupations.
+             nf = occ.astype(jnp.float32)
+-            feats = jnp.stack([nf / self.n_max,
++            scale = float(max(self.n_max, 1))
++            feats = jnp.stack([nf / scale,
+                                jnp.log1p(nf),
+                                jnp.sqrt(nf),
+                                (nf > 0).astype(jnp.float32)], axis=-1)
+             tok = nn.Dense(self.d_model)(feats)
+-        # ring geometry: sin/cos positional encoding is periodic by construction,
+-        # so the ansatz respects PBC instead of learning it from scratch
++        else:
++            raise ValueError(
++                f"embed_mode must be 'table' or 'continuous', got {self.embed_mode!r}"
++            )
++        # Periodic sin/cos coordinates. NOTE: this gives the network a periodic
++        # coordinate system, it does NOT make the ansatz translation-equivariant
++        # -- shifting the occupations pairs them with different absolute position
++        # vectors. Exact translation symmetry needs explicit symmetrisation
++        # (or, in k-space, restricting to a fixed total-momentum sector).
+         pos_i = jnp.arange(L)
+         harmonics = jnp.arange(1, self.d_model // 2 + 1)
+         ang = 2 * jnp.pi * pos_i[:, None] * harmonics[None, :] / L
+@@ -92,9 +99,6 @@
+         for i in range(self.depth):
+             x = ResidualSelfAttention(self.d_model, self.n_heads,
+                                       self.mlp_dims)(x, train=train)
+-            if i == min(1, self.depth - 1):
+-                p_tok = nn.Dense(self.d_model)(params)[..., None, :]
+-                x = x + CrossAttentionParams(self.d_model, self.n_heads)(x, p_tok)
+ 
+         # extensive pooling: log psi = sum_i f(x_i)
+         h = nn.LayerNorm()(x)

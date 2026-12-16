@@ -1,0 +1,41 @@
+{
+  "E_mc": 25.28829574584961,
+  "se": 2.4441871643066406,
+  "imag_mean": -0.28019529581069946,
+  "chains": 16,
+  "draws_per_chain": 64,
+  "chain_mean_range": [
+    0.30531221628189087,
+    34.97411346435547
+  ],
+  "states_per_chain": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1
+  ],
+  "distinct_states": 11,
+  "local_abs_max": 1209.3450927734375,
+  "length_factor": 1,
+  "checkpoint": "aea5cc8c45fdeca3a49f91e079a88538c3ee84318fe2424a0e35e27f7eb49934",
+  "acceptance": 0.0001220703161379788,
+  "basis": "momentum",
+  "sites": 6,
+  "particles": 6,
+  "J": 1.0,
+  "U": 8.0,
+  "sector": 0,
+  "trial_upper_bound": 0.0
+}

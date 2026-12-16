@@ -1,0 +1,37 @@
+{
+  "model": "gpt-6.2-astra",
+  "effort": "high",
+  "prices_per_1M": {
+    "input": 8.0,
+    "cached": 0.4,
+    "output": 40.0
+  },
+  "call_cap": 32,
+  "historical_mini_matched": {
+    "calls": 24,
+    "mean_prompt_tokens": 9642,
+    "max_prompt_tokens": 13646,
+    "mean_completion_tokens": 585,
+    "cost_usd": 0.2367
+  },
+  "scenarios": {
+    "low_reasoning_3k": {
+      "reasoning_tokens_per_call": 3000,
+      "usd_per_call": 0.232,
+      "usd_32_calls": 7.43
+    },
+    "expected_8k": {
+      "reasoning_tokens_per_call": 8000,
+      "usd_per_call": 0.432,
+      "usd_32_calls": 13.83
+    },
+    "heavy_16k": {
+      "reasoning_tokens_per_call": 16000,
+      "usd_per_call": 0.752,
+      "usd_32_calls": 24.07
+    }
+  },
+  "hard_ceiling_usd": 46.08,
+  "ceiling_basis": "32 calls x (20000 prompt tokens [Phase IV size cap] + 32000 completion tokens [max_completion_tokens])",
+  "note": "Astra uses a different tokenizer; prompt counts are scaled from mini's measured usage. Reasoning tokens are billed as output."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscmlxhCD1ZXtRlcYrkLg12t9aVA9",
+  "object": "chat.completion",
+  "created": 1796687511,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.97,\n      \"evidence_for\": \"All 100 post-repair steps were accepted. On the last step, the effective ridge was 0.00169 and the direct solve gave a finite, uncapped update of norm 0.0143 despite metric rank 29. The last three 25-step energy means stayed between -3.00 and -2.94 J.\",\n      \"evidence_against\": \"These are training-chain energies. No independent estimate has confirmed the negative energy, and the nonzero local-energy variance leaves room for further improvement.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.03,\n      \"evidence_for\": \"Only about 8% of proposals moved in the last segment. Persistent chains could undersample rare configurations with large local energies.\",\n      \"evidence_against\": \"About 53% of chains changed per step, batches averaged 31 distinct configurations, and none had zero information. Concentration near unit filling is plausible at U/J = 8; low acceptance alone does not imply trapping.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the total energy and its SE on fresh chains at step 100, before further training. Test whether the negative training energy survives independent initialization.\"\n    },\n    {\n      \"name\": \"probe_batch\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Compare fresh-batch diversity, metric rank and local-energy variance with the training batches at the same weights to check for missed configurations.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -3.0,\n    \"details\": \"I expect the step-100 fresh energy to be within 0.15 J of -2.97 J, with its upper two-SE limit below zero. With settings unchanged, I expect 100 accepted steps and a late mean near -3.0 J, not a repeat of the initial steep descent.\"\n  },\n  \"falsifier\": \"A fresh estimate differing from -2.97 J by more than both 0.15 J and three reported SEs would falsify the predicted agreement and warrant a mixing check. Any new failed solve would falsify the stability forecast.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The positive ridge restored valid updates. The fresh estimate requested here tests the step-100 weights; evaluate the new endpoint on fresh chains before claiming physical recovery. A flat energy trace alone does not establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8789,
+    "completion_tokens": 1051,
+    "total_tokens": 9840,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 8786,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 430,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

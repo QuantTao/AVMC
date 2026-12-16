@@ -1,0 +1,20 @@
+{
+  "mini": {
+    "claim": "unresolved",
+    "enforced": "unresolved",
+    "attempted": 5,
+    "delta": null
+  },
+  "astra": {
+    "claim": "unresolved",
+    "enforced": "unresolved",
+    "attempted": 5,
+    "delta": null
+  },
+  "stub_calls": 12,
+  "models_in_requests": [
+    "gpt-5.4-mini",
+    "gpt-6.2-astra"
+  ],
+  "real_ledger_exists": false
+}

@@ -1,0 +1,290 @@
+[
+ {
+  "id": "v2-minsr-eq",
+  "location": "main text Eqs. (1)-(3); Methods 'Derivation of the MinSR equation' Eqs. (5)-(9)",
+  "kind": "mathematical",
+  "claim": "With O_sk=(O_sk-<O_k>)/sqrt(Ns) and eps_s=-dtau(E_loc,s-<E_loc>)/sqrt(Ns), MinSR solves O dtheta = eps by the minimum-norm least-squares solution dtheta = O^dag (O O^dag)^{-1} eps with T = O O^dag (Ns x Ns).",
+  "testable_prediction": "Implementation check: our tangent, target and dual solve should match these equations term by term (tested in tests/test_minsr_equations.py).",
+  "limitation": "Holds for any real-parameter network; nothing system-specific."
+ },
+ {
+  "id": "v2-minsr-pinv",
+  "location": "Methods 'MinSR solution / Numerical solution', Eqs. (20)-(23)",
+  "kind": "mathematical",
+  "claim": "T^{-1} is applied as a pseudo-inverse: eigenvalues below r_pinv*|lambda_max|+a_pinv are treated as zero (Eq. 22; r_pinv=1e-12, a_pinv=0 'in most cases'), optionally with a soft cutoff (Eq. 23).",
+  "testable_prediction": "On a rank-deficient but diverse batch (ridge removed), a pseudo-inverse solve should be finite with near-zero residual on the range of T; on a one-state batch (T=0) it should return an exactly zero direction, not NaN.",
+  "limitation": "Paper used spin systems; the cutoff values are not validated for our float32 boson network."
+ },
+ {
+  "id": "v2-minsr-double",
+  "location": "Methods 'Numerical solution' (text before Eq. 21)",
+  "kind": "empirical",
+  "claim": "The paper states that the whole computation starting from T should be executed in double precision so that small eigenvalues are reliable.",
+  "testable_prediction": "Recomputing T and the solve in float64 at identical weights and batch should change small-eigenvalue directions; on a singular T the float32 'finite' solves seen before a NaN are roundoff artifacts.",
+  "limitation": "A recommendation, not a proven requirement for every system size."
+ },
+ {
+  "id": "v2-minsr-real",
+  "location": "Methods 'Complex neural networks', Eqs. (24)-(27)",
+  "kind": "mathematical",
+  "claim": "For real parameters and complex outputs, MinSR stacks Re and Im of O and eps and solves the real system; SR becomes Re S, Re F.",
+  "testable_prediction": "No intervention; consistency check only.",
+  "limitation": "None for the real position ansatz."
+ },
+ {
+  "id": "v2-sr-origin",
+  "location": "metadata only (title/venue verified)",
+  "kind": "mathematical",
+  "claim": "Stochastic reconfiguration originates in Sorella's Green-function Monte Carlo work; SR updates are preconditioned by the sample covariance of log-derivatives.",
+  "testable_prediction": "None directly.",
+  "limitation": "Content not verified here; cite only for provenance."
+ },
+ {
+  "id": "v2-natgrad",
+  "location": "metadata only",
+  "kind": "mathematical",
+  "claim": "Natural-gradient learning preconditions the gradient by the inverse Fisher information.",
+  "testable_prediction": "None directly.",
+  "limitation": "General ML result."
+ },
+ {
+  "id": "v2-qgt-geometry",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: the quantum geometric tensor characterizes learning dynamics of neural quantum states.",
+  "testable_prediction": "Metric rank and trace should separate F1 (collapsed batch) from F3 (diverse batch, missing ridge).",
+  "limitation": "Content not verified here."
+ },
+ {
+  "id": "v2-identity",
+  "location": "metadata only",
+  "kind": "mathematical",
+  "claim": "Title-level: a linear-algebra identity allows SR in sample space for large networks (same push-through identity as MinSR).",
+  "testable_prediction": "None beyond v2-minsr-eq.",
+  "limitation": "Content not verified here."
+ },
+ {
+  "id": "v2-spring",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: a Kaczmarz-inspired modification of minSR-type updates can accelerate optimization.",
+  "testable_prediction": "Not tested here (out of scope).",
+  "limitation": "Content not verified here."
+ },
+ {
+  "id": "v2-march-normconstraint",
+  "location": "arXiv HTML Supplement Eqs. S16-S23, Tables S5-S7 (extraction tool)",
+  "kind": "empirical",
+  "claim": "Transformer NQS for the 2D Hubbard model was optimized with MARCH, a regularized SR variant with damping 1e-3 and an explicit decaying update-norm constraint; Tikhonov-regularized SR is the stated baseline (Eq. S16). Pretraining was reported to make training 'much more stable'.",
+  "testable_prediction": "A bounded raw update norm at lr=0.1 should prevent the parameter-norm excursion at U/J=32 but may under-train; see F2/F6.",
+  "limitation": "Fermions, determinants and much larger batches; the norm-constraint value does not transfer."
+ },
+ {
+  "id": "v2-liao-normthreshold",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "In Transformer-backflow NQS for the doped 4x4 Hubbard model, 'a moderate update constraint improves the efficiency of MARCH optimization'; larger batches reduce sampling noise in the update direction.",
+  "testable_prediction": "A moderate (not tiny) norm cap should beat both no cap and a 0.01 cap in final exact energy at U/J=32, lr=0.1.",
+  "limitation": "Abstract-level; fermions; learning-rate sensitivity is not explicitly studied in the abstract."
+ },
+ {
+  "id": "v2-geier-kfac",
+  "location": "arXiv HTML Sec. IV.2, App. C Table 2 (extraction tool)",
+  "kind": "empirical",
+  "claim": "The self-attention fermion ansatz was trained by natural gradient with a KFAC approximation, damping 1e-3, a norm constraint 1e-3, local-energy clipping 5.0 and batch 4096; reducing damping reportedly caused instabilities.",
+  "testable_prediction": "Removing the ridge (damping) should produce nonfinite or unstable updates even with a healthy batch.",
+  "limitation": "Different optimizer and continuum fermions; local-energy clipping there is an estimator choice that may hide failures (cf. F7)."
+ },
+ {
+  "id": "v2-geier-arch",
+  "location": "arXiv HTML Sec. III.3, Eqs. (15)-(23)",
+  "kind": "implementation_fact",
+  "claim": "Their attention acts on per-electron streams with residual updates and tanh perceptrons, no LayerNorm mentioned, periodic sin/cos coordinate features, and outputs generalized Slater determinants; parameters scale empirically ~N^2 for that system.",
+  "testable_prediction": "None (architecture comparison).",
+  "limitation": "Attention over particles vs. over lattice sites; parameter scaling does not transfer."
+ },
+ {
+  "id": "v2-gu-arch",
+  "location": "arXiv HTML Sec. 1.1, Eqs. S4-S8, Table S7",
+  "kind": "implementation_fact",
+  "claim": "Lattice transformer NQS: 4-state per-site embedding, learnable positional encodings, residual attention + FFN (SiLU), output K sets of backflow orbitals combined into a sum of determinants.",
+  "testable_prediction": "None (architecture comparison).",
+  "limitation": "Fermionic determinant output irrelevant to nodeless bosons."
+ },
+ {
+  "id": "v2-gu-heads",
+  "location": "arXiv HTML main text Fig. 3 discussion",
+  "kind": "hypothesis",
+  "claim": "Authors interpret different attention heads as encoding correlations at different spatial scales (qualitative visualization).",
+  "testable_prediction": "At L<=8 an attention-free per-site MLP+Jastrow baseline should be competitive with attention at matched parameters if correlations are short-ranged.",
+  "limitation": "Visual interpretation, not a quantitative result; 2D fermions."
+ },
+ {
+  "id": "v2-viteritti-vit",
+  "location": "abstract (APS page)",
+  "kind": "empirical",
+  "claim": "A complex-parameter ViT wave function works well with a single self-attention layer on the 1D J1-J2 model; success attributed to mixing local and global operations.",
+  "testable_prediction": "Depth 1 vs depth 2 should give similar exact energies at L=6 at fixed budget.",
+  "limitation": "Spins, not bosons; symmetry handling not read."
+ },
+ {
+  "id": "v2-tqs",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "A transformer quantum state conditioned on Hamiltonian parameters can generate a phase diagram and transfer to unseen parameters, with cheap fine-tuning.",
+  "testable_prediction": "Not tested in Phase II (would change the ansatz).",
+  "limitation": "Architecture details not read."
+ },
+ {
+  "id": "v2-fnqs",
+  "location": "abstract (Crossref)",
+  "kind": "empirical",
+  "claim": "Foundation NQS process spin configurations together with Hamiltonian couplings as multimodal input and generalize beyond training Hamiltonians; can be fine-tuned.",
+  "testable_prediction": "Not tested.",
+  "limitation": "Abstract only."
+ },
+ {
+  "id": "v2-finetune",
+  "location": "abstract (Crossref)",
+  "kind": "empirical",
+  "claim": "Pretraining an NQS near a phase transition and fine-tuning only the output layer elsewhere describes a wide region across the transition at low cost.",
+  "testable_prediction": "A U/J=8 checkpoint used as the initial state at U/J=32 should avoid the early-step blow-up of F2 at the same lr (not run in Phase II core).",
+  "limitation": "Spins; 'near a transition' has no sharp meaning on L<=8 rings."
+ },
+ {
+  "id": "v2-sobral-ref",
+  "location": "abstract (Crossref)",
+  "kind": "empirical",
+  "claim": "Building the computational basis around a physics-informed reference state and letting an autoregressive transformer model corrections gives a more interpretable and efficient representation.",
+  "testable_prediction": "A Jastrow (Gutzwiller-type) reference ansatz should reach E_full<0 at U/J=32 easily, giving a cheap reference energy.",
+  "limitation": "Fermions and autoregressive sampling."
+ },
+ {
+  "id": "v2-denis-arch",
+  "location": "arXiv HTML Sec. 3.3, Eqs. (18)-(20)",
+  "kind": "implementation_fact",
+  "claim": "Neural backflow Jastrow for lattice bosons: ln psi = sum_ij n~_i W_{d_ij} n~_j with translation-invariant W and backflow-dressed occupations n~_i = n_i + sum_mu a_mu h_{i,mu} from a translation-equivariant CNN; inputs rescaled as n_i/nbar - 1; no occupation truncation.",
+  "testable_prediction": "A two-body Jastrow ansatz with distance-dependent weights should already give a good E_full on L<=8 rings; a gap between Jastrow and BosonTransFormer at equal budget separates representation from optimization effects.",
+  "limitation": "2D vs 1D; their sizes are far larger; their training budget is far larger."
+ },
+ {
+  "id": "v2-denis-sampling",
+  "location": "arXiv HTML App. B.1, Eqs. (37)-(40)",
+  "kind": "mathematical",
+  "claim": "Particle-number-conserving Metropolis move: choose a site with probability proportional to occupation, move one boson to a neighbour, correct the asymmetric proposal by n_j'/n_i.",
+  "testable_prediction": "Both proposals are valid; mixing rates may differ in the Mott regime. Not a correctness issue.",
+  "limitation": "None for correctness."
+ },
+ {
+  "id": "v2-denis-opt",
+  "location": "arXiv HTML Sec. 4, App. C",
+  "kind": "empirical",
+  "claim": "SR with learning rate 1e-3, diagonal shift ~1e-3 (5e-4 for bare Jastrow), 8192 samples; the Jastrow is pre-optimized before the full network; backflow initialized to act perturbatively.",
+  "testable_prediction": "Raising chains from 32 to 128 should delay F1 collapse at U/J=32 (consistent with Phase I sweep).",
+  "limitation": "The regularization reading in their text is ambiguous (extraction note)."
+ },
+ {
+  "id": "v2-pei-encoding",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "One-hot occupation encoding inflates parameter count; physics-specialised RBMs equivalent to Gutzwiller/Jastrow/many-body-correlator references perform nearly as well at lower cost on the 10x10 BH model.",
+  "testable_prediction": "Continuous vs table embedding should have negligible effect at L=6 (Phase I sweep already suggests no new failure).",
+  "limitation": "RBMs, not transformers."
+ },
+ {
+  "id": "v2-ladder",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "NQS have been applied to a two-leg Bose-Hubbard ladder with magnetic flux (complex phase structure).",
+  "testable_prediction": "Not tested.",
+  "limitation": "Out of Phase II scope."
+ },
+ {
+  "id": "v2-nir",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "Neural importance resampling with a separately trained autoregressive proposal gives unbiased NQS sampling and outperforms MCMC 'in challenging regimes' where MCMC mixes slowly.",
+  "testable_prediction": "An exactly independent batch (here: exact sampling from |psi|^2 by enumeration on small systems, or fresh chains) should restore rank and give a finite nonzero update, unless the Born distribution itself is concentrated.",
+  "limitation": "Requires training a second network; resampling cannot create diversity that the Born distribution lacks."
+ },
+ {
+  "id": "v2-autoreg",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: deep autoregressive NQS allow exact (independent) sampling.",
+  "testable_prediction": "Not tested (optional ansatz).",
+  "limitation": "Content not verified here."
+ },
+ {
+  "id": "v2-rnn",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: recurrent NQS wave functions with exact sampling.",
+  "testable_prediction": "Not tested.",
+  "limitation": "Content not verified."
+ },
+ {
+  "id": "v2-autoreg-number",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: autoregressive NQS for ab initio chemistry (known for enforcing particle-number constraints during sampling).",
+  "testable_prediction": "Not tested.",
+  "limitation": "Unverified content."
+ },
+ {
+  "id": "v2-wolff-tau",
+  "location": "metadata only (original corpus card 'wolff' read abstract/Sec. 2)",
+  "kind": "mathematical",
+  "claim": "Autocorrelation enters the Monte Carlo error; the integrated autocorrelation time determines the effective sample size.",
+  "testable_prediction": "Frozen chains (states_per_chain=1) should coincide with se=None or a gap E_mc-E_full of many SEs.",
+  "limitation": "None."
+ },
+ {
+  "id": "v2-trail-tails",
+  "location": "metadata only",
+  "kind": "hypothesis",
+  "claim": "Title-level: local-energy distributions in QMC can be heavy-tailed, making variance-based error bars unreliable.",
+  "testable_prediction": "Born-weighted local energy vs E_full should expose estimator bias independent of the MC error bar.",
+  "limitation": "Content not verified."
+ },
+ {
+  "id": "v2-becca-book",
+  "location": "metadata only",
+  "kind": "mathematical",
+  "claim": "Textbook reference for VMC, local energy, zero-variance property and SR.",
+  "testable_prediction": "F2c-type frozen states should show var=0 while E_full differs from E_mc.",
+  "limitation": "Content not verified here."
+ },
+ {
+  "id": "v2-netket",
+  "location": "metadata only",
+  "kind": "implementation_fact",
+  "claim": "NetKet 3 is the toolbox used by Denis & Carleo.",
+  "testable_prediction": "None.",
+  "limitation": "-"
+ },
+ {
+  "id": "v2-carleo-nqs",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "Neural-network variational states with tunable hidden size, trained variationally, accurately describe ground states of 1D/2D spin models.",
+  "testable_prediction": "None.",
+  "limitation": "Spins."
+ },
+ {
+  "id": "v2-atomistic-verify",
+  "location": "arXiv HTML Sec. I, II.2, II.7, III (extraction tool, truncated)",
+  "kind": "empirical",
+  "claim": "AtomisticSkills relies on typed tool calls, unit tests and comparison of skill outputs to literature values; human supervision is described as critical; no separate critic agent and no with/without-skills baseline are reported.",
+  "testable_prediction": "An executable public gate should reduce premature success declarations relative to prompt-only reviewers.",
+  "limitation": "Different domain; no quantitative agent ablation in the source."
+ },
+ {
+  "id": "v2-evox-search",
+  "location": "abstract",
+  "kind": "empirical",
+  "claim": "EvoX adapts its own LLM-driven evolutionary search strategy based on measured progress and reports outperforming several evolutionary-search baselines on most of ~200 tasks.",
+  "testable_prediction": "Random intervention order + public gate should match agent recovery on small menus.",
+  "limitation": "Requires a cheap, trustworthy evaluator; abstract-level."
+ }
+]

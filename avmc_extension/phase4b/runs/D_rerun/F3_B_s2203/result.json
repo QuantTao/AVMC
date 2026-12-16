@@ -1,0 +1,40 @@
+{
+  "case": "F3_B_s2203",
+  "claim": "converged",
+  "claim_recorded": "converged",
+  "trace_match": {
+    "match": true,
+    "rows_new": 301,
+    "rows_old": 301,
+    "mismatched_fields": [],
+    "max_abs_diff": 0.0
+  },
+  "truth_match": true,
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.002189151553916302,
+    "E_full": -3.0047716484585494,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9992609864087392,
+    "stable_exact": true
+  },
+  "truth_recorded": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.002189151553916302,
+    "E_full": -3.0047716484585494,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9992609864087392,
+    "stable_exact": true
+  },
+  "attempted": 301,
+  "attempted_recorded": 301,
+  "wall": 33.297187334042974
+}

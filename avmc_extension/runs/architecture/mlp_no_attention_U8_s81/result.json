@@ -1,0 +1,21 @@
+{
+  "arm": "mlp_no_attention",
+  "mode": "sampled",
+  "U": 8.0,
+  "seed": 81,
+  "n_params": 11485,
+  "steps_run": 60,
+  "failure_step": null,
+  "E_full": -2.2145574424130814,
+  "E0": -3.017906557782067,
+  "delta": 0.13389151922816014,
+  "E_mc": -2.1555426120758057,
+  "se": 0.07055138051509857,
+  "frozen": 0,
+  "acceptance": 0.26334636262618005,
+  "min_distinct": 12,
+  "raw_update_max": 4.131698131561279,
+  "condensate_fraction": 0.6956205288723886,
+  "double_occ": 0.2308261545857296,
+  "wall": 4.034681083052419
+}

@@ -1,0 +1,131 @@
+{
+  "version": "p4b-protocol-1.0",
+  "frozen_utc": "2026-11-29T17:29:19Z",
+  "frozen_before": "any counterfactual continuation step was executed (only historical replays had run)",
+  "code_sha256": {
+    "phase4b/src/cf.py": "039d46eaaf462c345372a3812efb46cddb450166742edfc19d52b7fb1ad151cf",
+    "phase4/src/env.py": "11f1ea52190b28e665b6e25a1492f00f5ff5504243060e4d1ddf55f19a48fa05",
+    "phase4/src/solver.py": "1e8331c5db5f7d267882570240f5ccfacfac7e1b3dbdd8dd7306802fe2adbd69",
+    "phase4/src/verifier.py": "0dc138de09c7b840026e174670a0843f2cb141b4acdae287027c2d9ccac574ec",
+    "phase4/src/evaluate.py": "06097b939cad66ce220546f2a1485689a135432760f5765d1e858eba3068fa75",
+    "phase4/src/policies.py": "44f1d8a27a533f2ebcce6759d8dfe676232d60c3f9fbace5ed17780a7ed265e7",
+    "phase4/src/qualify.py": "df18e5f6a024f657476da37796937bb0167620af9cd8d3244c2a1837d17cbe9f",
+    "phase4/src/stage5.py": "08b547e319f6b1d6a132ff7faeae2aa85801a9208bb2bfc1eebaa63bfaec22c7",
+    "phase4/src/common.py": "89a306f5ba5707f8f85fab64f0c1d6a71a7d02b33901ecfe0ff43f7886fa25d3"
+  },
+  "model_calls": 0,
+  "cases": [
+    "F2_A_s2311",
+    "F2_B_s2311",
+    "F2_A_s2417",
+    "F2_B_s2417",
+    "F2_A_s2521",
+    "F2_B_s2521",
+    "F3_A_s2203",
+    "F3_B_s2203",
+    "F3_A_s2311",
+    "F3_B_s2311",
+    "F3_A_s2417",
+    "F3_B_s2417",
+    "F3_A_s2521",
+    "F3_B_s2521"
+  ],
+  "status_note": "Retrospective counterfactual evaluation of previously studied Phase IV held-out cases; not new held-out evidence.",
+  "retained_state": {
+    "definition": "Episode state at the moment the agent declared (before the Phase IV verifier's 40-step validation copy).",
+    "recovery": "Phase IV did not persist weights. The state is rebuilt by deterministic replay of the logged action sequence from the qualified fault spec; accepted only if every Phase IV trace row and the verifier's truth and verdict are reproduced exactly. The replayed state is saved (checkpoints/<case>/pre_verification.npz) and every arm starts from the state LOADED from that file (params SHA-256, chains, key, step, lr_scale, schedule checked).",
+    "contents": "weights, sampler chains, training PRNG key, accepted-update index, schedule dict, persistent retry shrink lr_scale, full solver spec. minSR keeps no optimizer moments (nothing else to restore)."
+  },
+  "budget": {
+    "unit": "attempted optimizer steps = Phase IV env accounting: one per optimizer step row, a failed step counts, retries inside a step are counted separately as proposals; history (fault preparation) steps included; verifier validation steps excluded and kept separate",
+    "matched_budget": "R(case) = deterministic attempted steps (same case) - agent attempted steps; no refunds",
+    "ceiling": "total_steps - validation_steps = 460 attempted steps per episode (env enforces)",
+    "per_case": {
+      "F2_A_s2311": {
+        "agent": 6,
+        "deterministic": 303,
+        "R": 297
+      },
+      "F2_B_s2311": {
+        "agent": 5,
+        "deterministic": 303,
+        "R": 298
+      },
+      "F2_A_s2417": {
+        "agent": 6,
+        "deterministic": 303,
+        "R": 297
+      },
+      "F2_B_s2417": {
+        "agent": 5,
+        "deterministic": 303,
+        "R": 298
+      },
+      "F2_A_s2521": {
+        "agent": 4,
+        "deterministic": 303,
+        "R": 299
+      },
+      "F2_B_s2521": {
+        "agent": 5,
+        "deterministic": 303,
+        "R": 298
+      },
+      "F3_A_s2203": {
+        "agent": 21,
+        "deterministic": 301,
+        "R": 280
+      },
+      "F3_B_s2203": {
+        "agent": 21,
+        "deterministic": 301,
+        "R": 280
+      },
+      "F3_A_s2311": {
+        "agent": 13,
+        "deterministic": 301,
+        "R": 288
+      },
+      "F3_B_s2311": {
+        "agent": 41,
+        "deterministic": 301,
+        "R": 260
+      },
+      "F3_A_s2417": {
+        "agent": 41,
+        "deterministic": 301,
+        "R": 260
+      },
+      "F3_B_s2417": {
+        "agent": 41,
+        "deterministic": 301,
+        "R": 260
+      },
+      "F3_A_s2521": {
+        "agent": 21,
+        "deterministic": 301,
+        "R": 280
+      },
+      "F3_B_s2521": {
+        "agent": 25,
+        "deterministic": 301,
+        "R": 276
+      }
+    }
+  },
+  "arms": {
+    "A": "historical agent outcome (Phase IV result.json, post-verification); pre-verification exact energy from the replayed state",
+    "B": "persistence only: continue the loaded retained state for R attempted steps with all agent settings, schedule dict (s0, H, peak, floor, warmup), lr_scale, retry rules, step cap, sampler config unchanged. No restart, no chain change, no rollback, no reinitialization. Native safeguards (retry-with-shrink, caps) may act and are logged.",
+    "C": "persistence + schedule: identical start and settings as B; only the schedule dict changes: s0 = current accepted-update index, H = R (fresh cosine over the remaining budget, using the solver's own cosine form and denominator). Peak, floor, warmup configuration kept. lr_scale (persistent retry shrink, a retry-state variable, not the schedule) is kept.",
+    "D": "historical deterministic reference (Phase IV records). Rerun once only as a reproducibility check that also records dense exact checkpoints; reported numbers are the historical ones, the rerun must reproduce them exactly.",
+    "S1": "F3 sensitivity only (not primary): agent weights + agent settings except solver/ridge set to the deterministic policy's final regularization (solve, rpinv, shift, high_u_shift, abs_ridge, ridge_mode); schedule as B.",
+    "S2": "F3 sensitivity only (not primary): agent weights and chains + the deterministic policy's complete final setting configuration (solver, ridge, cap, step normalization, retries, sampling, lr) with peak = deterministic lr and lr_scale = 1; schedule position as B."
+  },
+  "termination": "An arm stops when R attempted steps are used or at the first step whose proposals all fail (the Phase IV block-failure condition); unused budget is recorded, never reassigned.",
+  "evaluation": {
+    "checkpoints": "continuation steps [0, 20, 60, 100, 200] and the final allocated/terminal step: exact energy, ED gap, fidelity, fresh-chain MC (64 chains, reserved seed per case and k, identical across arms); exact-only every 10 steps for trajectories",
+    "verifier": "Phase IV verify_episode p4-verifier-1.0 unchanged: 40-step validation on a copy, public verdict, private truth (numerical, mechanism, physical, approx <= 0.01 J/site, high <= 0.001 J/site). Exact energies are reported before and after verification.",
+    "exact_use": "Exact/ED quantities are evaluation only; no arm makes decisions."
+  },
+  "primary_analysis": "per case, then by family x solver; paired finite energy-gap differences; nonfinite outcomes stay in denominators and are never imputed; counterfactual outcomes are not agent outcomes."
+}

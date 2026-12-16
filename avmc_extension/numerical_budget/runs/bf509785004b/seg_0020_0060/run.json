@@ -1,0 +1,12 @@
+{
+  "checkpoint": "aac71c4ef43e2ae8a0ba8adeae1f70abbddee6456fdc74cbdb74de6220015148",
+  "wall_seconds": 0.44638616603333503,
+  "failure": null,
+  "checkpoint_is": "final weights",
+  "start_step": 79,
+  "steps_executed": 40,
+  "tag": "bf509785004b",
+  "n_params": 11258,
+  "jax_version": "0.12.1",
+  "precision": "float32 network/solve; float64 diagnostics"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_B_hu_ridge_native_U32_s11_L6_d85988a0",
+  "config": "abl_B_hu_ridge_native",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 38.20945141592529,
+  "wall_eval": 8.094325249898247,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.014882813207805157,
+    "moved_fraction": 0.014882813207805157,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.007031250279396772,
+    "mh_rejected_fraction": 0.9780859351158142,
+    "chains_changed_fraction": 0.046875
+  },
+  "final_params_sha256": "a2fcd2c32bfa4e765b399d065111ae0aecd42a4ec962b4263a8cd187dd588301"
+}

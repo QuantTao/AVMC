@@ -1,0 +1,12 @@
+{
+  "checkpoint": "4a5415f348d72e1148f8f893b63d4126ad4264ea6a0b7036d47ed40985253d7a",
+  "wall_seconds": 3.3865296670701355,
+  "failure": null,
+  "checkpoint_is": "final weights",
+  "start_step": 11,
+  "steps_executed": 49,
+  "tag": "rediversify+floor",
+  "n_params": 11258,
+  "jax_version": "0.12.1",
+  "precision": "float32 network/solve; float64 diagnostics"
+}

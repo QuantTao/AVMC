@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshtL72xqh6MQ3rUPGFwl6kUjQSN8",
+  "object": "chat.completion",
+  "created": 1796707139,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"not_applicable\",\n  \"previous_prediction_explanation\": \"This is the first decision round; there is no prior prediction to test.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"excessive_step_size\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the checkpoint before either oversized update.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.3},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Bound each finite applied update norm at 0.3.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.005},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Reduce the uncapped step twentyfold for a fixed direction at the same schedule phase.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Keep trace-based damping and provide a positive ridge when the metric trace is small.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The first batch was diverse and mobile. Its uncapped update of norm 40.3 preceded the drop in movement; the next update of norm 7.29e10 preceded the NaN. That sequence favors excessive step size over an initially stalled sampler. Rollback removes the damaged state, while the cap directly addresses recurrence. All four actions and 100 replay steps fit the limits without using an audit evaluation. Check accepted steps and applied norms for stabilization; the predicted energy decrease is a separate test, not evidence yet of physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7803,
+    "completion_tokens": 608,
+    "total_tokens": 8411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7800,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 150,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

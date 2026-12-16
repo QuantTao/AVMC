@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiCjsgUE37wYT2FFAaXGvldcFjDm",
+  "object": "chat.completion",
+  "created": 1796708341,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"partially_supported\",\n  \"previous_prediction_explanation\": \"The ridge repair worked as predicted: all 100 new steps were accepted, and the last solve had a positive effective ridge (0.016), finite condition number and nonzero update. Energy decreased, but the final batch reached \u22122.96 J, about 0.26 J below the \u22122.70 J forecast.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the total energy and its standard error on fresh chains at the step-100 weights, without changing optimizer settings.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"Declining local-energy variance and 100 accepted updates favor continued training without changing the ridge or learning rate. Lower mobility alone does not establish poor mixing: about half the chains still changed per step in the last block. One fresh-chain audit and 100 training steps are within budget. The audit tests the energy before this training block; it does not validate the later weights or establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8862,
+    "completion_tokens": 413,
+    "total_tokens": 9275,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 8859,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 101,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

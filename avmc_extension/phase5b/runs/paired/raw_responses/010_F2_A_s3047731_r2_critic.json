@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Eshu6Q02EDJYm7iCbWPBvXI3jU2tn",
+  "object": "chat.completion",
+  "created": 1796707186,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"All 100 replay steps were accepted, with no retries or nonfinite energies. The final ten-batch mean was \u22120.647 J, better than the 2 J point forecast and well below the stated 15 J threshold. The cap was active on three early steps; the final applied norm was 0.00483.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.85,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure fresh-chain energy and its standard error at the step-100 weights for comparison with the late training mean of \u22120.646 J.\"\n    },\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 12,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Re-equilibrate at the new chain count, increase the expected number of rare defects sampled per batch, and allow more moves between updates without changing the proposal mixture.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The last 25 batches were 97.2% unit-filled, yet all yielded informative, uncapped updates. Low movement is therefore compatible with a concentrated state at U/J = 32; it does not establish poor mixing. The audit tests the current energy before training changes the weights. The sampling settings are in range, and one audit plus 100 steps fit the budget. Even if the audit is credibly below zero, it measures the step-100 state, not the endpoint of the next 100 steps or its distance from the optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9610,
+    "completion_tokens": 436,
+    "total_tokens": 10046,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9607,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

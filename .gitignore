@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+*.pem
+
+# Heavy binary run state (about 400 MB). The JSON, JSONL and CSV records stay.
+*.npz
+*.msgpack
+# Exception: checkpoints that the Phase IV-B, V and V-B replays start from.
+!avmc_extension/phase4b/checkpoints/**/*.npz
+!avmc_extension/phase5/checkpoints/**/*.npz
+!avmc_extension/phase5b/checkpoints/**/*.npz
+
+# Smoke runs
+avmc_extension/numerical_budget/runs_smoke/
+
+# Third-party papers: cite, do not redistribute (see literature/references.bib)
+avmc_extension/literature/sources/
+
+# Slides and their build dependencies
+node_modules/
+avmc_extension/slides_v3/

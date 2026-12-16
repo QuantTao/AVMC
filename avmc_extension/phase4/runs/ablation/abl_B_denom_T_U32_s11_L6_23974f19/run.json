@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_B_denom_T_U32_s11_L6_23974f19",
+  "config": "abl_B_denom_T",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 38.0292843329953,
+  "wall_eval": 8.11496354197152,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.5475390553474426,
+    "moved_fraction": 0.5475390553474426,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.4445442855358124,
+    "mh_rejected_fraction": 0.007916666567325592,
+    "chains_changed_fraction": 0.9921875
+  },
+  "final_params_sha256": "3d559e0f119ee5072b12925c454a488bae2f08c4d63dcd9fdbbddb6fafa7a9aa"
+}

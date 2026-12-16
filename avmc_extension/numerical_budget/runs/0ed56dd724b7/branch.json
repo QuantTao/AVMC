@@ -1,0 +1,18 @@
+{
+  "manifest_row": "2",
+  "branch_id": "0ed56dd724b7",
+  "case": "ca53f12323",
+  "family": "F2",
+  "seed": 613,
+  "chains": 256,
+  "schedule": "ext",
+  "arm": "untreated",
+  "kind": "untreated",
+  "start_kind": "decision",
+  "start_step": 4,
+  "duplicate_of": "",
+  "executed": true,
+  "exclusion": "",
+  "provenance": "lr=0.1 kept",
+  "settings": "{\"arch\": \"bosontransformer\", \"lab\": {\"J\": 1.0, \"U\": 32.0, \"absolute_ridge_floor\": 0.0, \"activation\": \"gelu\", \"center\": true, \"chain_init\": \"unit\", \"chains\": 256, \"depth\": 2, \"embed_mode\": \"table\", \"energy_sd_floor\": null, \"heads\": 4, \"key_reuse\": \"none\", \"layernorm\": true, \"lr\": 0.1, \"mlp\": 48, \"norm_cap\": null, \"out_init_std\": 0.01, \"p_local\": 0.5, \"param_scale\": 1.0, \"particles\": 6, \"ridge_mode\": \"trace\", \"ridge_value\": 0.0, \"schedule\": \"cosine\", \"seed\": 613, \"shift\": 0.01, \"sites\": 6, \"steps\": 60, \"sweeps\": 4, \"thermalization\": 30, \"width\": 24}, \"max_raw_update\": null, \"rediversify\": false, \"rpinv\": 1e-12, \"solve_mode\": \"solve\"}"
+}

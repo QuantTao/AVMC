@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiB89Kal7HuF2Wuvw3t0Lo0kWs01",
+  "object": "chat.completion",
+  "created": 1796708242,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"With no training, the last batch energy remained \u22120.73645 J. At the unchanged step-200 weights, distinct seeds gave fresh estimates of \u22120.7432 \u00b1 0.0066 J and \u22120.7271 \u00b1 0.0148 J (one SE). Their upper two-SE limits were \u22120.7301 J and \u22120.6976 J, both below zero as predicted. The estimates differed by about one combined SE.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.98,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 post-rollback updates were accepted without retries or nonfinite energies. The two final audits agree with the late training mean and place the total energy well below the 0 J trial bound, supporting physical recovery in the modified Mott-reference family. Low movement is plausible with 97.7% unit filling, but frozen chains and differing local-energy variances limit precision. The audits establish neither the variational optimum nor proximity to it within 0.01 J per site. Declaring with no actions or training respects the final-round constraint.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12590,
+    "completion_tokens": 309,
+    "total_tokens": 12899,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12587,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

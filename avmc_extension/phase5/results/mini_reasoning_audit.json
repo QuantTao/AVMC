@@ -1,0 +1,59 @@
+{
+  "historical_requested_model": [
+    "gpt-5.4-mini"
+  ],
+  "historical_served_model": [
+    "gpt-5.4-mini-2026-03-17"
+  ],
+  "reasoning_effort_parameter_sent": false,
+  "request_body_fields": [
+    "model",
+    "store",
+    "max_completion_tokens",
+    "response_format",
+    "messages"
+  ],
+  "endpoint": "v1/chat/completions",
+  "max_completion_tokens": 2000,
+  "calls": 87,
+  "reasoning_tokens_reported": {
+    "zero": 87,
+    "nonzero": 0,
+    "missing": 0
+  },
+  "finish_reasons": [
+    "stop"
+  ],
+  "documented_default": "gpt-5.4-mini: reasoning.effort supports none (default), low, medium, high, xhigh (OpenAI model page)",
+  "conclusion": "Phase IV never set reasoning_effort, so gpt-5.4-mini ran at its API default (none). All 87 ledgered calls report 0 reasoning tokens, consistent with no hidden reasoning. The historical comparison arm is therefore 'mini, effort=none' and Phase V changes TWO things at once: model capability and reasoning effort.",
+  "matched_cases": {
+    "F3_A_s2311": {
+      "calls": 4,
+      "prompt_tokens": 33194,
+      "completion_tokens": 2146,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0346
+    },
+    "F3_B_s2311": {
+      "calls": 6,
+      "prompt_tokens": 58035,
+      "completion_tokens": 3623,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0598
+    },
+    "F2_A_s2311": {
+      "calls": 8,
+      "prompt_tokens": 83967,
+      "completion_tokens": 4791,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0845
+    },
+    "F2_B_s2311": {
+      "calls": 6,
+      "prompt_tokens": 56224,
+      "completion_tokens": 3475,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0578
+    }
+  }
+}

@@ -1,0 +1,20 @@
+# Hypothesis → discriminating intervention map (frozen before the live pilot)
+
+Every row uses only public measurements, which are defined in `src/agents/environment.py:PUBLIC_STEP_KEYS`. The "expected if true" column is a prediction derived from the mathematics or the literature. It is not a statement of observed outcomes on held-out cases.
+
+| Mechanism hypothesis | Key public signature | Discriminating action (menu name) | Expected if the hypothesis is true | Expected if false | Cards |
+|---|---|---|---|---|---|
+| Sampling collapse (F1/R9): the batch drains into one configuration | distinct_states → 1, metric_trace = 0, rhs ≈ 0, ridge_effective = 0 | `fresh_batch` | Independent chains give >1 distinct state, a nonzero trace and a finite nonzero update **unless** the Born distribution is itself concentrated | Fresh batch stays collapsed with trace 0 | v2-nir, v2-wolff-tau, v2-denis-opt |
+| Natural concentration (not a mixing failure) | collapse recurs on independent batches; acceptance low but nonzero | `fresh_batch` twice (two independent evidence seeds) | Both batches collapse or nearly so; the probability of a 32/32 unit-filling batch is p^32 | Fresh batches diverse | v2-nir |
+| Missing regularization (F3) | NaN in the solve with distinct ≥ 0.75·chains, trace ≫ 0, rank = distinct − 1, ridge_effective = 0, cond(T + ridge) > 1e12 | `restore_trace_ridge` or `pinv_solve` | Finite update, cond ≈ 1e3, solve residual < 1e−6 | Still nonfinite; or nonfinite local energies | v2-minsr-eq, v2-minsr-pinv, v2-geier-kfac |
+| Missing regularization vs. collapse (F3 vs F1) | both give nonfinite_solve | `fresh_batch` **without** changing regularization | F3: still singular (rank ≤ n−1 by construction), still NaN. F1: diverse batch, finite | — | v2-minsr-eq |
+| Ridge is not the lever | ridge_effective already ≥ 1e−4 | `absolute_ridge_floor` | **No-op**: the effective ridge is unchanged, so this cannot test regularization strength | — | v2-minsr-eq |
+| Excessive step size (F2) | raw_update_norm ≫ 1, param_norm grows by orders of magnitude, local_abs_max huge, or variance 0 with E frozen | `restart_from_valid_checkpoint` + `reduce_learning_rate` or `trust_region` | Bounded steps, param norm stays O(20), energies inside the spectrum | Blow-up recurs at the reduced lr | v2-march-normconstraint, v2-liao-normthreshold |
+| float32 ratio inconsistency (F2b) | finite but enormous local energies; E_mc far outside the spectrum | `continue_training` audit; private check: Born-weighted local energy vs E_full | Estimator residual ≫ 0 | Estimator consistent | v2-trail-tails, v2-minsr-double |
+| False numerical repair (F6) | all steps finite, update > 0, healthy acceptance, but the sampled energy is above the simple trial bound (0 for the Mott product state at unit filling) | `revert_step_normalization` then `continue_training`; or `stop_unresolved` | Reverting removes the step suppression; the energy falls if the state can still be optimized; otherwise abstain and keep the earlier checkpoint | Energy stays above the bound after reversion | v2-sobral-ref, v2-march-normconstraint |
+| Poor variational state vs. poor sampler | E_mc above the bound; is the sampler wrong? | `fresh_batch`, `continue_training` audit (16 fresh chains, 2× length) | If the estimator is healthy, independent audits agree within a few SE and the state is genuinely poor | Audits disagree: sampling problem | v2-wolff-tau, v2-becca-book |
+| Healthy / converging | finite, diverse, update shrinking, energy decreasing | `continue_training` | Energy keeps decreasing, public level C passes | — | v2-carleo-nqs |
+
+## Actions that create no new numerical evidence
+
+`stop_success` and `stop_unresolved` never create evidence. `recheck_current_batch` re-reads the same batch and is labelled as not independent. `inspect_linear_system` derives diagnostics from the same batch. A settings change re-measured on the same batch changes the calculation but not the evidence source, and is recorded with the same batch_id.

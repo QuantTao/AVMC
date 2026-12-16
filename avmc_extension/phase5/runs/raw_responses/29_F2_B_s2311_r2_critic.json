@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese24WMEntVLZI6trOKhup8cL3vje",
+  "object": "chat.completion",
+  "created": 1796692304,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"All 100 steps were accepted without retries or nonfinite energies. The last-ten mean was \u22120.668 J, well below the predicted 15 J threshold. The final batch was \u22120.610 J rather than the 2 J point forecast, but the predicted decrease and numerical repair held.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.89,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\"chains\": 512, \"sweeps\": 16, \"p_local\": 0.5},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Double the chain count to sample more rare defects per batch and allow more moves between updates. Changing chain count triggers re-equilibration without changing the weights or proposal mixture.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Before training, test whether a fresh-chain energy at the step-100 weights agrees with the recent training mean and has an upper two-SE limit below zero.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"Updates remained finite and informative, and the cap was inactive for the last 75 steps as local-energy variance fell. With 98% unit filling at U/J = 32, five distinct configurations per batch need not signal collapse. A fresh-chain estimate tests the main uncertainty: whether persistent chains underrepresent defects. Both settings are in bounds; one audit and 100 steps fit the budget. The estimate applies to the step-100 weights, so check the final weights separately before claiming physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9621,
+    "completion_tokens": 460,
+    "total_tokens": 10081,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9618,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 38,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

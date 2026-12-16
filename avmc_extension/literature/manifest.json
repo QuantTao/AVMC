@@ -1,0 +1,11 @@
+{
+  "version": "claims-v2.0",
+  "sha256": {
+    "architecture_comparison.md": "34c7d3ed181c6ab5192e598c2b2aa613bafe05737c955fd38500e403602eefe0",
+    "claims_v2.json": "5d9aad6ead9d35d39e7658266e1040064e94547cb5d576e0254e274fca9d33c1",
+    "claims_v2_agent.json": "c7e3f7a4d7b79397b614574465f6cbbc795a7d4552c53cb7b298c37ebde0632a",
+    "hypothesis_intervention_map.md": "07f0cc629b85179216c88aec6e75d700e1cf2e31ed3b62c6955682165324eab5",
+    "references.bib": "26265b86ac3ad3825dbf5db62153d3be83b34d0920e9ce2de2ad8772e9733d49",
+    "source_notes.md": "07f742ef0a716bdeee461c1d391c55ce3107d18d73960e8ccec8594048bd4f41"
+  }
+}

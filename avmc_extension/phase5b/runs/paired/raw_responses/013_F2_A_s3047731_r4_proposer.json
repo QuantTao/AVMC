@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshvMkx0FQu6LcmbUWnW2zlXKbAiO",
+  "object": "chat.completion",
+  "created": 1796707264,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.97,\n      \"evidence_for\": \"All 200 replay steps were accepted, with no nonfinite energies or zero-information batches. The last 50 batches averaged -0.704 J, consistent with both fresh-chain estimates at the final weights.\",\n      \"evidence_against\": \"The two endpoint audits had local-energy variances of 0.70 and 2.47 J\u00b2. Rare configurations still limit the precision of the energy estimate.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.03,\n      \"evidence_for\": \"During endpoint measurement, 45 of 64 chains in one audit and 46 of 64 in the other never moved. Rare doublon-hole configurations could be undersampled.\",\n      \"evidence_against\": \"Low movement is plausible at U/J = 32 with 97.7% unit filling in the last training segment. The distinct-seed audits sampled 14 and 18 configurations, and their means differed by only 1.1 combined standard errors.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.71,\n    \"details\": \"I expect a fresh validation estimate near -0.71 J total, with its upper two-SE limit below 0 J and no failed steps during validation.\"\n  },\n  \"falsifier\": \"A nonfinite or failed validation step would contradict the stability prediction. A fresh estimate with no finite SE or with E_mc + 2 SE >= 0 J would fail to confirm physical recovery.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"At unchanged step-200 weights, the fresh-chain energies were -0.721 \u00b1 0.017 J and -0.673 \u00b1 0.042 J. Their upper two-SE limits, -0.687 and -0.590 J, are both below the unit-filling trial bound of 0 J. Together with 200 finite accepted steps, this supports physical recovery. Neither audit bounds the distance to the variational optimum to 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12067,
+    "completion_tokens": 619,
+    "total_tokens": 12686,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12064,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 110,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

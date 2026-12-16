@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsiGFhuZAOtSIkR37vcM0DOg0nwKO",
+  "object": "chat.completion",
+  "created": 1796708559,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"singular_linear_solve\",\"probability\":0.69,\"evidence_for\":\"The trajectory initially showed a failed step with nonfinite updates and severe ill-conditioning, and the diagnosis already improved after switching to pinv plus ridge. Current metrics still have very high condition number (~1.2e4) but finite accepted steps, consistent with a solver-path issue rather than a physical sampling collapse.\",\"evidence_against\":\"The latest probe/estimate show diverse configurations, nonzero acceptance, and finite energies, so the linear system is no longer catastrophically singular. That means the issue may now be only partially mitigated, not the sole active mechanism.\"},{\"label\":\"poor_mixing\",\"probability\":0.14,\"evidence_for\":\"Acceptance has declined into the 0.28-0.36 range and the number of distinct states is falling over time, which can indicate slower exploration and noisier SR estimates. The bosonic unit-filling regime can also be mixing-sensitive.\",\"evidence_against\":\"Chain diversity remains substantial (distinct_states 96, metric_rank 95) and there are no frozen chains or zero-info batches, so this is not strong enough to explain the earlier NaNs by itself.\"},{\"label\":\"excessive_step_size\",\"probability\":0.09,\"evidence_for\":\"The nominal learning rate started fairly large and no step cap is active, so large effective updates could have aggravated instability early on.\",\"evidence_against\":\"The current applied update norms are small and finite, and the dominant failure mode was nonfinite solve output rather than a simple overshoot or rejected large step.\"},{\"label\":\"missing_regularization\",\"probability\":0.08,\"evidence_for\":\"The metric remains badly conditioned despite the current ridge, suggesting additional damping or a different normalization could still help stability.\",\"evidence_against\":\"Regularization was already added and the run is now numerically stable, so this is no longer the primary explanation for the observed behavior.\"}],\"decision\":\"declare\",\"actions\":[],\"train_steps\":0,\"prediction\":{\"energy_trend\":\"flat\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":-0.12,\"details\":\"No further intervention is needed this round because the optimizer is already producing finite accepted steps and fresh estimates are stable. I expect the next audited batch to stay near the current level, around -0.1 to -0.2, with no failed optimizer steps. The run looks numerically recovered but not converged.\"},\"falsifier\":\"If a fresh audited batch returns nonfinite updates, a sudden rank collapse to near-constant states, or a sharp energy blow-up back toward the initial high-energy regime, then the numerical-recovery diagnosis is wrong and the state remains unresolved.\",\"claim\":\"numerical_recovery\",\"claim_justification\":\"The evidence now supports only numerical recovery: after solver regularization, the optimizer produces finite accepted steps, fresh energy estimates are finite and below the public trial bound 0, and the sampled batch remains diverse enough to rule out collapse. However, the energy is not close enough to the variational optimum to claim converged, and there is insufficient evidence for physical_recovery beyond a stable negative energy estimate.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10672,
+    "completion_tokens": 659,
+    "total_tokens": 11331,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

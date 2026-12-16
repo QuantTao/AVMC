@@ -1,0 +1,34 @@
+{
+  "checkpoint": "755834fcae3ea1bdd54670069fcc4179bfe79036feeb64f5ba37debdc1a2a6e0",
+  "wall_seconds": 11.20568328599984,
+  "failure": {
+    "step": 5,
+    "stage": "training",
+    "measurements": {
+      "pre_update_index": 5,
+      "learning_rate": 0.009838147674873074,
+      "acceptance": 0.5416666865348816,
+      "distinct_states": 31,
+      "energy": -3.2484583854675293,
+      "variance": 26.992176055908203,
+      "local_real_min": -13.974471092224121,
+      "local_real_max": 11.906094551086426,
+      "local_abs_max": 13.974471092224121,
+      "applied_update_norm": "nan",
+      "direction_norm": "nan",
+      "metric_eig_max": 21.45433235168457,
+      "metric_rank": 30,
+      "metric_trace": 34.46763610839844,
+      "nonfinite_direction": 11258,
+      "nonfinite_local": 0,
+      "nonfinite_solve": 11,
+      "nonfinite_weights": 11258,
+      "param_norm": 22.651565551757812,
+      "raw_update_norm": "nan",
+      "rhs_norm": 5.195399284362793,
+      "ridge": 0.0
+    }
+  },
+  "checkpoint_is": "pre-failure weights",
+  "n_params": 11258
+}

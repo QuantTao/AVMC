@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshyW9s8SVeNozY1T23B4AGR8j98y",
+  "object": "chat.completion",
+  "created": 1796707460,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"All 200 post-rollback steps were accepted without retries or nonfinite energies. At the unchanged final weights, fresh-chain estimates on distinct seeds gave \u22120.732 \u00b1 0.010 J and \u22120.715 \u00b1 0.012 J. Both agree with the final 50-step training mean of \u22120.723 J.\",\n      \"evidence_against\": \"Most evaluation chains did not move after burn-in. Agreement across seeds reduces, but does not eliminate, the risk that both missed rare configurations.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"The two evaluations had 45 and 46 frozen chains out of 64, respectively. Rare configurations with double occupancy could be underrepresented.\",\n      \"evidence_against\": \"At U/J = 32, concentration near unit filling is physically plausible. The evaluations sampled 14 and 13 distinct configurations, and their energies differed by only 0.017 J, about one combined SE.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.72,\n    \"details\": \"No further training batch is requested. At the declared weights, I predict an independent fresh-chain mean near \u22120.72 J, with its upper two-SE limit below zero.\"\n  },\n  \"falsifier\": \"A well-equilibrated validation estimate whose upper two-SE limit reaches zero would fail to confirm physical recovery. A reproducibly nonnegative energy at the declared weights would contradict the claim.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The optimizer is stable, and the two final fresh-chain estimates have upper two-SE limits of \u22120.712 J and \u22120.691 J, both below the 0 J trial bound. This supports physical recovery. The error bars quantify sampling uncertainty, not distance to the variational optimum, so they do not establish convergence to 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12763,
+    "completion_tokens": 622,
+    "total_tokens": 13385,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12760,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 128,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

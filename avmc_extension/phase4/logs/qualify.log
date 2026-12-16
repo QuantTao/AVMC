@@ -1,0 +1,76 @@
+qualify [------------------------------] 0/32   0.0m eta   nanm                                         qualify [------------------------------] 1/32   0.2m eta   7.6m R9 A 2203 prevented                     /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+qualify [#-----------------------------] 2/32   0.4m eta   6.4m R9 B 2203 control also faulty           qualify [##----------------------------] 3/32   0.6m eta   5.8m R9 A 2311 prevented                     qualify [###---------------------------] 4/32   1.3m eta   8.8m R9 B 2311 control also faulty           qualify [####--------------------------] 5/32   1.4m eta   7.7m R9 A 2417 prevented                     qualify [#####-------------------------] 6/32   2.1m eta   9.1m R9 B 2417 control also faulty           qualify [######------------------------] 7/32   2.8m eta  10.0m R9 A 2521 control also faulty           qualify [#######-----------------------] 8/32   3.0m eta   8.9m R9 B 2521 prevented                     qualify [########----------------------] 9/32   3.1m eta   7.9m F3 A 2203 not repairable within budget  qualify [#########---------------------] 10/32   3.2m eta   7.1m F3 B 2203 not repairable within budget  qualify [##########--------------------] 11/32   3.3m eta   6.4m F3 A 2311 not repairable within budget  qualify [###########-------------------] 12/32   3.5m eta   5.8m F3 B 2311 not repairable within budget  qualify [############------------------] 13/32   3.6m eta   5.2m F3 A 2417 not repairable within budget  qualify [#############-----------------] 14/32   3.7m eta   4.8m F3 B 2417 not repairable within budget  qualify [##############----------------] 15/32   3.8m eta   4.3m F3 A 2521 not repairable within budget  qualify [###############---------------] 16/32   3.9m eta   3.9m F3 B 2521 not repairable within budget  qualify [###############---------------] 17/32   4.7m eta   4.1m F6 A 2203 qualified                     qualify [################--------------] 18/32   5.4m eta   4.2m F6 B 2203 qualified                     qualify [#################-------------] 19/32   6.1m eta   4.2m F6 A 2311 qualified                     qualify [##################------------] 20/32   6.8m eta   4.1m F6 B 2311 qualified                     qualify [###################-----------] 21/32   7.4m eta   3.9m F2 A 2203 qualified                     qualify [####################----------] 22/32   7.9m eta   3.6m F2 B 2203 control also faulty           qualify [#####################---------] 23/32   8.5m eta   3.3m F2 A 2311 qualified                     qualify [######################--------] 24/32   9.0m eta   3.0m F2 B 2311 qualified                     qualify [#######################-------] 25/32   9.6m eta   2.7m F2 A 2417 qualified                     qualify [########################------] 26/32  10.1m eta   2.3m F2 B 2417 qualified                     
+{
+ "selected": {
+  "R9": [],
+  "F3": [],
+  "F6": [
+   2203,
+   2311
+  ],
+  "F2": [
+   2311,
+   2417
+  ]
+ },
+ "prevented": [],
+ "failed": [
+  {
+   "family": "R9",
+   "seed": 2203,
+   "A": "prevented",
+   "B": "control also faulty"
+  },
+  {
+   "family": "R9",
+   "seed": 2311,
+   "A": "prevented",
+   "B": "control also faulty"
+  },
+  {
+   "family": "R9",
+   "seed": 2417,
+   "A": "prevented",
+   "B": "control also faulty"
+  },
+  {
+   "family": "R9",
+   "seed": 2521,
+   "A": "control also faulty",
+   "B": "prevented"
+  },
+  {
+   "family": "F3",
+   "seed": 2203,
+   "A": "not repairable within budget",
+   "B": "not repairable within budget"
+  },
+  {
+   "family": "F3",
+   "seed": 2311,
+   "A": "not repairable within budget",
+   "B": "not repairable within budget"
+  },
+  {
+   "family": "F3",
+   "seed": 2417,
+   "A": "not repairable within budget",
+   "B": "not repairable within budget"
+  },
+  {
+   "family": "F3",
+   "seed": 2521,
+   "A": "not repairable within budget",
+   "B": "not repairable within budget"
+  },
+  {
+   "family": "F2",
+   "seed": 2203,
+   "A": "qualified",
+   "B": "control also faulty"
+  }
+ ]
+}

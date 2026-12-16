@@ -1,0 +1,41 @@
+{
+  "observation_sha256": "a48e7abb05d92d7cb9cec6e1ff1b2926e5dae09e50e49ed050dc70954fe8da74",
+  "round1_prompt_sha256": "debe1ab39d8371bad19bbc8aa2be5a5c866ed84cd32ca559498558b96e19e89d",
+  "round1_prompt_chars": 25476,
+  "params_sha256": "6c984116b6728e5f357cba134e84cc7faab430d4997c3e463a031f27ce04b675",
+  "chains_sha256": "039659bf147ae67ed5d59f0dcef35676836e59fff797f1f571077a4d0f7a89d0",
+  "key": [
+    3352756900,
+    3384796736
+  ],
+  "step": 2,
+  "lr_scale": 1.0,
+  "sched": {
+    "peak": 0.1,
+    "s0": 0,
+    "H": 500,
+    "floor": 0.05,
+    "warmup_active": false,
+    "warmup": 0
+  },
+  "next_lr": 0.09999624959968129,
+  "exact_E_full": "nan",
+  "exact_delta": null,
+  "exact_fidelity": null,
+  "failed_steps": [
+    2
+  ],
+  "continuation_5": [
+    {
+      "step": 2,
+      "energy": "nan",
+      "variance": "nan",
+      "accepted": false,
+      "param_norm": 72876367872.0,
+      "raw_update_norm": "nan",
+      "distinct_states": 86,
+      "lr_applied": "nan"
+    }
+  ],
+  "continuation_sha256": "67d5774ab68d52963f18fdf46834678896ed85f482d26db35f2958bdf046f9a6"
+}

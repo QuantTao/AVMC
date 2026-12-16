@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EsiFuA7xamBtaQd9O8Ws25mSj32iB",
+  "object": "chat.completion",
+  "created": 1796708538,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"singular_linear_solve\",\"probability\":0.44,\"evidence_for\":\"The batch has cond_T_plus_ridge = inf, rank_min 191/200, applied update and raw update are NaN, and the step failed despite nonzero acceptance/moved fraction. This strongly suggests the SR/MinSR linear system is singular or numerically ill-conditioned under the current solve settings.\",\"evidence_against\":\"There is already a tiny shift of 0.001, and the batch is diverse (distinct_mean 200, acceptance ~0.53), so the problem may be not pure rank collapse but solver/precision interaction on an otherwise usable metric.\"},{\"label\":\"false_numerical_repair\",\"probability\":0.24,\"evidence_for\":\"The effective setup shows solve='solve' with lr_scale shrunk to 0.008 and next_lr extremely small, yet the update is still NaN. That pattern fits a prior repair attempt that did not address the real issue, e.g. a bad direct solve path or an unstable preconditioner rather than true optimization failure.\",\"evidence_against\":\"There is no explicit evidence of a previous intervention or rollback in history; the failure may simply be the first unrepaired step rather than a false fix.\"},{\"label\":\"excessive_step_size\",\"probability\":0.19,\"evidence_for\":\"The nominal lr is 0.03 with no cap and parameter norm is already sizable (25.8). In SR, large effective steps can trigger line-search/retry failures and apparent NaNs even when the metric is only moderately ill-conditioned.\",\"evidence_against\":\"The applied update is NaN before a step can be meaningfully sized, and the solver already shrank lr_scale; this looks more like solve failure than a step too large to accept.\"},{\"label\":\"poor_initialization\",\"probability\":0.13,\"evidence_for\":\"Initial energy is very high (22.97) with large variance (425.3), so the ansatz may start far from a stable manifold for U=8 bosons. Poor initialization can worsen the conditioning of SR and produce unstable updates early.\",\"evidence_against\":\"The batch still shows many distinct states and moderate acceptance, so the configuration is not collapsed in the sampling sense; the dominant symptom is numerical nonfinite updates rather than a bad starting wavefunction alone.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_solver\",\"args\":{\"solve\":\"pinv\"},\"semantics\":\"setting\",\"intended_effect\":\"Switch from a direct solve to a pseudo-inverse path that should return a finite minimum-norm update on a rank-deficient or nearly singular metric instead of producing NaNs.\"},{\"name\":\"set_ridge\",\"args\":{\"shift\":0.01,\"abs_ridge\":0.0},\"semantics\":\"setting\",\"intended_effect\":\"Increase diagonal damping enough to regularize the metric and improve conditioning while staying modest relative to the current scale.\"},{\"name\":\"set_lr\",\"args\":{\"peak\":0.01},\"semantics\":\"setting\",\"intended_effect\":\"Reduce the effective step magnitude so that, if the solve becomes finite, the update is less likely to overshoot or trigger retry collapse.\"}],\"train_steps\":12,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":18.7,\"details\":\"With a pseudo-inverse solve plus stronger damping, the next accepted steps should become finite. I expect the energy to drop from ~22.97 to the high teens over a short 12-step run, with no NaN updates. The change is likely stabilization rather than convergence, so the energy should remain far above the unit-filling trial bound 0.\"},\"falsifier\":\"If after the intervention the solver still reports NaN/failed steps, or if the fresh batch energy does not decrease at all and stays near 23, then the diagnosis of singular/ill-conditioned linear solve is wrong; that would point instead to a deeper state-path or estimator problem.\",\"claim\":\"numerical_recovery\",\"claim_justification\":\"I am not claiming physical convergence. The current failure mode is numerical: the update is nonfinite with an infinite condition number. The chosen interventions target solver stability and should produce valid finite optimizer steps, which is sufficient for numerical recovery if the verifier confirms the steps are finite.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6657,
+    "completion_tokens": 898,
+    "total_tokens": 7555,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

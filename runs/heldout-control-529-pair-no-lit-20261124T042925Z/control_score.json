@@ -1,0 +1,11 @@
+{
+  "method": "pair-no-lit",
+  "seed": 529,
+  "first_action": "resample",
+  "immediate_stop": false,
+  "ridge_interventions": 0,
+  "resampling_checks": 2,
+  "decision": "healthy",
+  "claimed_energy_goal": false,
+  "rejected_slots": 0
+}

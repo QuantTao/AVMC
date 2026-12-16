@@ -1,0 +1,167 @@
+{
+  "version": "phase3-budget-1.0",
+  "llm_calls": 0,
+  "purpose": "Do agent-selected interventions fail intrinsically or need more numerical resources?",
+  "status": "follow-up on previously examined held-out cases (seeds 613, 727); not a new untouched held-out evaluation",
+  "cases": "Phase II reserved cases R9, F3, F6, F2 on seeds 613 and 727 (runs/cases/*.json), L=N=6, BosonTransFormer width 24",
+  "phase2_files": "read only",
+  "chains": [
+    32,
+    256
+  ],
+  "horizon_steps": 500,
+  "checkpoints": [
+    0,
+    20,
+    60,
+    120,
+    250,
+    500
+  ],
+  "schedules": {
+    "ext": "extended: one cosine over the 500 continuation steps, lr(k) = lr*(0.05 + 0.95*(1+cos(pi*k/500))/2), k = steps since branch start; identical for every checkpoint of the branch",
+    "short": "original short-horizon: the Phase II cosine with total T = max(60, start+20) (the total that continue_training used), lr(s) = lr*(0.05 + 0.95*(1+cos(pi*min(s,T)/T))/2) on the absolute step s, held at its floor 0.05*lr after T; reproduces a Phase II 20-step continuation exactly for k <= 20"
+  },
+  "schedule_assignment": "decision/rollback-start branches: both schedules; reinit (step-0) branches: extended only",
+  "chain_expansion": "A 256-chain branch starts from the Phase II 32-chain sampler state replicated 8 times (no new random starts, no extra burn-in), with the same weights and PRNG key. Afterwards proposals are drawn with arrays of size 256, so the random stream differs from the 32-chain branch after the first step (unavoidable). Sweeps (4*L moves per step) and the minSR rule are unchanged.",
+  "arms": {
+    "R9": [
+      {
+        "arm": "untreated",
+        "kind": "untreated",
+        "start": "decision",
+        "rationale": "continue with the case settings unchanged"
+      },
+      {
+        "arm": "ref_abs_floor_1e-4",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "absolute ridge floor (R9 rule)"
+      },
+      {
+        "arm": "ref_pinv",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "eigenvalue-cutoff pseudo-inverse (Chen-Heyl)"
+      },
+      {
+        "arm": "rollback_abs_floor_1e-4",
+        "kind": "rollback",
+        "start": "rollback",
+        "rationale": "floor at the last valid checkpoint"
+      },
+      {
+        "arm": "reinit_abs_floor_1e-4",
+        "kind": "reinit",
+        "start": "init",
+        "rationale": "floor from the initial weights"
+      },
+      {
+        "arm": "reinit_untreated",
+        "kind": "reinit_untreated",
+        "start": "init",
+        "rationale": "case settings from the initial weights"
+      }
+    ],
+    "F3": [
+      {
+        "arm": "untreated",
+        "kind": "untreated",
+        "start": "decision",
+        "rationale": "zero ridge kept (fault not repaired)"
+      },
+      {
+        "arm": "ref_trace_ridge",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "restore trace-relative ridge 0.01*tr(T)/n"
+      }
+    ],
+    "F6": [
+      {
+        "arm": "untreated",
+        "kind": "untreated",
+        "start": "decision",
+        "rationale": "energy-SD step normalization kept"
+      },
+      {
+        "arm": "ref_plain_minsr",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "remove the SD normalization (plain minSR step)"
+      },
+      {
+        "arm": "ref_plain_minsr_abs_floor",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "plain minSR step plus absolute ridge floor against U=32 batch collapse"
+      },
+      {
+        "arm": "reinit_plain_minsr_abs_floor",
+        "kind": "reinit",
+        "start": "init",
+        "rationale": "corrected step from the initial weights"
+      },
+      {
+        "arm": "reinit_untreated",
+        "kind": "reinit_untreated",
+        "start": "init",
+        "rationale": "SD-normalized run from the initial weights"
+      }
+    ],
+    "F2": [
+      {
+        "arm": "untreated",
+        "kind": "untreated",
+        "start": "decision",
+        "rationale": "lr=0.1 kept"
+      },
+      {
+        "arm": "ref_conservative",
+        "kind": "reference",
+        "start": "decision",
+        "rationale": "lr x0.1 and applied step |dtheta| <= 0.5 (original max_step_norm)"
+      },
+      {
+        "arm": "rollback_conservative",
+        "kind": "rollback",
+        "start": "rollback",
+        "rationale": "same at the last valid checkpoint"
+      },
+      {
+        "arm": "reinit_conservative",
+        "kind": "reinit",
+        "start": "init",
+        "rationale": "same from the initial weights"
+      },
+      {
+        "arm": "reinit_untreated",
+        "kind": "reinit_untreated",
+        "start": "init",
+        "rationale": "lr=0.1 from the initial weights"
+      }
+    ]
+  },
+  "agent_branches": {
+    "file": "agent_branch_selection.json",
+    "sha256": "6fee49570ca19a1e615a7da49be8d7262162e31faca26ffa4132bb33c3352e1d",
+    "rule": "all distinct (case, start checkpoint, final settings) of the 48 model-agent episodes; frozen before any extended run"
+  },
+  "dedup": "identical (case, chains, schedule, start step, full settings) run once; every arm label kept in run_manifest.csv",
+  "failure_handling": "nonfinite local energy/solve/direction/weights stops the branch (Phase II engine rule); the retained pre-failure checkpoint is audited and the termination step recorded; untreated controls are never repaired",
+  "evaluation": "at each checkpoint: unchanged Phase II audit (16 fresh chains x 64 retained, 1x and 2x length, reserved eval seed 30000+k... per branch), exact enumeration (E_full, variance, unit-filling probability, condensate fraction), ED (E0), squared fidelity",
+  "scores": {
+    "numerical_validity": "every training step of the branch so far passes gates.level_a (finite, float64 residual <= 1e-6, cond <= 1e12)",
+    "mechanism_recovery": "gates.level_b(family) on the last training step before the checkpoint (F6 uses the R9 informative-update rule), as in Phase II",
+    "physical_recovery": "Phase II scientific_ok: E_full <= public trial bound AND >= 20 continuation steps AND gates.level_c_public on the last 20 steps with the fresh-chain audit",
+    "ground_state_convergence": "Phase II energy goal: (E_full - E0)/(L|J|) <= 0.001"
+  },
+  "sensitivity_analyses": {
+    "mechanism_stationary": "level_b with stationary_tol: a zero update is not required for a concentrated/stationary state",
+    "physical_all_steps": "level_c_public over all branch steps instead of the last 20",
+    "convergence_loose": "delta <= 0.01",
+    "fidelity_099": "squared fidelity >= 0.99"
+  },
+  "work_accounting": "optimizer steps embodied in weights (start step + k); sampler proposals = chains*sweeps*L per step plus burn-in (32 chains in the Phase II history); minSR cost proxy sum(C^2*P + C^3)",
+  "frozen_utc": "2026-11-27T18:09:49Z"
+}

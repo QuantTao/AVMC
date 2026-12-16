@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiC1KHdMzBoRZLNjYCgOTZgzFpIh",
+  "object": "chat.completion",
+  "created": 1796708297,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"missing_regularization\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"The nominal shift is 0.01, but ridge_mode is zero and the failed step reports ridge_effective=0. The direct solve therefore had no protection against the measured null directions.\",\n      \"evidence_against\": \"Only one solve was attempted; a positive ridge has not yet been tested.\"\n    },\n    {\n      \"label\": \"singular_linear_solve\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"The 256-sample metric has rank 150 and infinite condition number. The energy was finite, but the raw update was NaN, placing the immediate failure at the solve.\",\n      \"evidence_against\": \"Rank deficiency is expected for a centered sample metric. With 197 distinct configurations and nearly all chains changing, there is little reason to suspect a loss of sampling information that would persist after regularization.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\n        \"shift\": 0.01,\n        \"abs_ridge\": 0.001\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Lift the null eigenvalues with a positive absolute ridge. Keep the direct solver, learning rate and sampler unchanged to test whether missing damping explains the rejection.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.7,\n    \"details\": \"I expect a positive effective ridge, a finite condition number and a finite nonzero update on the first new step, followed by 100 accepted steps. The final batch energy prediction is in total J, not J per site.\"\n  },\n  \"falsifier\": \"A new diverse batch with confirmed positive effective ridge but another nonfinite raw update would falsify the ridge-only repair. Finite steps with late-batch energies remaining above 0 would instead refute the predicted physical progress.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"No update has yet been accepted. A successful solve would establish numerical progress; physical recovery requires a credible fresh-chain energy estimate.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6651,
+    "completion_tokens": 634,
+    "total_tokens": 7285,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6648,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 119,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

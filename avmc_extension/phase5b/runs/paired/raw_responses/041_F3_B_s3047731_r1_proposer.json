@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Esi1v0Vq27bvgSMgM0P7RMs77vAwB",
+  "object": "chat.completion",
+  "created": 1796707671,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"singular_linear_solve\",\"probability\":0.5,\"evidence_for\":\"The step produced lr_applied=nan, raw_update_norm=nan, applied_update_norm=nan, cond_T_plus_ridge=inf, ridge_effective=0.0, and the update was rejected after 3 retries. This strongly indicates a singular or numerically ill-conditioned SR/MinSR linear system rather than a physical optimization issue. The metric rank is still high (181) with 206 distinct states, so the batch is not collapsed; the failure is in solving or applying the preconditioner.\",\"evidence_against\":\"There is no explicit NaN in the energy itself and acceptance/movement are healthy, so the issue may be a solver-specific numerical path rather than a truly singular matrix. The batch diversity argues against the most extreme T=0 case.\"},{\"label\":\"false_numerical_repair\",\"probability\":0.23,\"evidence_for\":\"A persistent retry shrink and nan-valued applied learning rate suggest the solver may be attempting a repair path that is itself unstable or masking the underlying issue. The current ridge is zero, and the notes on MinSR/pinv/double precision suggest that repair via pseudo-inverse or added ridge could be needed.\",\"evidence_against\":\"No actual repair was accepted yet, so this is less likely than a direct singular solve problem. There is not enough evidence that an attempted numerical fix already corrupted the run.\"},{\"label\":\"poor_initialization\",\"probability\":0.17,\"evidence_for\":\"The parameter norm is already large (26.15) at step 0 and the batch energy is very high (22.89), so the state may start far from a useful region. Large-U Bose-Hubbard runs can be sensitive to initialization, and the trajectory has not yet shown any descent.\",\"evidence_against\":\"Poor initialization does not explain nan lr_applied or inf condition number by itself. The main failure is numerical, not merely slow progress.\"},{\"label\":\"poor_mixing\",\"probability\":0.1,\"evidence_for\":\"Acceptance/moved_fraction is only ~0.53 and the training batch has 206 distinct states, so mixing is not terrible but could still be insufficient for an accurate SR estimate, especially with only 6 sweeps. Poor mixing can inflate variance and destabilize updates.\",\"evidence_against\":\"The batch is not obviously collapsed, zero_info_fraction is 0.0, and the energy variance is high but finite. Mixing problems alone do not explain the nan update quantities and infinite condition number.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_solver\",\"args\":{\"solve\":\"pinv\"},\"semantics\":\"setting\",\"intended_effect\":\"Switch from direct solve to pseudo-inverse handling so rank-deficient or near-singular metric matrices produce a finite minimum-norm direction instead of NaNs.\"},{\"name\":\"set_ridge\",\"args\":{\"shift\":0.001,\"abs_ridge\":0.0},\"semantics\":\"setting\",\"intended_effect\":\"Add a small Tikhonov shift to regularize the SR metric without overly damping the update; this targets the inf condition number while keeping the change conservative.\"},{\"name\":\"set_step_normalization\",\"args\":{\"sd_floor\":1.0},\"semantics\":\"setting\",\"intended_effect\":\"Normalize the update by a nonzero local-energy standard-deviation floor to reduce extreme step magnitudes from noisy variance estimates and stabilize applied updates.\"},{\"name\":\"probe_batch\",\"args\":{},\"semantics\":\"evidence\",\"intended_effect\":\"Measure a fresh independent batch at frozen weights to check whether the metric rank, variance, and diversity remain healthy after switching the linear solver and regularization path.\"}],\"train_steps\":20,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":20.5,\"details\":\"With pseudo-inverse solving plus a small ridge and safer normalization, the next 20 steps should stop producing NaNs and yield finite updates. I expect the batch energy to decrease modestly from 22.89, though not enough to claim convergence. If the underlying issue is purely numerical, the most visible change should be finite lr_applied and accepted steps; if the estimate remains noisy, progress may still be slow but should be valid.\"},\"falsifier\":\"If the next probe or training segment still reports lr_applied=nan, raw/applied update norms as nan, or failed_steps persist despite pinv plus ridge, then the diagnosis of a singular/ill-conditioned SR solve is wrong or incomplete.\",\"claim\":\"numerical_recovery\",\"claim_justification\":\"The evidence points primarily to a numerical linear-algebra failure rather than a physical optimization limit: the batch is diverse, but the SR solve is infinite-condition-number with NaN updates. The proposed intervention is aimed only at restoring finite optimizer steps, which is sufficient for numerical recovery but not enough to assert physical recovery or convergence.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6655,
+    "completion_tokens": 1020,
+    "total_tokens": 7675,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

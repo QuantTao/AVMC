@@ -1,0 +1,11 @@
+{
+  "version": "position-control-v1",
+  "seed": 529,
+  "qualified": true,
+  "initial_ok": true,
+  "audit_passes": [
+    true,
+    true
+  ],
+  "record_sha256": "3d5a68752d01475b394cb8ceb2ecdabf418242e255204c2d669dc76d6ceefac0"
+}

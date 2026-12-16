@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi2O93T3ikVoR8vxKIhnRG5nOnsG",
+  "object": "chat.completion",
+  "created": 1796707700,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"missing_regularization\",\n      \"probability\": 0.96,\n      \"evidence_for\": \"The nominal shift is 0.001, but ridge_mode is zero and the failed step reports ridge_effective=0. The 256-sample metric has rank 181; a direct solve on this undamped system explains the infinite condition number and NaN direction.\",\n      \"evidence_against\": \"Only one batch has been tested. No solve with a verified positive ridge has yet succeeded.\"\n    },\n    {\n      \"label\": \"singular_linear_solve\",\n      \"probability\": 0.039,\n      \"evidence_for\": \"The direct solve returned no finite raw update in four attempts. If its numerical conditioning remains poor after damping, a truncated pseudoinverse may be needed.\",\n      \"evidence_against\": \"Singularity of the undamped metric is expected from centering and repeated configurations; there is no evidence yet of a solver problem independent of the missing ridge.\"\n    },\n    {\n      \"label\": \"sampling_collapse\",\n      \"probability\": 0.001,\n      \"evidence_for\": \"Repeated configurations contribute to the metric's rank deficit.\",\n      \"evidence_against\": \"There were 206 distinct configurations, every chain changed, and the batch had nonzero tangent information. This is not a frozen or one-state batch.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.003, \"abs_ridge\": 0.0001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Lift the metric's null eigenvalues with a positive absolute floor and damp weak directions. Keep the direct solver to test whether damping suffices.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.03},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Clear the persistent retry shrink of 0.008. Shrinking the learning rate did not repair the solve and would slow training once the direction is finite.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.4},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Bound the applied update norm as training resumes from a batch with local-energy variance 443.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.8,\n    \"details\": \"I expect a positive effective ridge and a finite nonzero first update, followed by 100 accepted steps. The final batch energy of about -2.8 J is a total-ring estimate, less certain than the prediction of finite solves.\"\n  },\n  \"falsifier\": \"A failed direct solve with a nonfinite raw direction on another diverse batch despite ridge_effective >= 0.0001 would falsify the prediction that restoring damping suffices. Finite solves but a final 20-step mean energy above zero would contradict the predicted physical progress.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"No update has been accepted yet. Check the repaired trajectory and obtain a fresh-chain energy at the trained weights before claiming physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6655,
+    "completion_tokens": 835,
+    "total_tokens": 7490,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6652,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 101,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

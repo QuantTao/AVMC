@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi3q1AYsD8Be8NDaACQXXtnbIi7Z",
+  "object": "chat.completion",
+  "created": 1796707790,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"excessive_step_size\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"The first uncapped update had norm 56.75 against a pre-update parameter norm of 22.46. The next batch energy was -1.23e12 J, far below the -12 J lower bound on the expectation, and a second accepted update of norm 2.11e10 preceded the NaN.\",\n      \"evidence_against\": \"The raw direction also depends on metric conditioning and batch noise; the trajectory alone does not isolate the learning rate from those amplifiers.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.015,\n      \"evidence_for\": \"After the first update, only 9.9% of proposals moved the configuration. Chains lagging a sharply changed state could give extreme local energies unrepresentative of its Born distribution.\",\n      \"evidence_against\": \"Before the first oversized update, 197 configurations were represented and 99.6% of chains changed. Complete freezing came after the parameter excursion.\"\n    },\n    {\n      \"label\": \"missing_regularization\",\n      \"probability\": 0.005,\n      \"evidence_for\": \"The metric was rank deficient, its regularized condition number exceeded 10000, and there was no absolute ridge if its trace vanished.\",\n      \"evidence_against\": \"A trace shift of 0.01 was already active and the first solve was finite. The sharp increase in local-energy variance after that update better explains the explosive second direction.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the finite pre-excursion weights; reducing future steps cannot undo the accepted 2.11e10 update.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.005},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Reduce the nominal MinSR displacement twentyfold, including on later steps where the cap is inactive.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.5},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Limit each applied displacement to norm 0.5 so an outlying batch cannot reproduce the initial jump.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Keep the trace shift and provide a positive damping floor as the state concentrates and the sampled metric loses rank.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": 1.0,\n    \"details\": \"From the restored initialization I expect 100 finite accepted steps, the cap active early, and a last-segment mean below 10 J versus the initial 130 J. The final batch value is a rough total-energy forecast, not a fresh-chain estimate.\"\n  },\n  \"falsifier\": \"A nonfinite energy or rejected solve in the first ten restored steps despite applied norms at or below 0.5 would falsify the predicted immediate stabilization. A final-segment mean above 10 J would falsify the predicted energy improvement in magnitude even if every solve succeeded.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The last observed step failed. Neither finite optimization after rollback nor a credible energy below the trial bound has yet been demonstrated.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7135,
+    "completion_tokens": 1275,
+    "total_tokens": 8410,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7132,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 449,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

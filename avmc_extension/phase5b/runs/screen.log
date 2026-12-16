@@ -1,0 +1,29 @@
+p5b-screen [------------------------------] 0/32   0.0m eta   nanm                                         /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:356: RuntimeWarning: Mean of empty slice
+  retries=int(sum(r["attempts"] - 1 for r in rr)), energy_mean=np.nanmean(E), energy_sd=np.nanstd(E),
+/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:357: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:363: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:365: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:370: RuntimeWarning: Mean of empty slice
+  trend = dict(first_mean=np.nanmean(E[:k]), last_mean=np.nanmean(E[-k:]),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+p5b-screen [------------------------------] 1/32   0.7m eta  20.6m 3047731 F2A qualified                   p5b-screen [#-----------------------------] 2/32   1.3m eta  19.8m 3047731 F2B qualified                   p5b-screen [##----------------------------] 3/32   1.9m eta  18.1m 3047731 F3A qualified                   p5b-screen [###---------------------------] 4/32   2.5m eta  17.2m 3047731 F3B qualified                   p5b-screen [####--------------------------] 5/32   3.1m eta  16.6m 1872952 F2A qualified                   p5b-screen [#####-------------------------] 6/32   3.8m eta  16.4m 1872952 F2B qualified                   p5b-screen [######------------------------] 7/32   4.3m eta  15.5m 1872952 F3A qualified                   p5b-screen [#######-----------------------] 8/32   4.9m eta  14.7m 1872952 F3B qualified                   
+{
+ "qualified_seeds": [
+  3047731,
+  1872952
+ ],
+ "seeds_screened": 2,
+ "cases_tested": 8,
+ "cases_qualified": 8,
+ "stop_reason": "two seeds qualified",
+ "seed_yield": "2/2",
+ "case_yield": "8/8"
+}

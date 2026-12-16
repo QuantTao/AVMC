@@ -1,0 +1,20 @@
+p5b-paired [------------------------------] 0/16   0.0m eta   nanm                                         /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:356: RuntimeWarning: Mean of empty slice
+  retries=int(sum(r["attempts"] - 1 for r in rr)), energy_mean=np.nanmean(E), energy_sd=np.nanstd(E),
+/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:357: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:363: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:365: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:370: RuntimeWarning: Mean of empty slice
+  trend = dict(first_mean=np.nanmean(E[:k]), last_mean=np.nanmean(E[-k:]),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:372: RuntimeWarning: All-NaN slice encountered
+  best_batch_energy=np.nanmin(E))
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+p5b-paired [#-----------------------------] 1/16   0.6m eta   8.9m mini F2_A_s3047731 calls=6              p5b-paired [###---------------------------] 2/16   3.9m eta  27.6m astra F2_A_s3047731 calls=14            p5b-paired [#####-------------------------] 3/16   7.2m eta  31.1m astra F2_B_s3047731 calls=22            p5b-paired [#######-----------------------] 4/16   7.7m eta  23.2m mini F2_B_s3047731 calls=28             p5b-paired [#########---------------------] 5/16   9.6m eta  21.1m astra F3_A_s3047731 calls=36            p5b-paired [###########-------------------] 6/16  10.0m eta  16.7m mini F3_A_s3047731 calls=40             p5b-paired [#############-----------------] 7/16  10.5m eta  13.5m mini F3_B_s3047731 calls=44             p5b-paired [###############---------------] 8/16  12.0m eta  12.0m astra F3_B_s3047731 calls=50            p5b-paired [################--------------] 9/16  15.7m eta  12.2m astra F2_A_s1872952 calls=58            p5b-paired [##################------------] 10/16  16.2m eta   9.7m mini F2_A_s1872952 calls=64             p5b-paired [####################----------] 11/16  16.9m eta   7.7m mini F2_B_s1872952 calls=72             p5b-paired [######################--------] 12/16  19.9m eta   6.6m astra F2_B_s1872952 calls=80            p5b-paired [########################------] 13/16  20.5m eta   4.7m mini F3_A_s1872952 calls=84             p5b-paired [##########################----] 14/16  22.3m eta   3.2m astra F3_A_s1872952 calls=92            p5b-paired [############################--] 15/16  24.5m eta   1.6m astra F3_B_s1872952 calls=100           p5b-paired [##############################] 16/16  25.1m eta   0.0m mini F3_B_s1872952 calls=106            
+calls 106/128, cost $6.73

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi9pXfNuv3Yc96vo3IDVpQxPEdnt",
+  "object": "chat.completion",
+  "created": 1796708161,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"partially_supported\",\n  \"previous_prediction_explanation\": \"All 100 steps were accepted without retries or nonfinite energies. The mean batch energy fell from \u22120.308 J in the first 25 steps to \u22120.694 J in the last 25. The final batch was \u22120.448 J rather than the predicted \u22120.6 J, but the downward trend was clear. No fresh-chain estimate has yet tested whether the step-100 state is below the trial bound.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.92,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 12,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Double the chain count and sweeps to give rare doublon-hole configurations more chances to appear in each batch. The chain-count change triggers re-equilibration without changing the weights or proposal mixture.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Estimate the total energy and its uncertainty from fresh chains at the unchanged step-100 weights. Compare the estimate with the recent training mean and test whether its upper two-SE limit is below 0 J.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"Every batch supplied nonzero update information, and no update hit the cap in the last 75 steps. With 97.7% unit filling in the last segment at U/J = 32, low movement alone does not diagnose poor mixing. Both sampling settings are within bounds; one audit and 100 training steps fit the budget. The audit precedes training, so it tests step 100 only. Audit the resulting weights next round before making a physical-recovery claim; a below-bound energy alone does not establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9693,
+    "completion_tokens": 625,
+    "total_tokens": 10318,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9690,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 148,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

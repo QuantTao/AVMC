@@ -1,0 +1,21 @@
+{
+  "arm": "continuous_embedding",
+  "mode": "sampled",
+  "U": 32.0,
+  "seed": 81,
+  "n_params": 11210,
+  "steps_run": 14,
+  "failure_step": 13,
+  "E_full": 0.28186784298692075,
+  "E0": -0.749397489666888,
+  "delta": 0.17187755544230635,
+  "E_mc": 0.19718270003795624,
+  "se": 0.26346319913864136,
+  "frozen": 2,
+  "acceptance": 0.09647623891942203,
+  "min_distinct": 1,
+  "raw_update_max": 0.8536773324012756,
+  "condensate_fraction": 0.3042462007881908,
+  "double_occ": 0.02429734716321885,
+  "wall": 6.4403462500777096
+}

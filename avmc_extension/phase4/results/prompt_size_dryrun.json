@@ -1,0 +1,22 @@
+{
+  "A": {
+    "round1": {
+      "proposer_tokens_est": 7552,
+      "critic_tokens_est": 8297
+    },
+    "round4": {
+      "proposer_tokens_est": 9320,
+      "critic_tokens_est": 10065
+    }
+  },
+  "B": {
+    "round1": {
+      "proposer_tokens_est": 7576,
+      "critic_tokens_est": 8321
+    },
+    "round4": {
+      "proposer_tokens_est": 9345,
+      "critic_tokens_est": 10089
+    }
+  }
+}

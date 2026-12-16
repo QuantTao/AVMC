@@ -1,0 +1,25 @@
+{
+  "case": "F3_B_s1872952",
+  "Q3_rule": "qualify_case: Q3_repairable = oracle_truth['physical_recovery'] (private, after the oracle's 3x100 steps and the verifier's 40 steps). Convergence is NOT part of Q3.",
+  "Q3_repairable": true,
+  "oracle_actions": [
+    [
+      "set_ridge",
+      {
+        "shift": 0.001
+      }
+    ]
+  ],
+  "oracle_attempted_steps": 300,
+  "oracle_physical_recovery": true,
+  "oracle_converged_0_01": false,
+  "oracle_converged_0_001": false,
+  "oracle_delta": 0.011426260427721843,
+  "approx_tol": 0.01,
+  "oracle_E_full": -2.949348995215716,
+  "E0": -3.017906557782047,
+  "fidelity": 0.9965635969547673,
+  "qualified_under_original_rule": true,
+  "historical_precedent_Q3_true_but_not_converged": [],
+  "decision": "retained: the original Q1-Q4 rule qualifies the case; it is the only selected case whose oracle repair is physical but not within 0.01 J/site, which bounds what a 'converged' claim can be expected to reach on it"
+}

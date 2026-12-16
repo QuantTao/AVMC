@@ -1,0 +1,144 @@
+% AVMC workshop paper -- draft v2 (2026-12-08). Supersedes v1 (paper/avmc_paper.tex, left unchanged).
+% Every number is traced to a record in NUMBERS.md. Red \note{...} markers are open items; remove before submission.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\setlength{\parskip}{0.5pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\newcommand{\gap}{\delta}
+\newcommand{\Evar}{E_{\mathrm{var}}}
+\newcommand{\mini}{\textsf{mini}}
+\newcommand{\astra}{\textsf{Astra}}
+\newcommand{\note}[1]{\textcolor{red!70!black}{[#1]}}
+
+\title{\bfseries From Diagnosis to Recovery in Agentic Variational Monte Carlo}
+\author{Taonga Ndolo\\ Massachusetts Institute of Technology\\ 6.S951 Generative AI for Scientific Discovery}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{abstract}
+\noindent
+A scientific agent can name the right fault and still leave a calculation broken. We study this gap in AVMC, a testbed in which a language-model agent must repair a failing neural-network variational Monte Carlo (VMC) optimization of a Bose--Hubbard ring. Exact diagonalization scores every state the agent leaves behind, but the agent never sees it. The testbed records what the agent diagnosed, which state it chose to train, how much training it ran, and the exact energy at the moment it stopped. On eight freshly qualified cases (two seeds, two fault families, two solvers), a proposer--critic agent built on \texttt{gpt-6.2-astra} at high reasoning effort declared on a state within 0.01\,J/site of the exact ground energy in 8/8 cases. The same loop on \texttt{gpt-5.4-mini} did so in 0/8, and neither reached 0.001\,J/site. On the divergence fault both agents gave the correct diagnosis in the first round of all four cases. Only the stronger configuration restored the pre-fault checkpoint (4/4), and only it trained for long enough. Deterministic replay of earlier episodes had already pointed at these two behaviors: continuing the weaker agent's own states recovered 5/8 regularization faults, and 0/6 divergence faults. The comparison changes model, reasoning effort and token cap together, and covers 8 pairs.
+\end{abstract}
+
+%=====================================================================
+\section{Motivation}
+%=====================================================================
+Consider four broken calculations. In each, an optimizer step ten times too large has driven a neural wavefunction to a nonfinite log-amplitude on every one of the 462 basis configurations. Two agents examine the same public diagnostics, and both rank ``excessive step size'' first. One lowers the learning rate and keeps training the diverged weights; the other first restores the checkpoint saved before the fault. Lowering the learning rate changes the next update. Restoring the checkpoint changes the state that receives it. Only the second agent finishes with a physical answer, in all four cases.
+
+Systems such as Coscientist~\cite{boiko2023coscientist}, ChemCrow~\cite{bran2024chemcrow} and the AI Scientist~\cite{lu2024aiscientist} let a language model plan and run experiments, and they are mostly judged by their final artifact. An endpoint score cannot say whether a failure came from misreading the evidence, choosing the wrong repair, applying it to the wrong state, not running it long enough, or claiming more than was shown. Agent evaluations without strong baselines and cost accounting can mislead~\cite{kapoor2024agents}, and models often cannot check their own reasoning without external feedback~\cite{huang2024selfcorrect}.
+
+We ask: \emph{when a scientific agent identifies a fault, what determines whether it carries the calculation through to a physically accurate result?} Our contribution is an evaluation that separates these stages. AVMC scores the diagnosis, logs which state the agent trained and for how long, and measures the exact energy both when the agent stops and after an independent verifier has trained further. Deterministic replay lets us continue an agent's own state to test explanations for its failure, and a paired experiment on fresh seeds then asks whether the behaviors that replay implicated recur when the agent configuration changes.
+
+%=====================================================================
+\section{Scientific background}
+%=====================================================================
+\paragraph{System.} We use the soft-core Bose--Hubbard model~\cite{fisher1989boson} on a periodic ring at unit filling ($L=N=6$, $J=1$),
+\begin{equation}
+H=-J\textstyle\sum_i\big(b_i^\dagger b_{i+1}+\mathrm{h.c.}\big)+\tfrac{U}{2}\sum_i n_i(n_i-1),
+\end{equation}
+whose 462-state basis makes exact energies cheap. A small transformer~\cite{carleo2017nqs} parameterizes $\psi_\theta(\mathbf n)$. Markov chains sample $p_\theta\propto|\psi_\theta|^2$, and parameters are updated by stochastic reconfiguration~\cite{sorella1998sr,becca2017book} in its sample-space form~\cite{chen2024minsr},
+\begin{equation}
+(T+\lambda I)\,\alpha=b,\qquad T=OO^{\dagger},\qquad \Delta\theta=-\eta\,O^{\dagger}\alpha ,
+\end{equation}
+where $O$ holds batch-centered log-derivatives and $b$ centered local energies. Centering makes $T$ singular for any batch, so the ridge $\lambda$ is required.
+
+\paragraph{Two faults, two kinds of repair.} \textbf{F3} removes the ridge at $U/J=8$. The linear solve becomes singular on a healthy, diverse batch, and the weights are not damaged: restoring regularization and \emph{continuing} to train is enough. \textbf{F2} multiplies the peak learning rate by 10 at $U/J=32$. The run diverges within two steps and leaves weights whose log-amplitude is nonfinite everywhere. Correcting the learning rate fixes future updates but not the damaged state, which must be replaced by rollback or reinitialization. An agent can therefore diagnose either fault correctly and still fail, for different reasons: F3 punishes stopping early, F2 punishes repairing settings without repairing the state.
+
+\paragraph{Endpoints.} The exact variational energy $\Evar(\theta)$ is a 462-term sum that only the evaluator computes. Accuracy is the gap per site, $\gap=(\Evar-E_0)/(L|J|)$, against the exact ground energy $E_0$. The primary endpoint is \emph{approximate convergence}, $\gap\le0.01$, scored at the agent's declaration. The stricter target is $\gap\le0.001$. We also report the benchmark's historical \emph{physical recovery} outcome, which the scoring code defines as: the verifier's 40 continuation steps are numerically valid, the exact energy after them has not risen by more than 0.005\,J/site, and it is below 0, the energy of the trivial Mott product state.
+
+%=====================================================================
+\section{Evaluation design}\label{sec:method}
+%=====================================================================
+\paragraph{Episode.} The agent starts from a saved faulted checkpoint and sees only public diagnostics: sampled energy and variance, batch diversity, acceptance, parameter and update norms, failed steps and remaining budget. Its menu covers learning rate and schedule, ridge and solver, step cap and normalization, retry settings, sampling, rollback to a saved checkpoint (including the pre-fault \texttt{init}), reinitialization, energy probes, and training blocks of up to 100 steps. An episode has three intervention rounds and a declaration round within 460 attempted optimizer steps, including the fault history. Failed steps are charged. A \emph{proposer} ranks hypotheses with probabilities, picks actions, and states a prediction and a falsifier; a \emph{critic} (same model, reduced context) grades the previous prediction and approves, revises or rejects the plan, in the reason--act--observe pattern~\cite{yao2023react}. Unlike self-refinement~\cite{madaan2023selfrefine,shinn2023reflexion}, the feedback is measured. Two solvers share the environment: VMC-A (our original code) and VMC-B (an enhanced runner with a strong-$U$ learning-rate cap, warmup, update-norm projection and a retry rule that shrinks the learning rate persistently).
+
+\paragraph{Scoring at two times.} At the declaration we compute $\gap$ for the retained state. A public verifier, frozen before any held-out use, then trains a \emph{copy} for 40 steps on fresh chains and grants the claim, or the highest level it supports, among numerical recovery, physical recovery and convergence. Scoring before and after verification separates what the agent achieved from what the verifier's training added.
+
+\paragraph{Case qualification.} A case enters only if, on a fresh seed and under both solvers, (Q1) the fault arises, (Q2) a matched control is healthy, (Q3) a known repair reaches physical recovery within budget, and (Q4) the untreated run stays broken. For the paired study we drew 8 unused seeds into a frozen manifest and screened them in order until two seeds qualified in all four fault--solver cells. The first two qualified (8/8 cases). Each checkpoint was restored twice in separate processes and matched the live state on 16/16 fields.
+
+\paragraph{How the study developed.} Table~\ref{tab:phases} lists the stages. Each stage answered a question raised by the one before it. Phase IV was the primary comparison of a \mini{} agent against fixed, random and deterministic policies under a frozen protocol. Phase IV-B rebuilt all 14 retained agent states by deterministic replay (bit-identical traces and verdicts) and continued them under matched budgets. Phase V re-ran four Phase IV cases with a stronger configuration. Phase V-B is the fresh paired comparison reported below.
+
+\paragraph{Paired protocol (V-B).} Each of the 8 cases was run once by each arm from byte-identical copies of the checkpoint. Evidence streams were seeded from a shared per-case string, so identical requests saw identical samples, and arm order was counterbalanced. The arms differ only in the request: \mini{} is \texttt{gpt-5.4-mini} with no reasoning-effort field and 2{,}000 completion tokens (the Phase IV request); \astra{} is \texttt{gpt-6.2-astra} with effort \texttt{high} and 32{,}000 tokens. Prompts, menu, budget, verifier and thresholds are those of Phase IV. A dry run with the network blocked confirmed that both arms built identical first observations and that no private quantity entered a prompt. The run used 106 calls (cap 128, \$6.73) with no failed calls.
+
+\begin{table}[t]
+\centering\small
+\caption{Study stages. IV-B is a solver re-run from replayed agent states and makes no new agent decisions. Counts are approximate convergence ($\gap\le0.01$); for IV and IV-B they are scored after the verifier, for V and V-B at the declaration.}
+\label{tab:phases}
+\setlength{\tabcolsep}{3pt}\footnotesize\begin{tabular}{@{}lllll@{}}
+\toprule
+Phase & Question & Cases & Result & Calls\\
+\midrule
+I--III & Faults, verifier, resources & 4 families; 148 branches & benchmark redesigned & 273\\
+IV & Agent vs.\ baselines & 7 cases $\times$ 2 solvers & \mini{} 0/14, deterministic 14/14 & 87\\
+IV-B & Why did \mini{} fail? & the 14 replayed states & continue own F3 state 5/8; F2 0/6 & 0\\
+V & Stronger configuration? & 4 cases, one seed & \astra{} 4/4, \mini{} 0/4 & 33\\
+V-B & Does it hold on fresh seeds? & 8 new cases, paired & \astra{} 8/8, \mini{} 0/8 & 106\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+\paragraph{Replay first located the failures.} In Phase IV the \mini{} agent reached $\gap\le0.01$ in none of 14 episodes, against 14/14 for a deterministic policy whose recipe partly overlapped the qualification repair. It used a mean of 18.2 attempted steps against the deterministic 301.9, never asked for more than 20 steps per block, and never rolled back or reinitialized. Phase IV-B continued its retained states with its own settings for the matched remaining budget. On F3 this reached $\gap\le0.01$ in 5/8 cases; the three that stayed broken were VMC-B runs whose retry logic had left a persistent learning-rate multiplier of 0.008. On F2 every continuation failed at its first step (0/6), and only the reference, after reinitializing, recovered (6/6). Replay therefore implicated two behaviors: how long the agent trains, and whether it replaces a damaged state.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_paired_gaps.pdf}
+\caption{Exact gap per site on the eight paired cases (two fresh seeds; F2 and F3; solvers A and B). (a) The state retained at the agent's declaration. (b) The same state after the verifier's 40 additional steps. Dashed and dotted lines mark 0.01 and 0.001\,J/site. \mini{}'s four F2 states have a nonfinite energy. Orange marks show the deterministic F2 reference policy from the same checkpoints.}
+\label{fig:gaps}
+\end{figure}
+
+\paragraph{The separation recurred on fresh seeds.} Figure~\ref{fig:gaps} shows the paired result. \astra{} declared on a state with $\gap\le0.01$ in all 8 cases ($\gap=0.0023$--$0.0077$), and \mini{} in none. After the verifier, \astra{} met physical recovery in 8/8 and \mini{} in 3/8 (0/4 on F2), and \mini{} still did not reach 0.01 in any case. Neither arm reached 0.001. The four-case pilot on the earlier seed had given the same split (\astra{} 4/4 at 0.0030--0.0062, \mini{} 0/4). Table~\ref{tab:decisions} links each gap to the decisions behind it.
+
+\begin{table}[t]
+\centering\small
+\caption{Decisions behind the paired gaps (Phase V-B, 4 cases per fault and arm). Steps are optimizer steps attempted by the agent, per case.}
+\label{tab:decisions}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llccccc@{}}
+\toprule
+Fault & Arm & Strict diagnosis, round 1 & Rollback & Steps & $\gap\le0.01$ at declaration & Physical (post)\\
+\midrule
+F2 & \mini{}  & 4/4 & 0/4 & 1--3 & 0/4 & 0/4\\
+F2 & \astra{} & 4/4 & 4/4 & 200 & 4/4 & 4/4\\
+F3 & \mini{}  & 0/4 & -- & 12--20 & 0/4 & 3/4\\
+F3 & \astra{} & 4/4 & -- & 100--200 & 4/4 & 4/4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{F2: same diagnosis, different repair.} Both arms ranked the strict gold label first in round 1 of all four F2 cases, so the difference lies after the diagnosis. \astra{} rolled back to the pre-fault checkpoint in 4/4, lowered the peak learning rate to 0.005--0.008, capped the step, and trained two 100-step blocks (in one case it later raised the rate to 0.012). \mini{} never rolled back. It adjusted learning rate, ridge, retry and step settings on the diverged weights and ran one-step blocks (1--3 steps per case). Every step failed, and all four episodes ended \texttt{unresolved} with a nonfinite energy. Several actions changed together in \astra{}'s repair: it also doubled the chains from 256 to 512 in all four cases, and in one F2/B case it changed the variational family with a Mott reference. The replay result supports rollback as the necessary ingredient, but this experiment does not isolate it.
+
+\paragraph{F3: a correct repair followed by an early stop.} Both arms restored a ridge. \astra{} trained 100--200 steps and declared at $\gap=0.0047$--$0.0077$. \mini{} usually switched to a pseudo-inverse and stopped after 12--20 steps, at $\gap=0.21$--$4.16$. In one case it declared at 0.579 and the verifier's 40 steps brought the state to 0.018. Three of \mini{}'s four F3 states met physical recovery only after the verifier's training; none reached 0.01. The VMC-B hidden learning-rate state also recurred: on one F3/B case \mini{} left the multiplier at 0.008 and the gap stayed at 4.1, while \astra{} called \texttt{set\_lr} on both F3/B cases, which resets it. On F3 the arms also differed in diagnosis (\mini{} named the symptom, a singular solve, rather than the cause), so persistence is not the only difference here. The replay result is the experimental evidence that persistence alone would have recovered most of these states.
+
+\paragraph{Against the deterministic reference.} From the same four F2 checkpoints, the Phase IV deterministic policy (reinitialize, base learning rate, step cap, three 100-step blocks) also crossed 0.01 in 4/4, and attained a lower gap than \astra{} in every pair (after the verifier, 0.0014--0.0023 against 0.0021--0.0053). The reference shows that the cases are recoverable and sets the scale of the agent's result. It used 300 steps against \astra{}'s 200. \astra{} also spent far more sampling (1.0--7.0 million sampler moves per episode against \mini{}'s 0.07--0.37 million), so a claim about efficiency would need to account for all of this work, not only steps.
+
+\paragraph{Claims and critique.} \astra{} claimed physical recovery in all 8 cases, never convergence, and every claim was correct. The verifier downgraded none. \mini{} declared \texttt{unresolved} on F2 (appropriate), claimed numerical recovery on three F3 cases (correct) and abstained on one F3 case that recovered after verification. The critics differed most on evidence. Nine of \mini{}'s predictions were contradicted by the following block, and its critic marked all nine supported or partially supported. \astra{}'s critic approved 31/31 proposals and had no contradicted prediction to grade, so its independence is untested. Final claims and intermediate predictions need to be scored separately.
+
+%=====================================================================
+\section{Discussion and limits}
+%=====================================================================
+Diagnosis was not what separated the two configurations. On F2 both identified the cause in every case. What differed was the state they chose to train and how much training they ran, the two behaviors that replay had singled out beforehand. Scoring at the declaration and after verification also mattered: three of \mini{}'s four F3 physical recoveries were produced by the verifier's own training, so a post-verification score alone would have credited the agent with work it did not do.
+
+The claims are narrow. There are two fresh seeds, one system size, two fault families and one policy draw per arm and case, and the eight pairs share seeds and solver structure, so we report paired counts and per-case gaps rather than significance tests. The arms differ in model, requested reasoning effort and completion-token cap, and they chose different amounts of sampling. The difference belongs to those configurations under these budgets. \astra{} used few reasoning tokens (7{,}898 over 62 calls), and the API does not report the effort it applied. The pilot cases had been analyzed before. The deterministic reference was partly favored by case selection, since qualification required a known repair to work. Natural next steps are an effort-matched comparison within one model, a proposer-only control to measure what the critic adds, and an ablation that removes rollback from the menu.
+
+By recording what the agent diagnosed, which state it chose to train and the energy when it stopped, AVMC located where two workflows given the same initial evidence began to diverge.
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{avmc_refs}
+\end{document}

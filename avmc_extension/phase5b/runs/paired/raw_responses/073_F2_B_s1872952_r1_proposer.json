@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi8YOyOslIpBT2rkpt1PHDaicVke",
+  "object": "chat.completion",
+  "created": 1796708082,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"excessive_step_size\",\n      \"probability\": 0.97,\n      \"evidence_for\": \"The first uncapped update had norm 170 against a parameter norm of 26. The next update had norm 3.5e10. Both were accepted before retries reduced the learning rate; that reduction cannot undo either update.\",\n      \"evidence_against\": \"The first regularized solve had condition number 7.3e4, so amplification by the metric may also have contributed.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"After the first update, the moved fraction fell from 0.53 to 0.062 and the batch energy was far below the rigorous lower bound. Chains lagging the changed weights could give such an unrepresentative batch.\",\n      \"evidence_against\": \"All chains changed and 200 configurations were sampled before the first oversized update. Freezing looks like a consequence rather than the trigger.\"\n    },\n    {\n      \"label\": \"singular_linear_solve\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"The terminal batch had zero information, no absolute ridge, and no finite solve diagnostics.\",\n      \"evidence_against\": \"The earlier shifted solves returned finite directions. By the failed solve the parameters were already of order 1e10 and the local-energy estimate was nonfinite.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the weights preceding both oversized updates.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.008},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Replace the 0.3 peak with a smaller learning rate that does not depend on a failed-step retry.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.3},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Bound each applied displacement even if a noisy batch gives a very large MinSR direction.\"\n    },\n    {\n      \"name\": \"set_mott_reference\",\n      \"args\": {\"c\": 2.8},\n      \"semantics\": \"target\",\n      \"intended_effect\": \"Bias the restored state toward unit filling at U/J=32 while retaining finite amplitudes for virtual doublon-hole pairs. This changes the variational family, not just the optimizer.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.6,\n    \"details\": \"Relative to the restored initial state, double occupancy should fall and the energy should approach a small negative total energy. I expect 100 finite accepted steps with applied norms at most 0.3; low diversity alone would not indicate failure.\"\n  },\n  \"falsifier\": \"A renewed nonfinite update despite the cap falsifies the predicted numerical stabilization. A fresh-chain energy at or above 0 after training would contradict the predicted physical improvement below the trial bound, even if every solve is finite.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The last observed weights failed. Recovery of the changed state must be measured after training, including a fresh-chain energy check.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7130,
+    "completion_tokens": 1285,
+    "total_tokens": 8415,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7127,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 512,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

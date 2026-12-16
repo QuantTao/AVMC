@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_B_hu_no_warmup_U64_s23_L6_51f1ab3a",
+  "config": "abl_B_hu_no_warmup",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 38.20226937509142,
+  "wall_eval": 8.482022708980367,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.005026041995733976,
+    "moved_fraction": 0.005026041995733976,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.002786458469927311,
+    "mh_rejected_fraction": 0.9921875,
+    "chains_changed_fraction": 0.015625
+  },
+  "final_params_sha256": "433c4327d4cbb1f79fcf6381148315ce7e1e7b12ed99b965d4492d542b2ee0c9"
+}

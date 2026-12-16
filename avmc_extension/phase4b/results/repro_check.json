@@ -1,0 +1,74 @@
+{
+  "F3_A_s2311": {
+    "checkpoint_checks": {
+      "params": true,
+      "x": true,
+      "key": true,
+      "step": true,
+      "lr_scale": true,
+      "sched": true
+    },
+    "executed": 20,
+    "failure": false,
+    "identical": true,
+    "first_energies": [
+      22.104808807373047,
+      20.120153427124023,
+      17.649450302124023,
+      19.326053619384766,
+      18.541976928710938
+    ]
+  },
+  "F3_B_s2311": {
+    "checkpoint_checks": {
+      "params": true,
+      "x": true,
+      "key": true,
+      "step": true,
+      "lr_scale": true,
+      "sched": true
+    },
+    "executed": 20,
+    "failure": false,
+    "identical": true,
+    "first_energies": [
+      17.912660598754883,
+      17.90170669555664,
+      17.301429748535156,
+      17.420265197753906,
+      21.60616683959961
+    ]
+  },
+  "F2_A_s2311": {
+    "checkpoint_checks": {
+      "params": true,
+      "x": true,
+      "key": true,
+      "step": true,
+      "lr_scale": true,
+      "sched": true
+    },
+    "executed": 1,
+    "failure": true,
+    "identical": true,
+    "first_energies": [
+      "nan"
+    ]
+  },
+  "F2_B_s2311": {
+    "checkpoint_checks": {
+      "params": true,
+      "x": true,
+      "key": true,
+      "step": true,
+      "lr_scale": true,
+      "sched": true
+    },
+    "executed": 1,
+    "failure": true,
+    "identical": true,
+    "first_energies": [
+      "nan"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "arm": "jastrow_reference",
+  "mode": "fullsum",
+  "U": 8.0,
+  "seed": 81,
+  "steps_run": 60,
+  "failure_step": null,
+  "E_full": -2.517931212594818,
+  "E0": -3.017906557782067,
+  "delta": 0.08332922419787485,
+  "condensate_fraction": 0.6809476848746807,
+  "double_occ": 0.22954584856470747,
+  "wall": 2.7628000000258908
+}

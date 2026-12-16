@@ -1,0 +1,79 @@
+--- candidates/run_bh_pos_colab(5).py	2026-08-17 20:11:24
++++ B/run_bh_pos_colab.py	2026-08-19 15:26:20
+@@ -31,6 +31,10 @@
+     ap.add_argument("--high_u_shift", "--high-u-shift",
+                     type=float, default=0.05,
+                     help="minimum minSR diagonal shift in the large-U regime")
++    ap.add_argument("--mott_ref_strength", "--mott-ref-strength",
++                    type=float, default=None,
++                    help=("coefficient c in exp[-c/2 sum_i n_i(n_i-1)]; "
++                          "default: log(U/(sqrt(2)J)) at large U, otherwise 0"))
+     ap.add_argument("--warmup", type=int, default=10,
+                     help="linear learning-rate warmup steps")
+     ap.add_argument("--max_step_norm", "--max-step-norm", "--max_step",
+@@ -53,6 +57,10 @@
+         ap.error("--lr and --shift must be positive")
+     if a.high_u_lr <= 0 or a.high_u_shift <= 0:
+         ap.error("--high_u_lr and --high_u_shift must be positive")
++    if a.J <= 0:
++        ap.error("--J must be positive")
++    if a.mott_ref_strength is not None and a.mott_ref_strength < 0:
++        ap.error("--mott_ref_strength must be nonnegative")
+     if a.warmup < 0:
+         ap.error("--warmup must be nonnegative")
+     if a.max_step_norm <= 0:
+@@ -72,12 +80,27 @@
+         effective_lr = a.lr
+         effective_shift = a.shift
+         effective_max_step_norm = np.inf
++
++    if a.mott_ref_strength is None:
++        if large_u_mode:
++            # First-order strong-coupling amplitude for one nearest-neighbour
++            # doublon-hole excitation is approximately sqrt(2) J / U.
++            ratio = max(a.U / (np.sqrt(2.0) * a.J), 1.0)
++            mott_ref_strength = np.log(ratio)
++        else:
++            mott_ref_strength = 0.0
++        mott_ref_source = "automatic"
++    else:
++        mott_ref_strength = a.mott_ref_strength
++        mott_ref_source = "user supplied"
+ 
+     print(f"\nposition-space NNVMC | L={L} N={N} J={a.J} U={a.U}")
+     if effective_lr != a.lr or effective_shift != a.shift:
+         print(f"large-U stabilization: lr {a.lr:g} -> {effective_lr:g}, "
+               f"shift {a.shift:g} -> {effective_shift:g}, "
+               f"max_step_norm={a.max_step_norm:g}")
++    print(f"position-space Mott reference: c={mott_ref_strength:.6f} "
++          f"({mott_ref_source})")
+     print(f"fixed-N Hilbert dimension = {dim_bosons(L, N)}")
+ 
+     ex = observables_exact(L, N, a.J, a.U)
+@@ -95,8 +118,25 @@
+         embed_mode="table",
+         reference=False,
+     )
+-    log_psi = make_logpsi(model, L)
++    base_log_psi = make_logpsi(model, L)
+ 
++    def log_psi(params, occ, lam_values):
++        """Learned residual multiplied by a position-space Mott reference.
++
++        log psi_ref(n) = -c D(n),
++        D(n) = 1/2 sum_i n_i(n_i-1),
++
++        so every on-site boson pair receives an amplitude penalty exp(-c).
++        The reference is parameter independent: minSR trains the transformer
++        residual, while sampling and local-energy ratios use the full state.
++        """
++        learned_logpsi = base_log_psi(params, occ, lam_values)
++        occ_float = occ.astype(jnp.float32)
++        doublon_pairs = 0.5 * jnp.sum(
++            occ_float * (occ_float - 1.0), axis=1
++        )
++        return learned_logpsi - mott_ref_strength * doublon_pairs
++
+     key = jax.random.PRNGKey(a.seed)
+     key, k_init, k_cfg = jax.random.split(key, 3)
+ 

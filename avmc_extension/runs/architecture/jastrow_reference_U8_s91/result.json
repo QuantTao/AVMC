@@ -1,0 +1,21 @@
+{
+  "arm": "jastrow_reference",
+  "mode": "sampled",
+  "U": 8.0,
+  "seed": 91,
+  "n_params": 11,
+  "steps_run": 60,
+  "failure_step": null,
+  "E_full": -2.519373875077612,
+  "E0": -3.017906557782067,
+  "delta": 0.08308878045073838,
+  "E_mc": -2.5650784969329834,
+  "se": 0.05050869286060333,
+  "frozen": 0,
+  "acceptance": 0.24161784397438169,
+  "min_distinct": 11,
+  "raw_update_max": 0.12739525735378265,
+  "condensate_fraction": 0.6812885895327976,
+  "double_occ": 0.23034209946641604,
+  "wall": 3.5996670000022277
+}

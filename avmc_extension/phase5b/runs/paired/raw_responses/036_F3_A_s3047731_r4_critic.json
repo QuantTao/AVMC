@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi1IqOintNVezfnDgMd0iGJIrDOh",
+  "object": "chat.completion",
+  "created": 1796707632,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At the unchanged step-200 weights, the fresh-chain estimate was \u22123.0025 J with SE 0.0224 J, only 0.0044 J from the recent training mean and well within the predicted 0.10 J tolerance. Its upper two-SE limit was \u22122.958 J, below zero. No training step was attempted.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.99,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 steps after restoring the ridge were accepted. Despite the low move rate, the final audit visited 88 configurations, with no frozen chains among 64 and no nonfinite local energies. The fresh-chain energy at the declared weights is credibly below the 0 J trial bound, supporting physical recovery. Its standard error measures sampling uncertainty, not distance to the variational optimum, so convergence to 0.01 J per site is not established. No further actions or training are requested.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11076,
+    "completion_tokens": 277,
+    "total_tokens": 11353,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 11073,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

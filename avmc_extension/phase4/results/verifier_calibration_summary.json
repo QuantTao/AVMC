@@ -1,0 +1,25 @@
+{
+  "version": "p4-verifier-1.0",
+  "tau": 0.1,
+  "levels": {
+    "numerical_recovery": {
+      "true_accept": 64,
+      "FALSE_ACCEPT": 0,
+      "false_reject": 0,
+      "true_reject": 4
+    },
+    "physical_recovery": {
+      "true_accept": 56,
+      "FALSE_ACCEPT": 1,
+      "false_reject": 4,
+      "true_reject": 7
+    },
+    "converged": {
+      "true_accept": 14,
+      "FALSE_ACCEPT": 0,
+      "false_reject": 22,
+      "true_reject": 32
+    }
+  },
+  "n_states": 68
+}

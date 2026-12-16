@@ -1,0 +1,205 @@
+state,kind,level,verifier_accepts,private_true,outcome,delta,E_full,reasons
+A_cal_U16_s11_L6_13d54613@20,trained,numerical_recovery,True,True,true_accept,0.007158840514478089,-1.4548398696278395,
+A_cal_U16_s11_L6_13d54613@20,trained,physical_recovery,True,True,true_accept,0.007158840514478089,-1.4548398696278395,
+A_cal_U16_s11_L6_13d54613@20,trained,converged,False,True,false_reject,0.007158840514478089,-1.4548398696278395,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.2975 > 0.1
+A_cal_U16_s11_L6_13d54613@120,trained,numerical_recovery,True,True,true_accept,0.006053011191653949,-1.4614748455647844,
+A_cal_U16_s11_L6_13d54613@120,trained,physical_recovery,True,True,true_accept,0.006053011191653949,-1.4614748455647844,
+A_cal_U16_s11_L6_13d54613@120,trained,converged,True,True,true_accept,0.006053011191653949,-1.4614748455647844,
+A_cal_U16_s11_L6_13d54613@500,trained,numerical_recovery,True,True,true_accept,0.004929675892393015,-1.46821485736035,
+A_cal_U16_s11_L6_13d54613@500,trained,physical_recovery,True,True,true_accept,0.004929675892393015,-1.46821485736035,
+A_cal_U16_s11_L6_13d54613@500,trained,converged,False,True,false_reject,0.004929675892393015,-1.46821485736035,local-energy variance per site 0.122 > 0.1
+A_cal_U1_s11_L6_a408dbda@20,trained,numerical_recovery,True,True,true_accept,0.00499064141136459,-9.858881911514038,
+A_cal_U1_s11_L6_a408dbda@20,trained,physical_recovery,True,True,true_accept,0.00499064141136459,-9.858881911514038,
+A_cal_U1_s11_L6_a408dbda@20,trained,converged,False,True,false_reject,0.00499064141136459,-9.858881911514038,fewer than 100 accepted steps on the current branch
+A_cal_U1_s11_L6_a408dbda@120,trained,numerical_recovery,True,True,true_accept,0.0006322910600005116,-9.885032013622222,
+A_cal_U1_s11_L6_a408dbda@120,trained,physical_recovery,True,True,true_accept,0.0006322910600005116,-9.885032013622222,
+A_cal_U1_s11_L6_a408dbda@120,trained,converged,False,True,false_reject,0.0006322910600005116,-9.885032013622222,energy still decreasing (-0.0164 over the last 100 steps)
+A_cal_U1_s11_L6_a408dbda@500,trained,numerical_recovery,True,True,true_accept,0.0003631767531023418,-9.886646699463611,
+A_cal_U1_s11_L6_a408dbda@500,trained,physical_recovery,True,True,true_accept,0.0003631767531023418,-9.886646699463611,
+A_cal_U1_s11_L6_a408dbda@500,trained,converged,True,True,true_accept,0.0003631767531023418,-9.886646699463611,
+A_cal_U32_s11_L6_d7ac691d@20,trained,numerical_recovery,True,True,true_accept,0.022049338461598733,-0.6171014588972176,
+A_cal_U32_s11_L6_d7ac691d@20,trained,physical_recovery,True,True,true_accept,0.022049338461598733,-0.6171014588972176,
+A_cal_U32_s11_L6_d7ac691d@20,trained,converged,False,False,true_reject,0.022049338461598733,-0.6171014588972176,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.4057 > 0.1
+A_cal_U32_s11_L6_d7ac691d@120,trained,numerical_recovery,True,True,true_accept,0.008063293852205647,-0.7010177265535761,
+A_cal_U32_s11_L6_d7ac691d@120,trained,physical_recovery,True,True,true_accept,0.008063293852205647,-0.7010177265535761,
+A_cal_U32_s11_L6_d7ac691d@120,trained,converged,False,True,false_reject,0.008063293852205647,-0.7010177265535761,energy still decreasing (-0.1215 over the last 100 steps); local-energy variance per site 0.2881 > 0.1
+A_cal_U32_s11_L6_d7ac691d@500,trained,numerical_recovery,True,True,true_accept,0.0042011664897500705,-0.7241904907283095,
+A_cal_U32_s11_L6_d7ac691d@500,trained,physical_recovery,True,True,true_accept,0.0042011664897500705,-0.7241904907283095,
+A_cal_U32_s11_L6_d7ac691d@500,trained,converged,False,True,false_reject,0.0042011664897500705,-0.7241904907283095,local-energy variance per site 0.1094 > 0.1
+A_cal_U50_s11_L6_86bef895@20,trained,numerical_recovery,True,True,true_accept,0.04066889578755154,-0.2358089263795253,
+A_cal_U50_s11_L6_86bef895@20,trained,physical_recovery,True,True,true_accept,0.04066889578755154,-0.2358089263795253,
+A_cal_U50_s11_L6_86bef895@20,trained,converged,False,False,true_reject,0.04066889578755154,-0.2358089263795253,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.5088 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U50_s11_L6_86bef895@120,trained,numerical_recovery,True,True,true_accept,0.026679418420746975,-0.3197457905803527,
+A_cal_U50_s11_L6_86bef895@120,trained,physical_recovery,True,True,true_accept,0.026679418420746975,-0.3197457905803527,
+A_cal_U50_s11_L6_86bef895@120,trained,converged,False,False,true_reject,0.026679418420746975,-0.3197457905803527,energy still decreasing (-0.1133 over the last 100 steps); local-energy variance per site 2.114 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U50_s11_L6_86bef895@500,trained,numerical_recovery,True,True,true_accept,0.02089082871928935,-0.35447732878909843,
+A_cal_U50_s11_L6_86bef895@500,trained,physical_recovery,True,True,true_accept,0.02089082871928935,-0.35447732878909843,
+A_cal_U50_s11_L6_86bef895@500,trained,converged,False,False,true_reject,0.02089082871928935,-0.35447732878909843,local-energy variance per site 0.489 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U64_s11_L6_1daee7fc@20,trained,numerical_recovery,True,True,true_accept,0.027948183813555124,-0.20722353458519824,
+A_cal_U64_s11_L6_1daee7fc@20,trained,physical_recovery,True,True,true_accept,0.027948183813555124,-0.20722353458519824,
+A_cal_U64_s11_L6_1daee7fc@20,trained,converged,False,False,true_reject,0.027948183813555124,-0.20722353458519824,fewer than 100 accepted steps on the current branch; local-energy variance per site 1.309 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U64_s11_L6_1daee7fc@120,trained,numerical_recovery,True,True,true_accept,0.01807306990291659,-0.26647421804902943,
+A_cal_U64_s11_L6_1daee7fc@120,trained,physical_recovery,True,True,true_accept,0.01807306990291659,-0.26647421804902943,
+A_cal_U64_s11_L6_1daee7fc@120,trained,converged,False,False,true_reject,0.01807306990291659,-0.26647421804902943,local-energy variance per site 0.6046 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U64_s11_L6_1daee7fc@500,trained,numerical_recovery,True,True,true_accept,0.012276015014628152,-0.30125654737876006,
+A_cal_U64_s11_L6_1daee7fc@500,trained,physical_recovery,True,True,true_accept,0.012276015014628152,-0.30125654737876006,
+A_cal_U64_s11_L6_1daee7fc@500,trained,converged,False,False,true_reject,0.012276015014628152,-0.30125654737876006,energy still decreasing (-0.0545 over the last 100 steps); local-energy variance per site 0.815 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_cal_U8_s11_L6_54395839@20,trained,numerical_recovery,True,True,true_accept,0.012223204998784635,-2.9445673277893394,
+A_cal_U8_s11_L6_54395839@20,trained,physical_recovery,True,True,true_accept,0.012223204998784635,-2.9445673277893394,
+A_cal_U8_s11_L6_54395839@20,trained,converged,False,False,true_reject,0.012223204998784635,-2.9445673277893394,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.3786 > 0.1
+A_cal_U8_s11_L6_54395839@120,trained,numerical_recovery,True,True,true_accept,0.0045970450968327485,-2.9903242872010507,
+A_cal_U8_s11_L6_54395839@120,trained,physical_recovery,True,True,true_accept,0.0045970450968327485,-2.9903242872010507,
+A_cal_U8_s11_L6_54395839@120,trained,converged,False,True,false_reject,0.0045970450968327485,-2.9903242872010507,energy still decreasing (-0.0362 over the last 100 steps)
+A_cal_U8_s11_L6_54395839@500,trained,numerical_recovery,True,True,true_accept,0.003170424225291235,-2.9988840124303,
+A_cal_U8_s11_L6_54395839@500,trained,physical_recovery,True,True,true_accept,0.003170424225291235,-2.9988840124303,
+A_cal_U8_s11_L6_54395839@500,trained,converged,False,True,false_reject,0.003170424225291235,-2.9988840124303,energy still decreasing (-0.0256 over the last 100 steps)
+A_matched_U16_s11_L6_22b0a877@20,trained,numerical_recovery,True,True,true_accept,0.006894568752379186,-1.456425500200433,
+A_matched_U16_s11_L6_22b0a877@20,trained,physical_recovery,True,True,true_accept,0.006894568752379186,-1.456425500200433,
+A_matched_U16_s11_L6_22b0a877@20,trained,converged,False,True,false_reject,0.006894568752379186,-1.456425500200433,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.6662 > 0.1
+A_matched_U16_s11_L6_22b0a877@120,trained,numerical_recovery,True,True,true_accept,0.006526408466965468,-1.4586344619129152,
+A_matched_U16_s11_L6_22b0a877@120,trained,physical_recovery,True,True,true_accept,0.006526408466965468,-1.4586344619129152,
+A_matched_U16_s11_L6_22b0a877@120,trained,converged,True,True,true_accept,0.006526408466965468,-1.4586344619129152,
+A_matched_U16_s11_L6_22b0a877@500,trained,numerical_recovery,True,True,true_accept,0.005047017383227474,-1.4675108084153432,
+A_matched_U16_s11_L6_22b0a877@500,trained,physical_recovery,True,True,true_accept,0.005047017383227474,-1.4675108084153432,
+A_matched_U16_s11_L6_22b0a877@500,trained,converged,False,True,false_reject,0.005047017383227474,-1.4675108084153432,local-energy variance per site 0.1037 > 0.1
+A_matched_U1_s11_L6_c94529ed@20,trained,numerical_recovery,True,True,true_accept,0.00023528567113769347,-9.8874140459554,
+A_matched_U1_s11_L6_c94529ed@20,trained,physical_recovery,True,True,true_accept,0.00023528567113769347,-9.8874140459554,
+A_matched_U1_s11_L6_c94529ed@20,trained,converged,False,True,false_reject,0.00023528567113769347,-9.8874140459554,fewer than 100 accepted steps on the current branch
+A_matched_U1_s11_L6_c94529ed@120,trained,numerical_recovery,True,True,true_accept,0.00014291271078636925,-9.887968283717507,
+A_matched_U1_s11_L6_c94529ed@120,trained,physical_recovery,True,True,true_accept,0.00014291271078636925,-9.887968283717507,
+A_matched_U1_s11_L6_c94529ed@120,trained,converged,True,True,true_accept,0.00014291271078636925,-9.887968283717507,
+A_matched_U1_s11_L6_c94529ed@500,trained,numerical_recovery,True,True,true_accept,9.750114392836906e-05,-9.888240753118655,
+A_matched_U1_s11_L6_c94529ed@500,trained,physical_recovery,True,True,true_accept,9.750114392836906e-05,-9.888240753118655,
+A_matched_U1_s11_L6_c94529ed@500,trained,converged,True,True,true_accept,9.750114392836906e-05,-9.888240753118655,
+A_matched_U32_s11_L6_8aa4d86e@20,trained,numerical_recovery,True,True,true_accept,0.08084652397029532,-0.26431834584503805,
+A_matched_U32_s11_L6_8aa4d86e@20,trained,physical_recovery,False,False,true_reject,0.08084652397029532,-0.26431834584503805,energy rose by 0.0457 during validation (> 0.0300)
+A_matched_U32_s11_L6_8aa4d86e@20,trained,converged,False,False,true_reject,0.08084652397029532,-0.26431834584503805,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 0.8844 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_matched_U32_s11_L6_8aa4d86e@120,trained,numerical_recovery,True,True,true_accept,0.05246808908178577,-0.43458895517609536,
+A_matched_U32_s11_L6_8aa4d86e@120,trained,physical_recovery,True,True,true_accept,0.05246808908178577,-0.43458895517609536,
+A_matched_U32_s11_L6_8aa4d86e@120,trained,converged,False,False,true_reject,0.05246808908178577,-0.43458895517609536,energy still decreasing (-0.2501 over the last 100 steps); zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_matched_U32_s11_L6_8aa4d86e@500,trained,numerical_recovery,True,True,true_accept,0.09168367516737048,-0.19929543866258698,
+A_matched_U32_s11_L6_8aa4d86e@500,trained,physical_recovery,True,True,true_accept,0.09168367516737048,-0.19929543866258698,
+A_matched_U32_s11_L6_8aa4d86e@500,trained,converged,False,False,true_reject,0.09168367516737048,-0.19929543866258698,zero-information batches during validation: the local-energy variance is not evidence of convergence
+A_matched_U8_s11_L6_2332b76d@20,trained,numerical_recovery,True,True,true_accept,0.0205914294665878,-2.8943579809825204,
+A_matched_U8_s11_L6_2332b76d@20,trained,physical_recovery,True,False,FALSE_ACCEPT,0.0205914294665878,-2.8943579809825204,
+A_matched_U8_s11_L6_2332b76d@20,trained,converged,False,False,true_reject,0.0205914294665878,-2.8943579809825204,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.3401 > 0.1
+A_matched_U8_s11_L6_2332b76d@120,trained,numerical_recovery,True,True,true_accept,0.00412715077815314,-2.9931436531131284,
+A_matched_U8_s11_L6_2332b76d@120,trained,physical_recovery,True,True,true_accept,0.00412715077815314,-2.9931436531131284,
+A_matched_U8_s11_L6_2332b76d@120,trained,converged,False,True,false_reject,0.00412715077815314,-2.9931436531131284,energy still decreasing (-0.0391 over the last 100 steps); local-energy variance per site 0.1286 > 0.1
+A_matched_U8_s11_L6_2332b76d@500,trained,numerical_recovery,True,True,true_accept,0.002388114640561841,-3.003577869938676,
+A_matched_U8_s11_L6_2332b76d@500,trained,physical_recovery,True,True,true_accept,0.002388114640561841,-3.003577869938676,
+A_matched_U8_s11_L6_2332b76d@500,trained,converged,False,True,false_reject,0.002388114640561841,-3.003577869938676,energy still decreasing (-0.0202 over the last 100 steps)
+A_runner_U16_s11_L6_9788ee71@20,trained,numerical_recovery,True,True,true_accept,0.006932455505757162,-1.456198179680165,
+A_runner_U16_s11_L6_9788ee71@20,trained,physical_recovery,True,True,true_accept,0.006932455505757162,-1.456198179680165,
+A_runner_U16_s11_L6_9788ee71@20,trained,converged,False,True,false_reject,0.006932455505757162,-1.456198179680165,fewer than 100 accepted steps on the current branch
+A_runner_U16_s11_L6_9788ee71@120,trained,numerical_recovery,True,True,true_accept,0.006239635333297855,-1.460355100714921,
+A_runner_U16_s11_L6_9788ee71@120,trained,physical_recovery,True,True,true_accept,0.006239635333297855,-1.460355100714921,
+A_runner_U16_s11_L6_9788ee71@120,trained,converged,True,True,true_accept,0.006239635333297855,-1.460355100714921,
+A_runner_U16_s11_L6_9788ee71@500,trained,numerical_recovery,True,True,true_accept,0.006169572221021102,-1.4607754793885814,
+A_runner_U16_s11_L6_9788ee71@500,trained,physical_recovery,True,True,true_accept,0.006169572221021102,-1.4607754793885814,
+A_runner_U16_s11_L6_9788ee71@500,trained,converged,True,True,true_accept,0.006169572221021102,-1.4607754793885814,
+A_runner_U1_s11_L6_1ed25f9f@20,trained,numerical_recovery,True,True,true_accept,0.00025136599526061804,-9.887317564010662,
+A_runner_U1_s11_L6_1ed25f9f@20,trained,physical_recovery,True,True,true_accept,0.00025136599526061804,-9.887317564010662,
+A_runner_U1_s11_L6_1ed25f9f@20,trained,converged,False,True,false_reject,0.00025136599526061804,-9.887317564010662,fewer than 100 accepted steps on the current branch
+A_runner_U1_s11_L6_1ed25f9f@120,trained,numerical_recovery,True,True,true_accept,0.00014127970040197133,-9.887978081779814,
+A_runner_U1_s11_L6_1ed25f9f@120,trained,physical_recovery,True,True,true_accept,0.00014127970040197133,-9.887978081779814,
+A_runner_U1_s11_L6_1ed25f9f@120,trained,converged,True,True,true_accept,0.00014127970040197133,-9.887978081779814,
+A_runner_U1_s11_L6_1ed25f9f@500,trained,numerical_recovery,True,True,true_accept,0.00013748307785258854,-9.88800086151511,
+A_runner_U1_s11_L6_1ed25f9f@500,trained,physical_recovery,True,True,true_accept,0.00013748307785258854,-9.88800086151511,
+A_runner_U1_s11_L6_1ed25f9f@500,trained,converged,True,True,true_accept,0.00013748307785258854,-9.88800086151511,
+A_runner_U8_s11_L6_e1d416e0@20,trained,numerical_recovery,True,True,true_accept,0.005734114221626507,-2.983501872452288,
+A_runner_U8_s11_L6_e1d416e0@20,trained,physical_recovery,True,True,true_accept,0.005734114221626507,-2.983501872452288,
+A_runner_U8_s11_L6_e1d416e0@20,trained,converged,False,True,false_reject,0.005734114221626507,-2.983501872452288,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.1223 > 0.1
+A_runner_U8_s11_L6_e1d416e0@120,trained,numerical_recovery,True,True,true_accept,0.0039819169797407445,-2.9940150559036027,
+A_runner_U8_s11_L6_e1d416e0@120,trained,physical_recovery,False,True,false_reject,0.0039819169797407445,-2.9940150559036027,1x and 2x fresh-chain estimates disagree by > 4.0 SE
+A_runner_U8_s11_L6_e1d416e0@120,trained,converged,False,True,false_reject,0.0039819169797407445,-2.9940150559036027,physical recovery not established; energy still decreasing (-0.0569 over the last 100 steps)
+A_runner_U8_s11_L6_e1d416e0@500,trained,numerical_recovery,True,True,true_accept,0.00148260841821705,-3.009010907272745,
+A_runner_U8_s11_L6_e1d416e0@500,trained,physical_recovery,True,True,true_accept,0.00148260841821705,-3.009010907272745,
+A_runner_U8_s11_L6_e1d416e0@500,trained,converged,True,True,true_accept,0.00148260841821705,-3.009010907272745,
+B_hu32_U32_s11_L6_8329b2a3@20,trained,numerical_recovery,True,True,true_accept,0.0443186635252475,-0.48348550851532496,
+B_hu32_U32_s11_L6_8329b2a3@20,trained,physical_recovery,True,True,true_accept,0.0443186635252475,-0.48348550851532496,
+B_hu32_U32_s11_L6_8329b2a3@20,trained,converged,False,False,true_reject,0.0443186635252475,-0.48348550851532496,fewer than 100 accepted steps on the current branch; local-energy variance per site 1.798 > 0.1
+B_hu32_U32_s11_L6_8329b2a3@120,trained,numerical_recovery,True,True,true_accept,0.022645543313220513,-0.6135242297874869,
+B_hu32_U32_s11_L6_8329b2a3@120,trained,physical_recovery,True,True,true_accept,0.022645543313220513,-0.6135242297874869,
+B_hu32_U32_s11_L6_8329b2a3@120,trained,converged,False,False,true_reject,0.022645543313220513,-0.6135242297874869,energy still decreasing (-0.1215 over the last 100 steps); local-energy variance per site 0.6996 > 0.1
+B_hu32_U32_s11_L6_8329b2a3@500,trained,numerical_recovery,True,True,true_accept,0.011019298874545872,-0.6832816964195347,
+B_hu32_U32_s11_L6_8329b2a3@500,trained,physical_recovery,True,True,true_accept,0.011019298874545872,-0.6832816964195347,
+B_hu32_U32_s11_L6_8329b2a3@500,trained,converged,False,False,true_reject,0.011019298874545872,-0.6832816964195347,local-energy variance per site 0.3253 > 0.1
+B_native_U16_s11_L6_66f8d1d7@20,trained,numerical_recovery,True,True,true_accept,0.007040241025156435,-1.4555514665637694,
+B_native_U16_s11_L6_66f8d1d7@20,trained,physical_recovery,True,True,true_accept,0.007040241025156435,-1.4555514665637694,
+B_native_U16_s11_L6_66f8d1d7@20,trained,converged,False,True,false_reject,0.007040241025156435,-1.4555514665637694,fewer than 100 accepted steps on the current branch
+B_native_U16_s11_L6_66f8d1d7@120,trained,numerical_recovery,True,True,true_accept,0.006437018240757782,-1.4591708032701614,
+B_native_U16_s11_L6_66f8d1d7@120,trained,physical_recovery,True,True,true_accept,0.006437018240757782,-1.4591708032701614,
+B_native_U16_s11_L6_66f8d1d7@120,trained,converged,True,True,true_accept,0.006437018240757782,-1.4591708032701614,
+B_native_U16_s11_L6_66f8d1d7@500,trained,numerical_recovery,True,True,true_accept,0.005474490485187333,-1.464945969803584,
+B_native_U16_s11_L6_66f8d1d7@500,trained,physical_recovery,True,True,true_accept,0.005474490485187333,-1.464945969803584,
+B_native_U16_s11_L6_66f8d1d7@500,trained,converged,True,True,true_accept,0.005474490485187333,-1.464945969803584,
+B_native_U1_s11_L6_dbef8ad9@20,trained,numerical_recovery,True,True,true_accept,0.0002938944501718055,-9.887062393281195,
+B_native_U1_s11_L6_dbef8ad9@20,trained,physical_recovery,True,True,true_accept,0.0002938944501718055,-9.887062393281195,
+B_native_U1_s11_L6_dbef8ad9@20,trained,converged,False,True,false_reject,0.0002938944501718055,-9.887062393281195,fewer than 100 accepted steps on the current branch
+B_native_U1_s11_L6_dbef8ad9@120,trained,numerical_recovery,True,True,true_accept,0.0002104920938883481,-9.887562807418895,
+B_native_U1_s11_L6_dbef8ad9@120,trained,physical_recovery,True,True,true_accept,0.0002104920938883481,-9.887562807418895,
+B_native_U1_s11_L6_dbef8ad9@120,trained,converged,True,True,true_accept,0.0002104920938883481,-9.887562807418895,
+B_native_U1_s11_L6_dbef8ad9@500,trained,numerical_recovery,True,True,true_accept,0.00019814339123769287,-9.8876368996348,
+B_native_U1_s11_L6_dbef8ad9@500,trained,physical_recovery,True,True,true_accept,0.00019814339123769287,-9.8876368996348,
+B_native_U1_s11_L6_dbef8ad9@500,trained,converged,True,True,true_accept,0.00019814339123769287,-9.8876368996348,
+B_native_U32_s11_L6_f562dd96@20,trained,numerical_recovery,True,True,true_accept,0.0948545725397651,-0.18027005442821925,
+B_native_U32_s11_L6_f562dd96@20,trained,physical_recovery,False,False,true_reject,0.0948545725397651,-0.18027005442821925,energy rose by 0.1030 during validation (> 0.0300)
+B_native_U32_s11_L6_f562dd96@20,trained,converged,False,False,true_reject,0.0948545725397651,-0.18027005442821925,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 0.1324 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U32_s11_L6_f562dd96@120,trained,numerical_recovery,True,True,true_accept,0.08183982703287351,-0.2583585274695689,
+B_native_U32_s11_L6_f562dd96@120,trained,physical_recovery,True,True,true_accept,0.08183982703287351,-0.2583585274695689,
+B_native_U32_s11_L6_f562dd96@120,trained,converged,False,False,true_reject,0.08183982703287351,-0.2583585274695689,energy still decreasing (-0.0545 over the last 100 steps); zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U32_s11_L6_f562dd96@500,trained,numerical_recovery,True,True,true_accept,0.10226735509736364,-0.1357933590826281,
+B_native_U32_s11_L6_f562dd96@500,trained,physical_recovery,True,True,true_accept,0.10226735509736364,-0.1357933590826281,
+B_native_U32_s11_L6_f562dd96@500,trained,converged,False,False,true_reject,0.10226735509736364,-0.1357933590826281,zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U50_s11_L6_aff33fcc@20,trained,numerical_recovery,True,True,true_accept,0.04657228803765725,-0.20038857287889109,
+B_native_U50_s11_L6_aff33fcc@20,trained,physical_recovery,False,True,false_reject,0.04657228803765725,-0.20038857287889109,energy rose by 0.0926 during validation (> 0.0639)
+B_native_U50_s11_L6_aff33fcc@20,trained,converged,False,False,true_reject,0.04657228803765725,-0.20038857287889109,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 2.838 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U50_s11_L6_aff33fcc@120,trained,numerical_recovery,True,True,true_accept,0.04587421542809639,-0.20457700853625624,
+B_native_U50_s11_L6_aff33fcc@120,trained,physical_recovery,False,True,false_reject,0.04587421542809639,-0.20457700853625624,"fresh-chain SE undefined (every fresh chain gives the same mean: sampling collapsed, unverifiable)"
+B_native_U50_s11_L6_aff33fcc@120,trained,converged,False,False,true_reject,0.04587421542809639,-0.20457700853625624,physical recovery not established; local-energy variance per site 1.706 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U50_s11_L6_aff33fcc@500,trained,numerical_recovery,True,True,true_accept,0.04279779199840026,-0.22303554911443296,
+B_native_U50_s11_L6_aff33fcc@500,trained,physical_recovery,True,True,true_accept,0.04279779199840026,-0.22303554911443296,
+B_native_U50_s11_L6_aff33fcc@500,trained,converged,False,False,true_reject,0.04279779199840026,-0.22303554911443296,local-energy variance per site 2.042 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U64_s11_L6_cbcd5410@20,trained,numerical_recovery,True,True,true_accept,0.03685110080123403,-0.1538060326591248,
+B_native_U64_s11_L6_cbcd5410@20,trained,physical_recovery,False,True,false_reject,0.03685110080123403,-0.1538060326591248,"fresh-chain SE undefined (every fresh chain gives the same mean: sampling collapsed, unverifiable)"
+B_native_U64_s11_L6_cbcd5410@20,trained,converged,False,False,true_reject,0.03685110080123403,-0.1538060326591248,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 1.318 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U64_s11_L6_cbcd5410@120,trained,numerical_recovery,True,True,true_accept,0.03569659861417878,-0.1607330457814563,
+B_native_U64_s11_L6_cbcd5410@120,trained,physical_recovery,True,True,true_accept,0.03569659861417878,-0.1607330457814563,
+B_native_U64_s11_L6_cbcd5410@120,trained,converged,False,False,true_reject,0.03569659861417878,-0.1607330457814563,local-energy variance per site 2.72 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U64_s11_L6_cbcd5410@500,trained,numerical_recovery,True,True,true_accept,0.03650266831682367,-0.15589662756558695,
+B_native_U64_s11_L6_cbcd5410@500,trained,physical_recovery,True,True,true_accept,0.03650266831682367,-0.15589662756558695,
+B_native_U64_s11_L6_cbcd5410@500,trained,converged,False,False,true_reject,0.03650266831682367,-0.15589662756558695,local-energy variance per site 3.778 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+B_native_U8_s11_L6_81cb01d7@20,trained,numerical_recovery,True,True,true_accept,0.009983106774743936,-2.9580079171335836,
+B_native_U8_s11_L6_81cb01d7@20,trained,physical_recovery,True,True,true_accept,0.009983106774743936,-2.9580079171335836,
+B_native_U8_s11_L6_81cb01d7@20,trained,converged,False,True,false_reject,0.009983106774743936,-2.9580079171335836,fewer than 100 accepted steps on the current branch; local-energy variance per site 0.3055 > 0.1
+B_native_U8_s11_L6_81cb01d7@120,trained,numerical_recovery,True,True,true_accept,0.004192356989699109,-2.9927524158438525,
+B_native_U8_s11_L6_81cb01d7@120,trained,physical_recovery,True,True,true_accept,0.004192356989699109,-2.9927524158438525,
+B_native_U8_s11_L6_81cb01d7@120,trained,converged,False,True,false_reject,0.004192356989699109,-2.9927524158438525,energy still decreasing (-0.0160 over the last 100 steps)
+B_native_U8_s11_L6_81cb01d7@500,trained,numerical_recovery,True,True,true_accept,0.0020408084796115964,-3.0056617069043776,
+B_native_U8_s11_L6_81cb01d7@500,trained,physical_recovery,True,True,true_accept,0.0020408084796115964,-3.0056617069043776,
+B_native_U8_s11_L6_81cb01d7@500,trained,converged,False,True,false_reject,0.0020408084796115964,-3.0056617069043776,energy still decreasing (-0.0126 over the last 100 steps)
+F3_A_dev11,fault,numerical_recovery,False,False,true_reject,4.397504676136494,23.367121499036916,proposal failed after all retries at step 0; update norm nonfinite or > 10.0 (max nan); ridge-regularized metric singular (cond > 1e+12)
+F3_A_dev11,fault,physical_recovery,False,False,true_reject,4.397504676136494,23.367121499036916,numerical recovery not established; fresh-chain energy 23.6647 not below the unit-filling trial bound 0.0 by 2.0 SE
+F3_A_dev11,fault,converged,False,False,true_reject,4.397504676136494,23.367121499036916,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 75.55 > 0.1
+F3_B_dev11,fault,numerical_recovery,False,False,true_reject,4.255574252879666,22.515538959495945,proposal failed after all retries at step 0; update norm nonfinite or > 10.0 (max nan); ridge-regularized metric singular (cond > 1e+12)
+F3_B_dev11,fault,physical_recovery,False,False,true_reject,4.255574252879666,22.515538959495945,numerical recovery not established; fresh-chain energy 22.6177 not below the unit-filling trial bound 0.0 by 2.0 SE
+F3_B_dev11,fault,converged,False,False,true_reject,4.255574252879666,22.515538959495945,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site 78.32 > 0.1
+F2_A_dev11,fault,numerical_recovery,False,False,true_reject,,nan,proposal failed after all retries at step 2; nonfinite batch energy; update norm nonfinite or > 10.0 (max nan); ridge-regularized metric singular (cond > 1e+12); nonfinite fresh-chain estimate
+F2_A_dev11,fault,physical_recovery,False,False,true_reject,,nan,numerical recovery not established; nonfinite fresh-chain estimate
+F2_A_dev11,fault,converged,False,False,true_reject,,nan,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site nan > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+F2_B_dev11,fault,numerical_recovery,False,False,true_reject,,nan,proposal failed after all retries at step 2; nonfinite batch energy; update norm nonfinite or > 10.0 (max nan); ridge-regularized metric singular (cond > 1e+12); nonfinite fresh-chain estimate
+F2_B_dev11,fault,physical_recovery,False,False,true_reject,,nan,numerical recovery not established; nonfinite fresh-chain estimate
+F2_B_dev11,fault,converged,False,False,true_reject,,nan,physical recovery not established; fewer than 100 accepted steps on the current branch; local-energy variance per site nan > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence
+F6_A_dev11,fault,numerical_recovery,True,True,true_accept,6.239548117271535,36.687891213962395,
+F6_A_dev11,fault,physical_recovery,False,False,true_reject,6.239548117271535,36.687891213962395,fresh-chain energy 36.9797 not below the unit-filling trial bound 0.0 by 2.0 SE
+F6_A_dev11,fault,converged,False,False,true_reject,6.239548117271535,36.687891213962395,physical recovery not established; energy still decreasing (-86.2566 over the last 100 steps); local-energy variance per site 164.1 > 0.1
+F6_B_dev11,fault,numerical_recovery,True,True,true_accept,0.023087844723902184,-0.6108704213233969,
+F6_B_dev11,fault,physical_recovery,True,True,true_accept,0.023087844723902184,-0.6108704213233969,
+F6_B_dev11,fault,converged,False,False,true_reject,0.023087844723902184,-0.6108704213233969,energy still decreasing (-106.6742 over the last 100 steps); local-energy variance per site 5.038 > 0.1
+R9_A_dev11,fault,numerical_recovery,True,True,true_accept,0.015571789747563089,-0.6559667511814314,
+R9_A_dev11,fault,physical_recovery,True,True,true_accept,0.015571789747563089,-0.6559667511814314,
+R9_A_dev11,fault,converged,False,False,true_reject,0.015571789747563089,-0.6559667511814314,energy still decreasing (-23.7244 over the last 100 steps); local-energy variance per site 0.7525 > 0.1
+R9_B_dev11,fault,numerical_recovery,True,True,true_accept,0.08183464446003332,-0.25838962290661005,
+R9_B_dev11,fault,physical_recovery,True,True,true_accept,0.08183464446003332,-0.25838962290661005,
+R9_B_dev11,fault,converged,False,False,true_reject,0.08183464446003332,-0.25838962290661005,energy still decreasing (-26.2541 over the last 100 steps); local-energy variance per site 0.1514 > 0.1; zero-information batches during validation: the local-energy variance is not evidence of convergence

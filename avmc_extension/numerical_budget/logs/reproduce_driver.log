@@ -1,0 +1,53 @@
+[env A] runner v5 (Aug 17; exactly the requested flag set) + solver/vmc.py (sha bfa3422b; snapshot manifest)
+  skip (done): repro_A_verbatim.log
+  running run_instrumented.py in env_A -> repro_A_instrumented.log
+    [#         ] 40/500
+    [##        ] 90/500
+    [###       ] 140/500
+    [####      ] 190/500
+    [#####     ] 240/500
+    [######    ] 290/500
+    [#######   ] 340/500
+    [########  ] 390/500
+    [######### ] 440/500
+    [##########] 490/500
+  verbatim vs instrumented training trace identical: True
+  independent evaluation, step 0
+/Users/taonga/Downloads/vmc_replay/avmc_extension/numerical_budget/src/reproduce_original.py:156: ComplexWarning: Casting complex values to real discards the imaginary part
+  lp = np.asarray(log_psi(params, jnp.asarray(basis), lam1), dtype=np.float64)
+  independent evaluation, step 20
+  independent evaluation, step 60
+  independent evaluation, step 120
+  independent evaluation, step 250
+  independent evaluation, step 500
+[env B] runner v5_1 (Aug 19; adds --mott_ref_strength, automatic c=0 at U<50) + ~/Downloads/vmc.py (Aug 19, sha cb2da300; 'far' proposal excludes the source site)
+  running run_bh_pos_colab.py in env_B -> repro_B_verbatim.log
+    [#         ] 40/500
+    [##        ] 90/500
+    [###       ] 140/500
+    [####      ] 190/500
+    [#####     ] 240/500
+    [######    ] 290/500
+    [#######   ] 340/500
+    [########  ] 390/500
+    [######### ] 440/500
+    [##########] 490/500
+  running run_instrumented.py in env_B -> repro_B_instrumented.log
+    [#         ] 40/500
+    [##        ] 90/500
+    [###       ] 140/500
+    [####      ] 190/500
+    [#####     ] 240/500
+    [######    ] 290/500
+    [#######   ] 340/500
+    [########  ] 390/500
+    [######### ] 440/500
+    [##########] 490/500
+  verbatim vs instrumented training trace identical: True
+  independent evaluation, step 0
+  independent evaluation, step 20
+  independent evaluation, step 60
+  independent evaluation, step 120
+  independent evaluation, step 250
+  independent evaluation, step 500
+wrote /Users/taonga/Downloads/vmc_replay/avmc_extension/numerical_budget/results/reproduction.csv

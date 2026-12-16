@@ -1,0 +1,5 @@
+case,reproduced,trace_bit_identical,history_rows,failed_steps,signature_match,decision_delta,decision_delta_historical,decision_delta_match,agent_start_delta,round1_prompt_chars,round1_prompt_chars_historical,round1_prompt_match,decision_params_sha256
+F3_A_s2311,True,True,1,[0],True,4.643489224113833,4.643489224113833,True,4.643489224113833,24228,[24228],True,069e15f10f26639ff714d8d5cbee5d2933ef9b67a9ad124d6a6b1adc30ea6b2d
+F3_B_s2311,True,True,1,[0],True,4.450980332232933,4.450980332232933,True,4.450980332232933,24297,[24297],True,2ce7840930b73c549f002a5ad0abf75fbbee6ff6dc232e9d0a73b39b920ed938
+F2_A_s2311,True,True,3,[2],True,13.806475806156259,13.806475806156259,True,,25431,[25431],True,db82b823398a4f8a02ef594eb750eb466772c373339219e678338ba5e1411349
+F2_B_s2311,True,True,3,[2],True,53.45823291482133,53.45823291482133,True,,25501,[25501],True,37b3e7bfb421b90989c99dd23297406aada0e6ba55d789e33235b06714bb02c7

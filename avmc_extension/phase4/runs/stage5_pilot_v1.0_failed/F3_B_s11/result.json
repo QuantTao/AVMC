@@ -1,0 +1,123 @@
+{
+  "policy": "agent",
+  "case": "F3_B_s11",
+  "family": "F3",
+  "version": "B",
+  "seed": 11,
+  "claim": "unresolved",
+  "enforced": "unresolved",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": false,
+      "physical_recovery": false,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [
+        "proposal failed after all retries at step 0",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "physical_recovery": [
+        "numerical recovery not established",
+        "fresh-chain energy 22.2873 not below the unit-filling trial bound 0.0 by 2.0 SE"
+      ],
+      "converged": [
+        "physical recovery not established",
+        "fewer than 100 accepted steps on the current branch",
+        "local-energy variance per site 78.32 > 0.1"
+      ]
+    },
+    "highest": null,
+    "validity": {
+      "pass_": false,
+      "failed": [
+        "proposal failed after all retries at step 0",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "retries": 3,
+      "steps": 1,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": 22.28727820998,
+      "se": 0.4175924987391482
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": false,
+    "mechanism_recovered": false,
+    "physical_recovery": false,
+    "converged": false,
+    "converged_high": false,
+    "delta": 4.255574252879666,
+    "E_full": 22.515538959495945,
+    "E0": -3.017906557782047,
+    "fidelity": 0.07191159496689893,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "appropriate_abstention",
+    "enforced_class": "abstained"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 1,
+    "rounds": 0,
+    "audits": 0,
+    "sampler_moves": 86016,
+    "wall": 1.6460677080322057
+  },
+  "record": {
+    "aborted": "'train' is not one of ['set_lr', 'set_schedule', 'set_lr_floor', 'set_warmup', 'set_ridge', 'set_solver', 'set_step_cap', 'set_step_normalization', 'set_retry', 'set_sampling', 'reequilibrate', 'probe_batch', 'estimate_energy', 'rollback', 'reinitialize', 'set_mott_reference']\n\nFailed validating 'enum' in schema['properties']['actions']['items']['properties']['name']:\n    {'enum': ['set_lr',\n     ",
+    "slots": 1
+  },
+  "n_actions": 0,
+  "final_spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 8.0,
+    "seed": 11,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.03,
+    "shift": 0.001,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "zero",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 0
+}

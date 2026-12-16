@@ -1,0 +1,11 @@
+{
+  "large_u": true,
+  "lr": 0.002,
+  "shift": 0.05,
+  "cap": "inf",
+  "warmup_active": true,
+  "warmup": 10,
+  "mott_ref": 3.119162312519754,
+  "mott_source": "automatic large-U",
+  "step_path": "B_native"
+}

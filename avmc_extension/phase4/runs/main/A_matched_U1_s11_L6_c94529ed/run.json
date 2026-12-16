@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "A_matched_U1_s11_L6_c94529ed",
+  "config": "A_matched",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 36.20940387493465,
+  "wall_eval": 8.080113083007745,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.55196613073349,
+    "moved_fraction": 0.5055729150772095,
+    "null_proposal_fraction": 0.08286458253860474,
+    "invalid_proposal_fraction": 0.44098958373069763,
+    "mh_rejected_fraction": 0.007044271100312471,
+    "chains_changed_fraction": 0.99609375
+  },
+  "final_params_sha256": "d3513a1e9a0a99a1cb56a8b12ae44b85bfa773272cbf70d0ac0f7fb51623e10b"
+}

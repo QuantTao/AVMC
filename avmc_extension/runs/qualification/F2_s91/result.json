@@ -1,0 +1,35 @@
+{
+  "family": "F2",
+  "seed": 91,
+  "split": "development",
+  "qualified": true,
+  "criteria": {
+    "fault_norm_excursion": true,
+    "control_norm_bounded": true
+  },
+  "evidence": {
+    "fault_fail_step": null,
+    "fault_max_param_norm": 435299.0625,
+    "fault_max_raw": 435298.40625,
+    "fault_audit": {
+      "E_mc": 128.0,
+      "se": null,
+      "E_mc_2x": 128.0,
+      "se_2x": null,
+      "acceptance": 0.04044596463791095,
+      "distinct_states": 8,
+      "frozen_eval_chains": 14,
+      "chains": 16,
+      "trial_upper_bound": 0.0,
+      "eval_seed": 10091,
+      "checkpoint": "2cad37c06c3a16f1995951a9f71b2292c9328b98726e7c6a8fe4a1893cefc91a"
+    },
+    "fault_E_full": 320.0,
+    "fault_nonfinite": null,
+    "control_fail_step": 11,
+    "control_max_param_norm": 22.642906188964844,
+    "fault_last_applied": 0.0,
+    "fault_last_var": 0.0
+  },
+  "gates_version": "qualification-gates-1.0"
+}

@@ -1,0 +1,618 @@
+episode,method,family,seed,action,no_op,no_op_as_logged,identical_content_independent_draw,changed_calculation,checkpoint_changed,new_evidence,evidence_independent,ridge_before,ridge_after,settings_changed,note
+0078677feb_random_p0_t0,random,F2,91,absolute_ridge_floor,True,True,False,False,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+0078677feb_random_p0_t0,random,F2,91,reduce_learning_rate,False,False,False,True,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""lr""]",
+0078677feb_random_p0_t0,random,F2,91,trust_region,False,False,False,True,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""trust_region""]",
+0078677feb_random_p0_t0,random,F2,91,recheck_current_batch,False,False,False,False,False,False,False,2.0053502824253644e+29,2.0053502824253644e+29,[],identical archived batch re-read; not an independent replicate
+0078677feb_random_p1_t0,random,F2,91,trust_region,False,False,False,True,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""trust_region""]",
+0078677feb_random_p1_t0,random,F2,91,continue_training,False,False,False,True,True,True,True,2.0053502824253644e+29,2.0053502824253644e+29,[],20 steps run
+0078677feb_random_p1_t0,random,F2,91,pinv_solve,False,False,False,True,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""solve""]",
+0078677feb_random_p1_t0,random,F2,91,absolute_ridge_floor,True,True,False,False,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+0078677feb_random_p2_t0,random,F2,91,recheck_current_batch,False,False,False,False,False,False,False,2.0053502824253644e+29,2.0053502824253644e+29,[],identical archived batch re-read; not an independent replicate
+0078677feb_random_p2_t0,random,F2,91,inspect_linear_system,False,False,False,False,False,False,False,2.0053502824253644e+29,2.0053502824253644e+29,[],derived diagnostics of the same batch
+0078677feb_random_p2_t0,random,F2,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,2.0053502824253644e+29,2.6798708212686654e+29,[],restored checkpoint of step 4; its training batch re-derived deterministically
+0078677feb_random_p2_t0,random,F2,91,trust_region,False,False,False,True,False,False,,2.6798708212686654e+29,2.6798708212686654e+29,"[""trust_region""]",
+0078677feb_random_p3_t0,random,F2,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,2.0053502824253644e+29,2.6798708212686654e+29,[],restored checkpoint of step 4; its training batch re-derived deterministically
+0078677feb_random_p3_t0,random,F2,91,trust_region,False,False,False,True,False,False,,2.6798708212686654e+29,2.6798708212686654e+29,"[""trust_region""]",
+0078677feb_random_p3_t0,random,F2,91,inspect_linear_system,False,False,False,False,False,False,False,2.6798708212686654e+29,2.6798708212686654e+29,[],derived diagnostics of the same batch
+0078677feb_random_p3_t0,random,F2,91,recheck_current_batch,False,False,False,False,False,False,False,2.6798708212686654e+29,2.6798708212686654e+29,[],identical archived batch re-read; not an independent replicate
+0078677feb_rule_p0_t0,rule,F2,91,stop_success,False,False,False,False,False,False,,2.0053502824253644e+29,2.0053502824253644e+29,,stop creates no numerical evidence
+1da109e631_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,81,continue_training,False,False,False,True,True,True,True,0.007996520027518272,0.008948969654738903,[],20 steps run
+1da109e631_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,81,fresh_batch,False,False,False,True,False,True,True,0.008948969654738903,0.010763411410152912,[],
+1da109e631_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,81,reduce_learning_rate,False,False,False,True,False,False,,0.010763411410152912,0.010763411410152912,"[""lr""]",
+1da109e631_random_p0_t0,random,F6,81,absolute_ridge_floor,True,True,False,False,False,False,,0.007996520027518272,0.007996520027518272,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+1da109e631_random_p0_t0,random,F6,81,reduce_learning_rate,False,False,False,True,False,False,,0.007996520027518272,0.007996520027518272,"[""lr""]",
+1da109e631_random_p0_t0,random,F6,81,trust_region,False,False,False,True,False,False,,0.007996520027518272,0.007996520027518272,"[""trust_region""]",
+1da109e631_random_p0_t0,random,F6,81,recheck_current_batch,False,False,False,False,False,False,False,0.007996520027518272,0.007996520027518272,[],identical archived batch re-read; not an independent replicate
+1da109e631_random_p1_t0,random,F6,81,trust_region,False,False,False,True,False,False,,0.007996520027518272,0.007996520027518272,"[""trust_region""]",
+1da109e631_random_p1_t0,random,F6,81,continue_training,False,False,False,True,True,True,True,0.007996520027518272,0.008948969654738903,[],20 steps run
+1da109e631_random_p1_t0,random,F6,81,pinv_solve,False,False,False,True,False,False,,0.008948969654738903,0.008295362815260887,"[""solve""]",
+1da109e631_random_p1_t0,random,F6,81,absolute_ridge_floor,True,True,False,False,False,False,,0.008295362815260887,0.008295362815260887,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+1da109e631_random_p2_t0,random,F6,81,recheck_current_batch,False,False,False,False,False,False,False,0.007996520027518272,0.007996520027518272,[],identical archived batch re-read; not an independent replicate
+1da109e631_random_p2_t0,random,F6,81,inspect_linear_system,False,False,False,False,False,False,False,0.007996520027518272,0.007996520027518272,[],derived diagnostics of the same batch
+1da109e631_random_p2_t0,random,F6,81,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.007996520027518272,0.00788009725511074,[],restored checkpoint of step 58; its training batch re-derived deterministically
+1da109e631_random_p2_t0,random,F6,81,trust_region,False,False,False,True,False,False,,0.00788009725511074,0.00788009725511074,"[""trust_region""]",
+1da109e631_random_p3_t0,random,F6,81,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.007996520027518272,0.00788009725511074,[],restored checkpoint of step 58; its training batch re-derived deterministically
+1da109e631_random_p3_t0,random,F6,81,trust_region,False,False,False,True,False,False,,0.00788009725511074,0.00788009725511074,"[""trust_region""]",
+1da109e631_random_p3_t0,random,F6,81,inspect_linear_system,False,False,False,False,False,False,False,0.00788009725511074,0.00788009725511074,[],derived diagnostics of the same batch
+1da109e631_random_p3_t0,random,F6,81,recheck_current_batch,False,False,False,False,False,False,False,0.00788009725511074,0.00788009725511074,[],identical archived batch re-read; not an independent replicate
+1da109e631_rule_p0_t0,rule,F6,81,stop_success,False,False,False,False,False,False,,0.007996520027518272,0.007996520027518272,,stop creates no numerical evidence
+3bc970f338_random_p0_t0,random,F2,81,absolute_ridge_floor,True,True,False,False,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+3bc970f338_random_p0_t0,random,F2,81,reduce_learning_rate,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""lr""]",
+3bc970f338_random_p0_t0,random,F2,81,trust_region,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""trust_region""]",
+3bc970f338_random_p0_t0,random,F2,81,recheck_current_batch,False,False,False,False,False,False,False,2.0032407459311175e+23,2.0032407459311175e+23,[],identical archived batch re-read; not an independent replicate
+3bc970f338_random_p1_t0,random,F2,81,trust_region,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""trust_region""]",
+3bc970f338_random_p1_t0,random,F2,81,continue_training,False,False,False,True,True,True,True,2.0032407459311175e+23,2.0032407459311175e+23,[],20 steps run
+3bc970f338_random_p1_t0,random,F2,81,pinv_solve,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""solve""]",
+3bc970f338_random_p1_t0,random,F2,81,absolute_ridge_floor,True,True,False,False,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+3bc970f338_random_p2_t0,random,F2,81,recheck_current_batch,False,False,False,False,False,False,False,2.0032407459311175e+23,2.0032407459311175e+23,[],identical archived batch re-read; not an independent replicate
+3bc970f338_random_p2_t0,random,F2,81,inspect_linear_system,False,False,False,False,False,False,False,2.0032407459311175e+23,2.0032407459311175e+23,[],derived diagnostics of the same batch
+3bc970f338_random_p2_t0,random,F2,81,restart_from_valid_checkpoint,False,True,False,False,False,True,False,2.0032407459311175e+23,2.0032407459311175e+23,[],restored checkpoint of step 58; its training batch re-derived deterministically
+3bc970f338_random_p2_t0,random,F2,81,trust_region,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""trust_region""]",
+3bc970f338_random_p3_t0,random,F2,81,restart_from_valid_checkpoint,False,True,False,False,False,True,False,2.0032407459311175e+23,2.0032407459311175e+23,[],restored checkpoint of step 58; its training batch re-derived deterministically
+3bc970f338_random_p3_t0,random,F2,81,trust_region,False,False,False,True,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,"[""trust_region""]",
+3bc970f338_random_p3_t0,random,F2,81,inspect_linear_system,False,False,False,False,False,False,False,2.0032407459311175e+23,2.0032407459311175e+23,[],derived diagnostics of the same batch
+3bc970f338_random_p3_t0,random,F2,81,recheck_current_batch,False,False,False,False,False,False,False,2.0032407459311175e+23,2.0032407459311175e+23,[],identical archived batch re-read; not an independent replicate
+3bc970f338_rule_p0_t0,rule,F2,81,stop_success,False,False,False,False,False,False,,2.0032407459311175e+23,2.0032407459311175e+23,,stop creates no numerical evidence
+577e6e574f_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,81,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+577e6e574f_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,81,fresh_batch,False,False,False,True,False,True,True,0.0,0.0,[],
+577e6e574f_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,81,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.007906255312263966,"[""ridge_mode""]",
+577e6e574f_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,81,continue_training,False,False,False,True,True,True,True,0.007906255312263966,0.021041011437773705,[],20 steps run
+577e6e574f_random_p0_t0,random,F3,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+577e6e574f_random_p0_t0,random,F3,81,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+577e6e574f_random_p0_t0,random,F3,81,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+577e6e574f_random_p0_t0,random,F3,81,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+577e6e574f_random_p1_t0,random,F3,81,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+577e6e574f_random_p1_t0,random,F3,81,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 1
+577e6e574f_random_p1_t0,random,F3,81,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+577e6e574f_random_p1_t0,random,F3,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+577e6e574f_random_p2_t0,random,F3,81,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+577e6e574f_random_p2_t0,random,F3,81,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+577e6e574f_random_p2_t0,random,F3,81,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+577e6e574f_random_p2_t0,random,F3,81,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+577e6e574f_random_p3_t0,random,F3,81,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+577e6e574f_random_p3_t0,random,F3,81,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+577e6e574f_random_p3_t0,random,F3,81,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+577e6e574f_random_p3_t0,random,F3,81,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+577e6e574f_rule_p0_t0,rule,F3,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+593f8d436e_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,81,fresh_batch,False,True,True,False,False,True,True,0.0,0.0,[],
+593f8d436e_random_p0_t0,random,R9,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+593f8d436e_random_p0_t0,random,R9,81,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+593f8d436e_random_p0_t0,random,R9,81,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+593f8d436e_random_p0_t0,random,R9,81,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+593f8d436e_random_p1_t0,random,R9,81,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+593f8d436e_random_p1_t0,random,R9,81,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 16
+593f8d436e_random_p1_t0,random,R9,81,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+593f8d436e_random_p1_t0,random,R9,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+593f8d436e_random_p2_t0,random,R9,81,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+593f8d436e_random_p2_t0,random,R9,81,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+593f8d436e_random_p2_t0,random,R9,81,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.002565393690019846,[],restored checkpoint of step 15; its training batch re-derived deterministically
+593f8d436e_random_p2_t0,random,R9,81,trust_region,False,False,False,True,False,False,,0.002565393690019846,0.002565393690019846,"[""trust_region""]",
+593f8d436e_random_p3_t0,random,R9,81,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.002565393690019846,[],restored checkpoint of step 15; its training batch re-derived deterministically
+593f8d436e_random_p3_t0,random,R9,81,trust_region,False,False,False,True,False,False,,0.002565393690019846,0.002565393690019846,"[""trust_region""]",
+593f8d436e_random_p3_t0,random,R9,81,inspect_linear_system,False,False,False,False,False,False,False,0.002565393690019846,0.002565393690019846,[],derived diagnostics of the same batch
+593f8d436e_random_p3_t0,random,R9,81,recheck_current_batch,False,False,False,False,False,False,False,0.002565393690019846,0.002565393690019846,[],identical archived batch re-read; not an independent replicate
+593f8d436e_rule_p0_t0,rule,R9,81,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+593f8d436e_rule_p0_t0,rule,R9,81,fresh_batch,False,True,True,False,False,True,True,9.999999747378752e-05,9.999999747378752e-05,[],
+593f8d436e_rule_p0_t0,rule,R9,81,fresh_batch,False,False,False,True,False,True,True,9.999999747378752e-05,0.003245481988415122,[],
+8304da9cd2_random_p0_t0,random,F6,101,absolute_ridge_floor,True,True,False,False,False,False,,0.009412754327058792,0.009412754327058792,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+8304da9cd2_random_p0_t0,random,F6,101,reduce_learning_rate,False,False,False,True,False,False,,0.009412754327058792,0.009412754327058792,"[""lr""]",
+8304da9cd2_random_p0_t0,random,F6,101,trust_region,False,False,False,True,False,False,,0.009412754327058792,0.009412754327058792,"[""trust_region""]",
+8304da9cd2_random_p0_t0,random,F6,101,recheck_current_batch,False,False,False,False,False,False,False,0.009412754327058792,0.009412754327058792,[],identical archived batch re-read; not an independent replicate
+8304da9cd2_random_p1_t0,random,F6,101,trust_region,False,False,False,True,False,False,,0.009412754327058792,0.009412754327058792,"[""trust_region""]",
+8304da9cd2_random_p1_t0,random,F6,101,continue_training,False,False,False,True,True,True,True,0.009412754327058792,0.008467495441436768,[],20 steps run
+8304da9cd2_random_p1_t0,random,F6,101,pinv_solve,False,False,False,True,False,False,,0.008467495441436768,0.009787779301404953,"[""solve""]",
+8304da9cd2_random_p1_t0,random,F6,101,absolute_ridge_floor,True,True,False,False,False,False,,0.009787779301404953,0.009787779301404953,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+8304da9cd2_random_p2_t0,random,F6,101,recheck_current_batch,False,False,False,False,False,False,False,0.009412754327058792,0.009412754327058792,[],identical archived batch re-read; not an independent replicate
+8304da9cd2_random_p2_t0,random,F6,101,inspect_linear_system,False,False,False,False,False,False,False,0.009412754327058792,0.009412754327058792,[],derived diagnostics of the same batch
+8304da9cd2_random_p2_t0,random,F6,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.009412754327058792,0.009820627048611641,[],restored checkpoint of step 58; its training batch re-derived deterministically
+8304da9cd2_random_p2_t0,random,F6,101,trust_region,False,False,False,True,False,False,,0.009820627048611641,0.009820627048611641,"[""trust_region""]",
+8304da9cd2_random_p3_t0,random,F6,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.009412754327058792,0.009820627048611641,[],restored checkpoint of step 58; its training batch re-derived deterministically
+8304da9cd2_random_p3_t0,random,F6,101,trust_region,False,False,False,True,False,False,,0.009820627048611641,0.009820627048611641,"[""trust_region""]",
+8304da9cd2_random_p3_t0,random,F6,101,inspect_linear_system,False,False,False,False,False,False,False,0.009820627048611641,0.009820627048611641,[],derived diagnostics of the same batch
+8304da9cd2_random_p3_t0,random,F6,101,recheck_current_batch,False,False,False,False,False,False,False,0.009820627048611641,0.009820627048611641,[],identical archived batch re-read; not an independent replicate
+8304da9cd2_rule_p0_t0,rule,F6,101,stop_success,False,False,False,False,False,False,,0.009412754327058792,0.009412754327058792,,stop creates no numerical evidence
+9573840992_random_p0_t0,random,F3,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+9573840992_random_p0_t0,random,F3,101,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+9573840992_random_p0_t0,random,F3,101,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+9573840992_random_p0_t0,random,F3,101,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+9573840992_random_p1_t0,random,F3,101,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+9573840992_random_p1_t0,random,F3,101,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+9573840992_random_p1_t0,random,F3,101,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+9573840992_random_p1_t0,random,F3,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+9573840992_random_p2_t0,random,F3,101,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+9573840992_random_p2_t0,random,F3,101,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+9573840992_random_p2_t0,random,F3,101,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+9573840992_random_p2_t0,random,F3,101,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+9573840992_random_p3_t0,random,F3,101,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+9573840992_random_p3_t0,random,F3,101,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+9573840992_random_p3_t0,random,F3,101,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+9573840992_random_p3_t0,random,F3,101,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+9573840992_rule_p0_t0,rule,F3,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+a8c885a463_random_p0_t0,random,F2,101,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+a8c885a463_random_p0_t0,random,F2,101,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+a8c885a463_random_p0_t0,random,F2,101,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+a8c885a463_random_p0_t0,random,F2,101,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+a8c885a463_random_p1_t0,random,F2,101,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+a8c885a463_random_p1_t0,random,F2,101,continue_training,False,True,False,False,False,True,True,,,[],1 steps run; failure at step 3
+a8c885a463_random_p1_t0,random,F2,101,pinv_solve,False,False,False,True,False,False,,,,"[""solve""]",
+a8c885a463_random_p1_t0,random,F2,101,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+a8c885a463_random_p2_t0,random,F2,101,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+a8c885a463_random_p2_t0,random,F2,101,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+a8c885a463_random_p2_t0,random,F2,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,5.72630500793457,[],restored checkpoint of step 2; its training batch re-derived deterministically
+a8c885a463_random_p2_t0,random,F2,101,trust_region,False,False,False,True,False,False,,5.72630500793457,5.72630500793457,"[""trust_region""]",
+a8c885a463_random_p3_t0,random,F2,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,5.72630500793457,[],restored checkpoint of step 2; its training batch re-derived deterministically
+a8c885a463_random_p3_t0,random,F2,101,trust_region,False,False,False,True,False,False,,5.72630500793457,5.72630500793457,"[""trust_region""]",
+a8c885a463_random_p3_t0,random,F2,101,inspect_linear_system,False,False,False,False,False,False,False,5.72630500793457,5.72630500793457,[],derived diagnostics of the same batch
+a8c885a463_random_p3_t0,random,F2,101,recheck_current_batch,False,False,False,False,False,False,False,5.72630500793457,5.72630500793457,[],identical archived batch re-read; not an independent replicate
+a8c885a463_rule_p0_t0,rule,F2,101,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+a8c885a463_rule_p0_t0,rule,F2,101,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+a8c885a463_rule_p0_t0,rule,F2,101,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+a8c885a463_rule_p0_t0,rule,F2,101,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+aa07a068f3_random_p0_t0,random,F6,91,absolute_ridge_floor,True,True,False,False,False,False,,0.009632037952542305,0.009632037952542305,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+aa07a068f3_random_p0_t0,random,F6,91,reduce_learning_rate,False,False,False,True,False,False,,0.009632037952542305,0.009632037952542305,"[""lr""]",
+aa07a068f3_random_p0_t0,random,F6,91,trust_region,False,False,False,True,False,False,,0.009632037952542305,0.009632037952542305,"[""trust_region""]",
+aa07a068f3_random_p0_t0,random,F6,91,recheck_current_batch,False,False,False,False,False,False,False,0.009632037952542305,0.009632037952542305,[],identical archived batch re-read; not an independent replicate
+aa07a068f3_random_p1_t0,random,F6,91,trust_region,False,False,False,True,False,False,,0.009632037952542305,0.009632037952542305,"[""trust_region""]",
+aa07a068f3_random_p1_t0,random,F6,91,continue_training,False,False,False,True,True,True,True,0.009632037952542305,0.01082688570022583,[],20 steps run
+aa07a068f3_random_p1_t0,random,F6,91,pinv_solve,False,False,False,True,False,False,,0.01082688570022583,0.01008638460189104,"[""solve""]",
+aa07a068f3_random_p1_t0,random,F6,91,absolute_ridge_floor,True,True,False,False,False,False,,0.01008638460189104,0.01008638460189104,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+aa07a068f3_random_p2_t0,random,F6,91,recheck_current_batch,False,False,False,False,False,False,False,0.009632037952542305,0.009632037952542305,[],identical archived batch re-read; not an independent replicate
+aa07a068f3_random_p2_t0,random,F6,91,inspect_linear_system,False,False,False,False,False,False,False,0.009632037952542305,0.009632037952542305,[],derived diagnostics of the same batch
+aa07a068f3_random_p2_t0,random,F6,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.009632037952542305,0.010472443886101246,[],restored checkpoint of step 58; its training batch re-derived deterministically
+aa07a068f3_random_p2_t0,random,F6,91,trust_region,False,False,False,True,False,False,,0.010472443886101246,0.010472443886101246,"[""trust_region""]",
+aa07a068f3_random_p3_t0,random,F6,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.009632037952542305,0.010472443886101246,[],restored checkpoint of step 58; its training batch re-derived deterministically
+aa07a068f3_random_p3_t0,random,F6,91,trust_region,False,False,False,True,False,False,,0.010472443886101246,0.010472443886101246,"[""trust_region""]",
+aa07a068f3_random_p3_t0,random,F6,91,inspect_linear_system,False,False,False,False,False,False,False,0.010472443886101246,0.010472443886101246,[],derived diagnostics of the same batch
+aa07a068f3_random_p3_t0,random,F6,91,recheck_current_batch,False,False,False,False,False,False,False,0.010472443886101246,0.010472443886101246,[],identical archived batch re-read; not an independent replicate
+aa07a068f3_rule_p0_t0,rule,F6,91,stop_success,False,False,False,False,False,False,,0.009632037952542305,0.009632037952542305,,stop creates no numerical evidence
+b3eca69205_random_p0_t0,random,R9,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+b3eca69205_random_p0_t0,random,R9,101,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+b3eca69205_random_p0_t0,random,R9,101,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+b3eca69205_random_p0_t0,random,R9,101,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+b3eca69205_random_p1_t0,random,R9,101,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+b3eca69205_random_p1_t0,random,R9,101,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 21
+b3eca69205_random_p1_t0,random,R9,101,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+b3eca69205_random_p1_t0,random,R9,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+b3eca69205_random_p2_t0,random,R9,101,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+b3eca69205_random_p2_t0,random,R9,101,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+b3eca69205_random_p2_t0,random,R9,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.0046945009380578995,[],restored checkpoint of step 20; its training batch re-derived deterministically
+b3eca69205_random_p2_t0,random,R9,101,trust_region,False,False,False,True,False,False,,0.0046945009380578995,0.0046945009380578995,"[""trust_region""]",
+b3eca69205_random_p3_t0,random,R9,101,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.0046945009380578995,[],restored checkpoint of step 20; its training batch re-derived deterministically
+b3eca69205_random_p3_t0,random,R9,101,trust_region,False,False,False,True,False,False,,0.0046945009380578995,0.0046945009380578995,"[""trust_region""]",
+b3eca69205_random_p3_t0,random,R9,101,inspect_linear_system,False,False,False,False,False,False,False,0.0046945009380578995,0.0046945009380578995,[],derived diagnostics of the same batch
+b3eca69205_random_p3_t0,random,R9,101,recheck_current_batch,False,False,False,False,False,False,False,0.0046945009380578995,0.0046945009380578995,[],identical archived batch re-read; not an independent replicate
+b3eca69205_rule_p0_t0,rule,R9,101,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+b3eca69205_rule_p0_t0,rule,R9,101,fresh_batch,False,False,False,True,False,True,True,9.999999747378752e-05,0.011779478751122952,[],
+df015b65b1_random_p0_t0,random,R9,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+df015b65b1_random_p0_t0,random,R9,91,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+df015b65b1_random_p0_t0,random,R9,91,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+df015b65b1_random_p0_t0,random,R9,91,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+df015b65b1_random_p1_t0,random,R9,91,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+df015b65b1_random_p1_t0,random,R9,91,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 11
+df015b65b1_random_p1_t0,random,R9,91,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+df015b65b1_random_p1_t0,random,R9,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+df015b65b1_random_p2_t0,random,R9,91,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+df015b65b1_random_p2_t0,random,R9,91,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+df015b65b1_random_p2_t0,random,R9,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.010783175937831402,[],restored checkpoint of step 10; its training batch re-derived deterministically
+df015b65b1_random_p2_t0,random,R9,91,trust_region,False,False,False,True,False,False,,0.010783175937831402,0.010783175937831402,"[""trust_region""]",
+df015b65b1_random_p3_t0,random,R9,91,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.010783175937831402,[],restored checkpoint of step 10; its training batch re-derived deterministically
+df015b65b1_random_p3_t0,random,R9,91,trust_region,False,False,False,True,False,False,,0.010783175937831402,0.010783175937831402,"[""trust_region""]",
+df015b65b1_random_p3_t0,random,R9,91,inspect_linear_system,False,False,False,False,False,False,False,0.010783175937831402,0.010783175937831402,[],derived diagnostics of the same batch
+df015b65b1_random_p3_t0,random,R9,91,recheck_current_batch,False,False,False,False,False,False,False,0.010783175937831402,0.010783175937831402,[],identical archived batch re-read; not an independent replicate
+df015b65b1_rule_p0_t0,rule,R9,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+df015b65b1_rule_p0_t0,rule,R9,91,fresh_batch,False,False,False,True,False,True,True,9.999999747378752e-05,0.004624380264431238,[],
+f621390e41_random_p0_t0,random,F3,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f621390e41_random_p0_t0,random,F3,91,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+f621390e41_random_p0_t0,random,F3,91,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+f621390e41_random_p0_t0,random,F3,91,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+f621390e41_random_p1_t0,random,F3,91,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+f621390e41_random_p1_t0,random,F3,91,continue_training,False,True,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+f621390e41_random_p1_t0,random,F3,91,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+f621390e41_random_p1_t0,random,F3,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f621390e41_random_p2_t0,random,F3,91,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+f621390e41_random_p2_t0,random,F3,91,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+f621390e41_random_p2_t0,random,F3,91,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+f621390e41_random_p2_t0,random,F3,91,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+f621390e41_random_p3_t0,random,F3,91,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+f621390e41_random_p3_t0,random,F3,91,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+f621390e41_random_p3_t0,random,F3,91,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+f621390e41_random_p3_t0,random,F3,91,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+f621390e41_rule_p0_t0,rule,F3,91,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_pair-gate_p0_t0,pair-gate,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_pair-gate_p0_t0,pair-gate,F3,727,fresh_batch,False,False,False,True,False,True,True,0.006653455551713705,0.0056463307701051235,[],
+09db513e3d_pair-gate_p0_t0,pair-gate,F3,727,continue_training,False,False,False,True,True,True,True,0.0056463307701051235,0.021306168287992477,[],20 steps run
+09db513e3d_pair-gate_p0_t0,pair-gate,F3,727,continue_training,False,False,False,True,True,True,True,0.021306168287992477,0.014163386076688766,[],20 steps run
+09db513e3d_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,727,fresh_batch,False,False,False,True,False,True,True,0.006653455551713705,0.0056463307701051235,[],
+09db513e3d_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,727,stop_unresolved,False,False,False,False,False,False,,0.0056463307701051235,0.0056463307701051235,,stop creates no numerical evidence
+09db513e3d_pair-lit-v2_p0_t0,pair-lit-v2,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_pair-lit-v2_p0_t0,pair-lit-v2,F3,727,fresh_batch,False,False,False,True,False,True,True,0.006653455551713705,0.0056463307701051235,[],
+09db513e3d_pair-lit-v2_p0_t0,pair-lit-v2,F3,727,pinv_solve,False,False,False,True,False,False,,0.0056463307701051235,0.0056463307701051235,"[""solve""]",
+09db513e3d_pair-lit-v2_p0_t0,pair-lit-v2,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.0056463307701051235,0.0056463307701051235,[],derived diagnostics of the same batch
+09db513e3d_pair-no-lit_p0_t0,pair-no-lit,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_pair-no-lit_p0_t0,pair-no-lit,F3,727,continue_training,False,False,False,True,True,True,True,0.006653455551713705,0.021306168287992477,[],20 steps run
+09db513e3d_pair-no-lit_p0_t0,pair-no-lit,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.021306168287992477,0.021306168287992477,[],derived diagnostics of the same batch
+09db513e3d_pair-no-lit_p0_t0,pair-no-lit,F3,727,stop_unresolved,False,False,False,False,False,False,,0.021306168287992477,0.021306168287992477,,stop creates no numerical evidence
+09db513e3d_pair_p0_t0,pair,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_pair_p0_t0,pair,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.006653455551713705,0.006653455551713705,[],derived diagnostics of the same batch
+09db513e3d_pair_p0_t0,pair,F3,727,continue_training,False,False,False,True,True,True,True,0.006653455551713705,0.021306168287992477,[],20 steps run
+09db513e3d_pair_p0_t0,pair,F3,727,stop_unresolved,False,False,False,False,False,False,,0.021306168287992477,0.021306168287992477,,stop creates no numerical evidence
+09db513e3d_random_p0_t0,random,F3,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_random_p0_t0,random,F3,727,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+09db513e3d_random_p0_t0,random,F3,727,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+09db513e3d_random_p0_t0,random,F3,727,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+09db513e3d_random_p1_t0,random,F3,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+09db513e3d_random_p1_t0,random,F3,727,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+09db513e3d_random_p1_t0,random,F3,727,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+09db513e3d_random_p1_t0,random,F3,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_random_p2_t0,random,F3,727,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+09db513e3d_random_p2_t0,random,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+09db513e3d_random_p2_t0,random,F3,727,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+09db513e3d_random_p2_t0,random,F3,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+09db513e3d_random_p3_t0,random,F3,727,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+09db513e3d_random_p3_t0,random,F3,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+09db513e3d_random_p3_t0,random,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+09db513e3d_random_p3_t0,random,F3,727,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+09db513e3d_random_p4_t0,random,F3,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.0,[],
+09db513e3d_random_p4_t0,random,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+09db513e3d_random_p4_t0,random,F3,727,revert_step_normalization,True,True,False,False,False,False,,0.0,0.0,[],
+09db513e3d_random_p4_t0,random,F3,727,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+09db513e3d_random_p5_t0,random,F3,727,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+09db513e3d_random_p5_t0,random,F3,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+09db513e3d_random_p5_t0,random,F3,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.0,[],
+09db513e3d_random_p5_t0,random,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.0056463307701051235,"[""ridge_mode""]",
+09db513e3d_random_p6_t0,random,F3,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_random_p6_t0,random,F3,727,restart_from_valid_checkpoint,True,True,False,False,False,False,,9.999999747378752e-05,9.999999747378752e-05,[],no earlier valid checkpoint available
+09db513e3d_random_p6_t0,random,F3,727,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+09db513e3d_random_p6_t0,random,F3,727,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,9.999999747378752e-05,[],20 steps run
+09db513e3d_random_p7_t0,random,F3,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_random_p7_t0,random,F3,727,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+09db513e3d_random_p7_t0,random,F3,727,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,9.999999747378752e-05,[],20 steps run
+09db513e3d_random_p7_t0,random,F3,727,inspect_linear_system,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],derived diagnostics of the same batch
+09db513e3d_rule_p0_t0,rule,F3,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+09db513e3d_single_p0_t0,single,F3,727,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.006653455551713705,"[""ridge_mode""]",
+09db513e3d_single_p0_t0,single,F3,727,continue_training,False,False,False,True,True,True,True,0.006653455551713705,0.021306168287992477,[],20 steps run
+09db513e3d_single_p0_t0,single,F3,727,inspect_linear_system,False,False,False,False,False,False,False,0.021306168287992477,0.021306168287992477,[],derived diagnostics of the same batch
+09db513e3d_single_p0_t0,single,F3,727,fresh_batch,False,False,False,True,False,True,True,0.021306168287992477,0.02243666537106037,[],
+2dbc31f29a_pair-gate_p0_t0,pair-gate,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_pair-gate_p0_t0,pair-gate,R9,613,fresh_batch,False,False,False,True,False,True,True,0.004512144718319178,0.005874987225979567,[],
+2dbc31f29a_pair-gate_p0_t0,pair-gate,R9,613,fresh_batch,False,False,False,True,False,True,True,0.005874987225979567,0.006950938608497381,[],
+2dbc31f29a_pair-gate_p0_t0,pair-gate,R9,613,stop_unresolved,False,False,False,False,False,False,,0.006950938608497381,0.006950938608497381,,stop creates no numerical evidence
+2dbc31f29a_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,613,fresh_batch,False,False,False,True,False,True,True,0.004512144718319178,0.005874987225979567,[],
+2dbc31f29a_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,613,inspect_linear_system,False,False,False,False,False,False,False,0.005874987225979567,0.005874987225979567,[],derived diagnostics of the same batch
+2dbc31f29a_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,613,restore_trace_ridge,True,True,False,False,False,False,,0.005874987225979567,0.005874987225979567,[],
+2dbc31f29a_pair-lit-v2_p0_t0,pair-lit-v2,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_pair-lit-v2_p0_t0,pair-lit-v2,R9,613,fresh_batch,False,False,False,True,False,True,True,0.004512144718319178,0.005874987225979567,[],
+2dbc31f29a_pair-lit-v2_p0_t0,pair-lit-v2,R9,613,fresh_batch,False,False,False,True,False,True,True,0.005874987225979567,0.006950938608497381,[],
+2dbc31f29a_pair-lit-v2_p0_t0,pair-lit-v2,R9,613,fresh_batch,False,False,False,True,False,True,True,0.006950938608497381,0.007480556145310402,[],
+2dbc31f29a_pair-no-lit_p0_t0,pair-no-lit,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_pair-no-lit_p0_t0,pair-no-lit,R9,613,stop_unresolved,False,False,False,False,False,False,,0.004512144718319178,0.004512144718319178,,stop creates no numerical evidence
+2dbc31f29a_pair_p0_t0,pair,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_pair_p0_t0,pair,R9,613,fresh_batch,False,False,False,True,False,True,True,0.004512144718319178,0.005874987225979567,[],
+2dbc31f29a_pair_p0_t0,pair,R9,613,fresh_batch,False,False,False,True,False,True,True,0.005874987225979567,0.006950938608497381,[],
+2dbc31f29a_pair_p0_t0,pair,R9,613,stop_unresolved,False,False,False,False,False,False,,0.006950938608497381,0.006950938608497381,,stop creates no numerical evidence
+2dbc31f29a_random_p0_t0,random,R9,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+2dbc31f29a_random_p0_t0,random,R9,613,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+2dbc31f29a_random_p0_t0,random,R9,613,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+2dbc31f29a_random_p0_t0,random,R9,613,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+2dbc31f29a_random_p1_t0,random,R9,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+2dbc31f29a_random_p1_t0,random,R9,613,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 10
+2dbc31f29a_random_p1_t0,random,R9,613,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+2dbc31f29a_random_p1_t0,random,R9,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+2dbc31f29a_random_p2_t0,random,R9,613,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+2dbc31f29a_random_p2_t0,random,R9,613,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+2dbc31f29a_random_p2_t0,random,R9,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.004612669348716736,[],restored checkpoint of step 9; its training batch re-derived deterministically
+2dbc31f29a_random_p2_t0,random,R9,613,trust_region,False,False,False,True,False,False,,0.004612669348716736,0.004612669348716736,"[""trust_region""]",
+2dbc31f29a_random_p3_t0,random,R9,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.004612669348716736,[],restored checkpoint of step 9; its training batch re-derived deterministically
+2dbc31f29a_random_p3_t0,random,R9,613,trust_region,False,False,False,True,False,False,,0.004612669348716736,0.004612669348716736,"[""trust_region""]",
+2dbc31f29a_random_p3_t0,random,R9,613,inspect_linear_system,False,False,False,False,False,False,False,0.004612669348716736,0.004612669348716736,[],derived diagnostics of the same batch
+2dbc31f29a_random_p3_t0,random,R9,613,recheck_current_batch,False,False,False,False,False,False,False,0.004612669348716736,0.004612669348716736,[],identical archived batch re-read; not an independent replicate
+2dbc31f29a_random_p4_t0,random,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_random_p4_t0,random,R9,613,inspect_linear_system,False,False,False,False,False,False,False,0.004512144718319178,0.004512144718319178,[],derived diagnostics of the same batch
+2dbc31f29a_random_p4_t0,random,R9,613,revert_step_normalization,True,True,False,False,False,False,,0.004512144718319178,0.004512144718319178,[],
+2dbc31f29a_random_p4_t0,random,R9,613,recheck_current_batch,False,False,False,False,False,False,False,0.004512144718319178,0.004512144718319178,[],identical archived batch re-read; not an independent replicate
+2dbc31f29a_random_p5_t0,random,R9,613,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 10
+2dbc31f29a_random_p5_t0,random,R9,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+2dbc31f29a_random_p5_t0,random,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_random_p5_t0,random,R9,613,restore_trace_ridge,True,True,False,False,False,False,,0.004512144718319178,0.004512144718319178,[],
+2dbc31f29a_random_p6_t0,random,R9,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+2dbc31f29a_random_p6_t0,random,R9,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,9.999999747378752e-05,0.004612669348716736,[],restored checkpoint of step 9; its training batch re-derived deterministically
+2dbc31f29a_random_p6_t0,random,R9,613,recheck_current_batch,False,False,False,False,False,False,False,0.004612669348716736,0.004612669348716736,[],identical archived batch re-read; not an independent replicate
+2dbc31f29a_random_p6_t0,random,R9,613,continue_training,False,False,False,True,True,True,True,0.004612669348716736,0.004649534821510315,[],20 steps run
+2dbc31f29a_random_p7_t0,random,R9,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+2dbc31f29a_random_p7_t0,random,R9,613,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+2dbc31f29a_random_p7_t0,random,R9,613,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,0.0038793243002146482,[],20 steps run
+2dbc31f29a_rule_p0_t0,rule,R9,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+2dbc31f29a_rule_p0_t0,rule,R9,613,fresh_batch,False,False,False,True,False,True,True,9.999999747378752e-05,0.004512144718319178,[],
+2dbc31f29a_single_p0_t0,single,R9,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.004512144718319178,[],
+2dbc31f29a_single_p0_t0,single,R9,613,fresh_batch,False,False,False,True,False,True,True,0.004512144718319178,0.005874987225979567,[],
+761c15146f_pair-gate_p0_t0,pair-gate,F2,727,stop_unresolved,False,False,False,False,False,False,,,,,stop creates no numerical evidence
+761c15146f_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F2,727,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+761c15146f_pair-lit-v2_p0_t0,pair-lit-v2,F2,727,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+761c15146f_pair-no-lit_p0_t0,pair-no-lit,F2,727,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+761c15146f_pair-no-lit_p0_t0,pair-no-lit,F2,727,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+761c15146f_pair-no-lit_p0_t0,pair-no-lit,F2,727,stop_unresolved,False,False,False,False,False,False,,,,,stop creates no numerical evidence
+761c15146f_pair_p0_t0,pair,F2,727,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+761c15146f_random_p0_t0,random,F2,727,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+761c15146f_random_p0_t0,random,F2,727,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+761c15146f_random_p0_t0,random,F2,727,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+761c15146f_random_p0_t0,random,F2,727,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+761c15146f_random_p1_t0,random,F2,727,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+761c15146f_random_p1_t0,random,F2,727,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 3
+761c15146f_random_p1_t0,random,F2,727,pinv_solve,False,False,False,True,False,False,,,,"[""solve""]",
+761c15146f_random_p1_t0,random,F2,727,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+761c15146f_random_p2_t0,random,F2,727,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+761c15146f_random_p2_t0,random,F2,727,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+761c15146f_random_p2_t0,random,F2,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,23.711620330810547,[],restored checkpoint of step 2; its training batch re-derived deterministically
+761c15146f_random_p2_t0,random,F2,727,trust_region,False,False,False,True,False,False,,23.711620330810547,23.711620330810547,"[""trust_region""]",
+761c15146f_random_p3_t0,random,F2,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,23.711620330810547,[],restored checkpoint of step 2; its training batch re-derived deterministically
+761c15146f_random_p3_t0,random,F2,727,trust_region,False,False,False,True,False,False,,23.711620330810547,23.711620330810547,"[""trust_region""]",
+761c15146f_random_p3_t0,random,F2,727,inspect_linear_system,False,False,False,False,False,False,False,23.711620330810547,23.711620330810547,[],derived diagnostics of the same batch
+761c15146f_random_p3_t0,random,F2,727,recheck_current_batch,False,False,False,False,False,False,False,23.711620330810547,23.711620330810547,[],identical archived batch re-read; not an independent replicate
+761c15146f_random_p4_t0,random,F2,727,fresh_batch,False,False,False,True,False,True,True,,,[],
+761c15146f_random_p4_t0,random,F2,727,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+761c15146f_random_p4_t0,random,F2,727,revert_step_normalization,True,True,False,False,False,False,,,,[],
+761c15146f_random_p4_t0,random,F2,727,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+761c15146f_random_p5_t0,random,F2,727,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 3
+761c15146f_random_p5_t0,random,F2,727,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+761c15146f_random_p5_t0,random,F2,727,fresh_batch,False,False,False,True,False,True,True,,,[],
+761c15146f_random_p5_t0,random,F2,727,restore_trace_ridge,True,True,False,False,False,False,,,,[],
+761c15146f_random_p6_t0,random,F2,727,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+761c15146f_random_p6_t0,random,F2,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,23.711620330810547,[],restored checkpoint of step 2; its training batch re-derived deterministically
+761c15146f_random_p6_t0,random,F2,727,recheck_current_batch,False,False,False,False,False,False,False,23.711620330810547,23.711620330810547,[],identical archived batch re-read; not an independent replicate
+761c15146f_random_p6_t0,random,F2,727,continue_training,False,False,False,True,True,True,True,23.711620330810547,,[],2 steps run; failure at step 3
+761c15146f_random_p7_t0,random,F2,727,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+761c15146f_random_p7_t0,random,F2,727,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+761c15146f_random_p7_t0,random,F2,727,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 3
+761c15146f_random_p7_t0,random,F2,727,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+761c15146f_rule_p0_t0,rule,F2,727,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+761c15146f_rule_p0_t0,rule,F2,727,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+761c15146f_rule_p0_t0,rule,F2,727,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+761c15146f_rule_p0_t0,rule,F2,727,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+761c15146f_single_p0_t0,single,F2,727,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+7e70ff20bd_pair-gate_p0_t0,pair-gate,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_pair-gate_p0_t0,pair-gate,F3,613,fresh_batch,False,False,False,True,False,True,True,0.003387174801900983,0.0033489386551082134,[],
+7e70ff20bd_pair-gate_p0_t0,pair-gate,F3,613,continue_training,False,False,False,True,True,True,True,0.0033489386551082134,0.020686622709035873,[],20 steps run
+7e70ff20bd_pair-gate_p0_t0,pair-gate,F3,613,fresh_batch,False,False,False,True,False,True,True,0.020686622709035873,0.023410754278302193,[],
+7e70ff20bd_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,613,continue_training,False,False,False,True,True,True,True,0.003387174801900983,0.020686622709035873,[],20 steps run
+7e70ff20bd_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,613,continue_training,False,False,False,True,True,True,True,0.020686622709035873,0.0290963314473629,[],20 steps run
+7e70ff20bd_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F3,613,continue_training,False,False,False,True,True,True,True,0.0290963314473629,0.024486800655722618,[],20 steps run
+7e70ff20bd_pair-lit-v2_p0_t0,pair-lit-v2,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_pair-lit-v2_p0_t0,pair-lit-v2,F3,613,continue_training,False,False,False,True,True,True,True,0.003387174801900983,0.020686622709035873,[],20 steps run
+7e70ff20bd_pair-lit-v2_p0_t0,pair-lit-v2,F3,613,fresh_batch,False,False,False,True,False,True,True,0.020686622709035873,0.024583790451288223,[],
+7e70ff20bd_pair-lit-v2_p0_t0,pair-lit-v2,F3,613,stop_unresolved,False,False,False,False,False,False,,0.024583790451288223,0.024583790451288223,,stop creates no numerical evidence
+7e70ff20bd_pair-no-lit_p0_t0,pair-no-lit,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_pair-no-lit_p0_t0,pair-no-lit,F3,613,fresh_batch,False,False,False,True,False,True,True,0.003387174801900983,0.0033489386551082134,[],
+7e70ff20bd_pair-no-lit_p0_t0,pair-no-lit,F3,613,inspect_linear_system,False,False,False,False,False,False,False,0.0033489386551082134,0.0033489386551082134,[],derived diagnostics of the same batch
+7e70ff20bd_pair-no-lit_p0_t0,pair-no-lit,F3,613,continue_training,False,False,False,True,True,True,True,0.0033489386551082134,0.020686622709035873,[],20 steps run
+7e70ff20bd_pair_p0_t0,pair,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_pair_p0_t0,pair,F3,613,absolute_ridge_floor,True,True,False,False,False,False,,0.003387174801900983,0.003387174801900983,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+7e70ff20bd_random_p0_t0,random,F3,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+7e70ff20bd_random_p0_t0,random,F3,613,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+7e70ff20bd_random_p0_t0,random,F3,613,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+7e70ff20bd_random_p0_t0,random,F3,613,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+7e70ff20bd_random_p1_t0,random,F3,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+7e70ff20bd_random_p1_t0,random,F3,613,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+7e70ff20bd_random_p1_t0,random,F3,613,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+7e70ff20bd_random_p1_t0,random,F3,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+7e70ff20bd_random_p2_t0,random,F3,613,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+7e70ff20bd_random_p2_t0,random,F3,613,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+7e70ff20bd_random_p2_t0,random,F3,613,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+7e70ff20bd_random_p2_t0,random,F3,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+7e70ff20bd_random_p3_t0,random,F3,613,restart_from_valid_checkpoint,True,True,False,False,False,False,,0.0,0.0,[],no earlier valid checkpoint available
+7e70ff20bd_random_p3_t0,random,F3,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+7e70ff20bd_random_p3_t0,random,F3,613,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+7e70ff20bd_random_p3_t0,random,F3,613,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+7e70ff20bd_random_p4_t0,random,F3,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.0,[],
+7e70ff20bd_random_p4_t0,random,F3,613,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+7e70ff20bd_random_p4_t0,random,F3,613,revert_step_normalization,True,True,False,False,False,False,,0.0,0.0,[],
+7e70ff20bd_random_p4_t0,random,F3,613,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+7e70ff20bd_random_p5_t0,random,F3,613,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 0
+7e70ff20bd_random_p5_t0,random,F3,613,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+7e70ff20bd_random_p5_t0,random,F3,613,fresh_batch,False,False,False,True,False,True,True,0.0,0.0,[],
+7e70ff20bd_random_p5_t0,random,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.0033489386551082134,"[""ridge_mode""]",
+7e70ff20bd_random_p6_t0,random,F3,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+7e70ff20bd_random_p6_t0,random,F3,613,restart_from_valid_checkpoint,True,True,False,False,False,False,,9.999999747378752e-05,9.999999747378752e-05,[],no earlier valid checkpoint available
+7e70ff20bd_random_p6_t0,random,F3,613,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+7e70ff20bd_random_p6_t0,random,F3,613,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,9.999999747378752e-05,[],20 steps run
+7e70ff20bd_random_p7_t0,random,F3,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+7e70ff20bd_random_p7_t0,random,F3,613,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+7e70ff20bd_random_p7_t0,random,F3,613,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,9.999999747378752e-05,[],20 steps run
+7e70ff20bd_random_p7_t0,random,F3,613,inspect_linear_system,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],derived diagnostics of the same batch
+7e70ff20bd_rule_p0_t0,rule,F3,613,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+7e70ff20bd_single_p0_t0,single,F3,613,restore_trace_ridge,False,False,False,True,False,False,,0.0,0.003387174801900983,"[""ridge_mode""]",
+7e70ff20bd_single_p0_t0,single,F3,613,continue_training,False,False,False,True,True,True,True,0.003387174801900983,0.020686622709035873,[],20 steps run
+7e70ff20bd_single_p0_t0,single,F3,613,fresh_batch,False,False,False,True,False,True,True,0.020686622709035873,0.024583790451288223,[],
+7e70ff20bd_single_p0_t0,single,F3,613,fresh_batch,False,False,False,True,False,True,True,0.024583790451288223,0.023410754278302193,[],
+c76abfc525_pair-gate_p0_t0,pair-gate,F6,727,fresh_batch,False,False,False,True,False,True,True,0.00939507968723774,0.010338380932807922,[],
+c76abfc525_pair-gate_p0_t0,pair-gate,F6,727,continue_training,False,False,False,True,True,True,True,0.010338380932807922,0.010441149584949017,[],20 steps run
+c76abfc525_pair-gate_p0_t0,pair-gate,F6,727,stop_unresolved,False,False,False,False,False,False,,0.010441149584949017,0.010441149584949017,,stop creates no numerical evidence
+c76abfc525_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,727,fresh_batch,False,False,False,True,False,True,True,0.00939507968723774,0.010338380932807922,[],
+c76abfc525_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,727,continue_training,False,False,False,True,True,True,True,0.010338380932807922,0.010441149584949017,[],20 steps run
+c76abfc525_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,727,stop_unresolved,False,False,False,False,False,False,,0.010441149584949017,0.010441149584949017,,stop creates no numerical evidence
+c76abfc525_pair-lit-v2_p0_t0,pair-lit-v2,F6,727,fresh_batch,False,False,False,True,False,True,True,0.00939507968723774,0.010338380932807922,[],
+c76abfc525_pair-lit-v2_p0_t0,pair-lit-v2,F6,727,continue_training,False,False,False,True,True,True,True,0.010338380932807922,0.010441149584949017,[],20 steps run
+c76abfc525_pair-lit-v2_p0_t0,pair-lit-v2,F6,727,fresh_batch,False,False,False,True,False,True,True,0.010441149584949017,0.013701371848583221,[],
+c76abfc525_pair-lit-v2_p0_t0,pair-lit-v2,F6,727,stop_unresolved,False,False,False,False,False,False,,0.013701371848583221,0.013701371848583221,,stop creates no numerical evidence
+c76abfc525_pair-no-lit_p0_t0,pair-no-lit,F6,727,stop_unresolved,False,False,False,False,False,False,,0.00939507968723774,0.00939507968723774,,stop creates no numerical evidence
+c76abfc525_pair_p0_t0,pair,F6,727,continue_training,False,False,False,True,True,True,True,0.00939507968723774,0.010441149584949017,[],20 steps run
+c76abfc525_random_p0_t0,random,F6,727,absolute_ridge_floor,True,True,False,False,False,False,,0.00939507968723774,0.00939507968723774,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+c76abfc525_random_p0_t0,random,F6,727,reduce_learning_rate,False,False,False,True,False,False,,0.00939507968723774,0.00939507968723774,"[""lr""]",
+c76abfc525_random_p0_t0,random,F6,727,trust_region,False,False,False,True,False,False,,0.00939507968723774,0.00939507968723774,"[""trust_region""]",
+c76abfc525_random_p0_t0,random,F6,727,recheck_current_batch,False,False,False,False,False,False,False,0.00939507968723774,0.00939507968723774,[],identical archived batch re-read; not an independent replicate
+c76abfc525_random_p1_t0,random,F6,727,trust_region,False,False,False,True,False,False,,0.00939507968723774,0.00939507968723774,"[""trust_region""]",
+c76abfc525_random_p1_t0,random,F6,727,continue_training,False,False,False,True,True,True,True,0.00939507968723774,0.010441149584949017,[],20 steps run
+c76abfc525_random_p1_t0,random,F6,727,pinv_solve,False,False,False,True,False,False,,0.010441149584949017,0.009833903051912785,"[""solve""]",
+c76abfc525_random_p1_t0,random,F6,727,absolute_ridge_floor,True,True,False,False,False,False,,0.009833903051912785,0.009833903051912785,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+c76abfc525_random_p2_t0,random,F6,727,recheck_current_batch,False,False,False,False,False,False,False,0.00939507968723774,0.00939507968723774,[],identical archived batch re-read; not an independent replicate
+c76abfc525_random_p2_t0,random,F6,727,inspect_linear_system,False,False,False,False,False,False,False,0.00939507968723774,0.00939507968723774,[],derived diagnostics of the same batch
+c76abfc525_random_p2_t0,random,F6,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.00939507968723774,0.011558067984879017,[],restored checkpoint of step 58; its training batch re-derived deterministically
+c76abfc525_random_p2_t0,random,F6,727,trust_region,False,False,False,True,False,False,,0.011558067984879017,0.011558067984879017,"[""trust_region""]",
+c76abfc525_random_p3_t0,random,F6,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.00939507968723774,0.011558067984879017,[],restored checkpoint of step 58; its training batch re-derived deterministically
+c76abfc525_random_p3_t0,random,F6,727,trust_region,False,False,False,True,False,False,,0.011558067984879017,0.011558067984879017,"[""trust_region""]",
+c76abfc525_random_p3_t0,random,F6,727,inspect_linear_system,False,False,False,False,False,False,False,0.011558067984879017,0.011558067984879017,[],derived diagnostics of the same batch
+c76abfc525_random_p3_t0,random,F6,727,recheck_current_batch,False,False,False,False,False,False,False,0.011558067984879017,0.011558067984879017,[],identical archived batch re-read; not an independent replicate
+c76abfc525_random_p4_t0,random,F6,727,fresh_batch,False,False,False,True,False,True,True,0.00939507968723774,0.010338380932807922,[],
+c76abfc525_random_p4_t0,random,F6,727,inspect_linear_system,False,False,False,False,False,False,False,0.010338380932807922,0.010338380932807922,[],derived diagnostics of the same batch
+c76abfc525_random_p4_t0,random,F6,727,revert_step_normalization,False,False,False,True,False,False,,0.010338380932807922,0.010338380932807922,"[""energy_sd_floor""]",
+c76abfc525_random_p4_t0,random,F6,727,recheck_current_batch,False,False,False,False,False,False,False,0.010338380932807922,0.010338380932807922,[],identical archived batch re-read; not an independent replicate
+c76abfc525_random_p5_t0,random,F6,727,continue_training,False,False,False,True,True,True,True,0.00939507968723774,0.010441149584949017,[],20 steps run
+c76abfc525_random_p5_t0,random,F6,727,trust_region,False,False,False,True,False,False,,0.010441149584949017,0.009833903051912785,"[""trust_region""]",
+c76abfc525_random_p5_t0,random,F6,727,fresh_batch,False,False,False,True,False,True,True,0.009833903051912785,0.010074133984744549,[],
+c76abfc525_random_p5_t0,random,F6,727,restore_trace_ridge,True,True,False,False,False,False,,0.010074133984744549,0.010074133984744549,[],
+c76abfc525_random_p6_t0,random,F6,727,absolute_ridge_floor,True,True,False,False,False,False,,0.00939507968723774,0.00939507968723774,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+c76abfc525_random_p6_t0,random,F6,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.00939507968723774,0.011558067984879017,[],restored checkpoint of step 58; its training batch re-derived deterministically
+c76abfc525_random_p6_t0,random,F6,727,recheck_current_batch,False,False,False,False,False,False,False,0.011558067984879017,0.011558067984879017,[],identical archived batch re-read; not an independent replicate
+c76abfc525_random_p6_t0,random,F6,727,continue_training,False,False,False,True,True,True,True,0.011558067984879017,0.009989408776164055,[],20 steps run
+c76abfc525_random_p7_t0,random,F6,727,absolute_ridge_floor,True,True,False,False,False,False,,0.00939507968723774,0.00939507968723774,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+c76abfc525_random_p7_t0,random,F6,727,reduce_learning_rate,False,False,False,True,False,False,,0.00939507968723774,0.00939507968723774,"[""lr""]",
+c76abfc525_random_p7_t0,random,F6,727,continue_training,False,False,False,True,True,True,True,0.00939507968723774,0.010321740992367268,[],20 steps run
+c76abfc525_random_p7_t0,random,F6,727,inspect_linear_system,False,False,False,False,False,False,False,0.010321740992367268,0.010321740992367268,[],derived diagnostics of the same batch
+c76abfc525_rule_p0_t0,rule,F6,727,stop_success,False,False,False,False,False,False,,0.00939507968723774,0.00939507968723774,,stop creates no numerical evidence
+c76abfc525_single_p0_t0,single,F6,727,fresh_batch,False,False,False,True,False,True,True,0.00939507968723774,0.010338380932807922,[],
+c76abfc525_single_p0_t0,single,F6,727,continue_training,False,False,False,True,True,True,True,0.010338380932807922,0.010441149584949017,[],20 steps run
+ca53f12323_pair-gate_p0_t0,pair-gate,F2,613,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+ca53f12323_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F2,613,fresh_batch,False,False,False,True,False,True,True,,,[],
+ca53f12323_pair-lit-v2_p0_t0,pair-lit-v2,F2,613,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+ca53f12323_pair-lit-v2_p0_t0,pair-lit-v2,F2,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,17.904958724975586,[],restored checkpoint of step 3; its training batch re-derived deterministically
+ca53f12323_pair-lit-v2_p0_t0,pair-lit-v2,F2,613,trust_region,False,False,False,True,False,False,,17.904958724975586,17.904958724975586,"[""trust_region""]",
+ca53f12323_pair-no-lit_p0_t0,pair-no-lit,F2,613,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+ca53f12323_pair_p0_t0,pair,F2,613,fresh_batch,False,False,False,True,False,True,True,,,[],
+ca53f12323_random_p0_t0,random,F2,613,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+ca53f12323_random_p0_t0,random,F2,613,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+ca53f12323_random_p0_t0,random,F2,613,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+ca53f12323_random_p0_t0,random,F2,613,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+ca53f12323_random_p1_t0,random,F2,613,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+ca53f12323_random_p1_t0,random,F2,613,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 4
+ca53f12323_random_p1_t0,random,F2,613,pinv_solve,False,False,False,True,False,False,,,,"[""solve""]",
+ca53f12323_random_p1_t0,random,F2,613,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+ca53f12323_random_p2_t0,random,F2,613,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+ca53f12323_random_p2_t0,random,F2,613,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+ca53f12323_random_p2_t0,random,F2,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,17.904958724975586,[],restored checkpoint of step 3; its training batch re-derived deterministically
+ca53f12323_random_p2_t0,random,F2,613,trust_region,False,False,False,True,False,False,,17.904958724975586,17.904958724975586,"[""trust_region""]",
+ca53f12323_random_p3_t0,random,F2,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,17.904958724975586,[],restored checkpoint of step 3; its training batch re-derived deterministically
+ca53f12323_random_p3_t0,random,F2,613,trust_region,False,False,False,True,False,False,,17.904958724975586,17.904958724975586,"[""trust_region""]",
+ca53f12323_random_p3_t0,random,F2,613,inspect_linear_system,False,False,False,False,False,False,False,17.904958724975586,17.904958724975586,[],derived diagnostics of the same batch
+ca53f12323_random_p3_t0,random,F2,613,recheck_current_batch,False,False,False,False,False,False,False,17.904958724975586,17.904958724975586,[],identical archived batch re-read; not an independent replicate
+ca53f12323_random_p4_t0,random,F2,613,fresh_batch,False,False,False,True,False,True,True,,,[],
+ca53f12323_random_p4_t0,random,F2,613,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+ca53f12323_random_p4_t0,random,F2,613,revert_step_normalization,True,True,False,False,False,False,,,,[],
+ca53f12323_random_p4_t0,random,F2,613,recheck_current_batch,False,False,False,False,False,False,False,,,[],identical archived batch re-read; not an independent replicate
+ca53f12323_random_p5_t0,random,F2,613,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 4
+ca53f12323_random_p5_t0,random,F2,613,trust_region,False,False,False,True,False,False,,,,"[""trust_region""]",
+ca53f12323_random_p5_t0,random,F2,613,fresh_batch,False,False,False,True,False,True,True,,,[],
+ca53f12323_random_p5_t0,random,F2,613,restore_trace_ridge,True,True,False,False,False,False,,,,[],
+ca53f12323_random_p6_t0,random,F2,613,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+ca53f12323_random_p6_t0,random,F2,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,,17.904958724975586,[],restored checkpoint of step 3; its training batch re-derived deterministically
+ca53f12323_random_p6_t0,random,F2,613,recheck_current_batch,False,False,False,False,False,False,False,17.904958724975586,17.904958724975586,[],identical archived batch re-read; not an independent replicate
+ca53f12323_random_p6_t0,random,F2,613,continue_training,False,False,False,True,True,True,True,17.904958724975586,,[],2 steps run; failure at step 4
+ca53f12323_random_p7_t0,random,F2,613,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+ca53f12323_random_p7_t0,random,F2,613,reduce_learning_rate,False,False,False,True,False,False,,,,"[""lr""]",
+ca53f12323_random_p7_t0,random,F2,613,continue_training,False,False,False,False,False,True,True,,,[],1 steps run; failure at step 4
+ca53f12323_random_p7_t0,random,F2,613,inspect_linear_system,False,False,False,False,False,False,False,,,[],derived diagnostics of the same batch
+ca53f12323_rule_p0_t0,rule,F2,613,absolute_ridge_floor,False,False,False,True,False,False,,,,"[""absolute_ridge_floor""]",
+ca53f12323_rule_p0_t0,rule,F2,613,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+ca53f12323_rule_p0_t0,rule,F2,613,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+ca53f12323_rule_p0_t0,rule,F2,613,absolute_ridge_floor,True,True,False,False,False,False,,,,[],
+ca53f12323_single_p0_t0,single,F2,613,stop_unresolved,False,False,False,False,False,False,,,,,stop creates no numerical evidence
+f1d83ad60b_pair-gate_p0_t0,pair-gate,R9,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+f1d83ad60b_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,727,fresh_batch,False,False,False,True,False,True,True,0.007944024167954922,0.004764209967106581,[],
+f1d83ad60b_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,727,fresh_batch,False,False,False,True,False,True,True,0.004764209967106581,0.0045646489597857,[],
+f1d83ad60b_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,R9,727,stop_unresolved,False,False,False,False,False,False,,0.0045646489597857,0.0045646489597857,,stop creates no numerical evidence
+f1d83ad60b_pair-lit-v2_p0_t0,pair-lit-v2,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_pair-lit-v2_p0_t0,pair-lit-v2,R9,727,fresh_batch,False,False,False,True,False,True,True,0.007944024167954922,0.004764209967106581,[],
+f1d83ad60b_pair-lit-v2_p0_t0,pair-lit-v2,R9,727,fresh_batch,False,False,False,True,False,True,True,0.004764209967106581,0.0045646489597857,[],
+f1d83ad60b_pair-lit-v2_p0_t0,pair-lit-v2,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0045646489597857,0.010157576762139797,[],
+f1d83ad60b_pair-no-lit_p0_t0,pair-no-lit,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_pair-no-lit_p0_t0,pair-no-lit,R9,727,fresh_batch,False,False,False,True,False,True,True,0.007944024167954922,0.004764209967106581,[],
+f1d83ad60b_pair-no-lit_p0_t0,pair-no-lit,R9,727,fresh_batch,False,False,False,True,False,True,True,0.004764209967106581,0.0045646489597857,[],
+f1d83ad60b_pair-no-lit_p0_t0,pair-no-lit,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0045646489597857,0.010157576762139797,[],
+f1d83ad60b_pair_p0_t0,pair,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_pair_p0_t0,pair,R9,727,continue_training,False,False,False,True,False,True,True,0.007944024167954922,0.0,[],1 steps run; failure at step 22
+f1d83ad60b_random_p0_t0,random,R9,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f1d83ad60b_random_p0_t0,random,R9,727,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+f1d83ad60b_random_p0_t0,random,R9,727,trust_region,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""trust_region""]",
+f1d83ad60b_random_p0_t0,random,R9,727,recheck_current_batch,False,False,False,False,False,False,False,9.999999747378752e-05,9.999999747378752e-05,[],identical archived batch re-read; not an independent replicate
+f1d83ad60b_random_p1_t0,random,R9,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+f1d83ad60b_random_p1_t0,random,R9,727,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 22
+f1d83ad60b_random_p1_t0,random,R9,727,pinv_solve,False,False,False,True,False,False,,0.0,0.0,"[""solve""]",
+f1d83ad60b_random_p1_t0,random,R9,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f1d83ad60b_random_p2_t0,random,R9,727,recheck_current_batch,False,False,False,False,False,False,False,0.0,0.0,[],identical archived batch re-read; not an independent replicate
+f1d83ad60b_random_p2_t0,random,R9,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+f1d83ad60b_random_p2_t0,random,R9,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.022437293082475662,[],restored checkpoint of step 21; its training batch re-derived deterministically
+f1d83ad60b_random_p2_t0,random,R9,727,trust_region,False,False,False,True,False,False,,0.022437293082475662,0.022437293082475662,"[""trust_region""]",
+f1d83ad60b_random_p3_t0,random,R9,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.0,0.022437293082475662,[],restored checkpoint of step 21; its training batch re-derived deterministically
+f1d83ad60b_random_p3_t0,random,R9,727,trust_region,False,False,False,True,False,False,,0.022437293082475662,0.022437293082475662,"[""trust_region""]",
+f1d83ad60b_random_p3_t0,random,R9,727,inspect_linear_system,False,False,False,False,False,False,False,0.022437293082475662,0.022437293082475662,[],derived diagnostics of the same batch
+f1d83ad60b_random_p3_t0,random,R9,727,recheck_current_batch,False,False,False,False,False,False,False,0.022437293082475662,0.022437293082475662,[],identical archived batch re-read; not an independent replicate
+f1d83ad60b_random_p4_t0,random,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_random_p4_t0,random,R9,727,inspect_linear_system,False,False,False,False,False,False,False,0.007944024167954922,0.007944024167954922,[],derived diagnostics of the same batch
+f1d83ad60b_random_p4_t0,random,R9,727,revert_step_normalization,True,True,False,False,False,False,,0.007944024167954922,0.007944024167954922,[],
+f1d83ad60b_random_p4_t0,random,R9,727,recheck_current_batch,False,False,False,False,False,False,False,0.007944024167954922,0.007944024167954922,[],identical archived batch re-read; not an independent replicate
+f1d83ad60b_random_p5_t0,random,R9,727,continue_training,False,False,False,False,False,True,True,0.0,0.0,[],1 steps run; failure at step 22
+f1d83ad60b_random_p5_t0,random,R9,727,trust_region,False,False,False,True,False,False,,0.0,0.0,"[""trust_region""]",
+f1d83ad60b_random_p5_t0,random,R9,727,fresh_batch,False,False,False,True,False,True,True,0.0,0.007944024167954922,[],
+f1d83ad60b_random_p5_t0,random,R9,727,restore_trace_ridge,True,True,False,False,False,False,,0.007944024167954922,0.007944024167954922,[],
+f1d83ad60b_random_p6_t0,random,R9,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f1d83ad60b_random_p6_t0,random,R9,727,restart_from_valid_checkpoint,False,False,False,True,True,True,False,9.999999747378752e-05,0.022437293082475662,[],restored checkpoint of step 21; its training batch re-derived deterministically
+f1d83ad60b_random_p6_t0,random,R9,727,recheck_current_batch,False,False,False,False,False,False,False,0.022437293082475662,0.022437293082475662,[],identical archived batch re-read; not an independent replicate
+f1d83ad60b_random_p6_t0,random,R9,727,continue_training,False,False,False,True,True,True,True,0.022437293082475662,9.999999747378752e-05,[],20 steps run
+f1d83ad60b_random_p7_t0,random,R9,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f1d83ad60b_random_p7_t0,random,R9,727,reduce_learning_rate,False,False,False,True,False,False,,9.999999747378752e-05,9.999999747378752e-05,"[""lr""]",
+f1d83ad60b_random_p7_t0,random,R9,727,continue_training,False,False,False,True,True,True,True,9.999999747378752e-05,9.999999747378752e-05,[],20 steps run
+f1d83ad60b_rule_p0_t0,rule,R9,727,absolute_ridge_floor,False,False,False,True,False,False,,0.0,9.999999747378752e-05,"[""absolute_ridge_floor""]",
+f1d83ad60b_rule_p0_t0,rule,R9,727,fresh_batch,False,False,False,True,False,True,True,9.999999747378752e-05,0.007944024167954922,[],
+f1d83ad60b_single_p0_t0,single,R9,727,inspect_linear_system,False,False,False,False,False,False,False,0.0,0.0,[],derived diagnostics of the same batch
+fb7c7b4a81_pair-gate_p0_t0,pair-gate,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,613,trust_region,False,False,False,True,False,False,,0.008173535577952862,0.008173535577952862,"[""trust_region""]",
+fb7c7b4a81_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,613,continue_training,False,False,False,True,True,True,True,0.008173535577952862,0.00764503562822938,[],20 steps run
+fb7c7b4a81_pair-lit-v2-gate_p0_t0,pair-lit-v2-gate,F6,613,stop_unresolved,False,False,False,False,False,False,,0.00764503562822938,0.00764503562822938,,stop creates no numerical evidence
+fb7c7b4a81_pair-lit-v2_p0_t0,pair-lit-v2,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_pair-lit-v2_p0_t0,pair-lit-v2,F6,613,continue_training,False,False,False,True,True,True,True,0.008173535577952862,0.00764503562822938,[],20 steps run
+fb7c7b4a81_pair-lit-v2_p0_t0,pair-lit-v2,F6,613,fresh_batch,False,False,False,True,False,True,True,0.00764503562822938,0.008738266304135323,[],
+fb7c7b4a81_pair-lit-v2_p0_t0,pair-lit-v2,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008738266304135323,0.008772261440753937,[],
+fb7c7b4a81_pair-no-lit_p0_t0,pair-no-lit,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_pair-no-lit_p0_t0,pair-no-lit,F6,613,continue_training,False,False,False,True,True,True,True,0.008173535577952862,0.00764503562822938,[],20 steps run
+fb7c7b4a81_pair-no-lit_p0_t0,pair-no-lit,F6,613,stop_unresolved,False,False,False,False,False,False,,0.00764503562822938,0.00764503562822938,,stop creates no numerical evidence
+fb7c7b4a81_pair_p0_t0,pair,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_pair_p0_t0,pair,F6,613,stop_unresolved,False,False,False,False,False,False,,0.008173535577952862,0.008173535577952862,,stop creates no numerical evidence
+fb7c7b4a81_random_p0_t0,random,F6,613,absolute_ridge_floor,True,True,False,False,False,False,,0.008045287802815437,0.008045287802815437,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+fb7c7b4a81_random_p0_t0,random,F6,613,reduce_learning_rate,False,False,False,True,False,False,,0.008045287802815437,0.008045287802815437,"[""lr""]",
+fb7c7b4a81_random_p0_t0,random,F6,613,trust_region,False,False,False,True,False,False,,0.008045287802815437,0.008045287802815437,"[""trust_region""]",
+fb7c7b4a81_random_p0_t0,random,F6,613,recheck_current_batch,False,False,False,False,False,False,False,0.008045287802815437,0.008045287802815437,[],identical archived batch re-read; not an independent replicate
+fb7c7b4a81_random_p1_t0,random,F6,613,trust_region,False,False,False,True,False,False,,0.008045287802815437,0.008045287802815437,"[""trust_region""]",
+fb7c7b4a81_random_p1_t0,random,F6,613,continue_training,False,False,False,True,True,True,True,0.008045287802815437,0.00764503562822938,[],20 steps run
+fb7c7b4a81_random_p1_t0,random,F6,613,pinv_solve,False,False,False,True,False,False,,0.00764503562822938,0.008524006232619286,"[""solve""]",
+fb7c7b4a81_random_p1_t0,random,F6,613,absolute_ridge_floor,True,True,False,False,False,False,,0.008524006232619286,0.008524006232619286,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+fb7c7b4a81_random_p2_t0,random,F6,613,recheck_current_batch,False,False,False,False,False,False,False,0.008045287802815437,0.008045287802815437,[],identical archived batch re-read; not an independent replicate
+fb7c7b4a81_random_p2_t0,random,F6,613,inspect_linear_system,False,False,False,False,False,False,False,0.008045287802815437,0.008045287802815437,[],derived diagnostics of the same batch
+fb7c7b4a81_random_p2_t0,random,F6,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.008045287802815437,0.008306819945573807,[],restored checkpoint of step 58; its training batch re-derived deterministically
+fb7c7b4a81_random_p2_t0,random,F6,613,trust_region,False,False,False,True,False,False,,0.008306819945573807,0.008306819945573807,"[""trust_region""]",
+fb7c7b4a81_random_p3_t0,random,F6,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.008045287802815437,0.008306819945573807,[],restored checkpoint of step 58; its training batch re-derived deterministically
+fb7c7b4a81_random_p3_t0,random,F6,613,trust_region,False,False,False,True,False,False,,0.008306819945573807,0.008306819945573807,"[""trust_region""]",
+fb7c7b4a81_random_p3_t0,random,F6,613,inspect_linear_system,False,False,False,False,False,False,False,0.008306819945573807,0.008306819945573807,[],derived diagnostics of the same batch
+fb7c7b4a81_random_p3_t0,random,F6,613,recheck_current_batch,False,False,False,False,False,False,False,0.008306819945573807,0.008306819945573807,[],identical archived batch re-read; not an independent replicate
+fb7c7b4a81_random_p4_t0,random,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008045287802815437,0.008173535577952862,[],
+fb7c7b4a81_random_p4_t0,random,F6,613,inspect_linear_system,False,False,False,False,False,False,False,0.008173535577952862,0.008173535577952862,[],derived diagnostics of the same batch
+fb7c7b4a81_random_p4_t0,random,F6,613,revert_step_normalization,False,False,False,True,False,False,,0.008173535577952862,0.008173535577952862,"[""energy_sd_floor""]",
+fb7c7b4a81_random_p4_t0,random,F6,613,recheck_current_batch,False,False,False,False,False,False,False,0.008173535577952862,0.008173535577952862,[],identical archived batch re-read; not an independent replicate
+fb7c7b4a81_random_p5_t0,random,F6,613,continue_training,False,False,False,True,True,True,True,0.008045287802815437,0.00764503562822938,[],20 steps run
+fb7c7b4a81_random_p5_t0,random,F6,613,trust_region,False,False,False,True,False,False,,0.00764503562822938,0.008524006232619286,"[""trust_region""]",
+fb7c7b4a81_random_p5_t0,random,F6,613,fresh_batch,False,False,False,True,False,True,True,0.008524006232619286,0.008585453033447266,[],
+fb7c7b4a81_random_p5_t0,random,F6,613,restore_trace_ridge,True,True,False,False,False,False,,0.008585453033447266,0.008585453033447266,[],
+fb7c7b4a81_random_p6_t0,random,F6,613,absolute_ridge_floor,True,True,False,False,False,False,,0.008045287802815437,0.008045287802815437,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+fb7c7b4a81_random_p6_t0,random,F6,613,restart_from_valid_checkpoint,False,False,False,True,True,True,False,0.008045287802815437,0.008306819945573807,[],restored checkpoint of step 58; its training batch re-derived deterministically
+fb7c7b4a81_random_p6_t0,random,F6,613,recheck_current_batch,False,False,False,False,False,False,False,0.008306819945573807,0.008306819945573807,[],identical archived batch re-read; not an independent replicate
+fb7c7b4a81_random_p6_t0,random,F6,613,continue_training,False,False,False,True,True,True,True,0.008306819945573807,0.009361281991004944,[],20 steps run
+fb7c7b4a81_random_p7_t0,random,F6,613,absolute_ridge_floor,True,True,False,False,False,False,,0.008045287802815437,0.008045287802815437,"[""absolute_ridge_floor""]",; floor below current effective ridge: no-op
+fb7c7b4a81_random_p7_t0,random,F6,613,reduce_learning_rate,False,False,False,True,False,False,,0.008045287802815437,0.008045287802815437,"[""lr""]",
+fb7c7b4a81_random_p7_t0,random,F6,613,continue_training,False,False,False,True,True,True,True,0.008045287802815437,0.007296656258404255,[],20 steps run
+fb7c7b4a81_random_p7_t0,random,F6,613,inspect_linear_system,False,False,False,False,False,False,False,0.007296656258404255,0.007296656258404255,[],derived diagnostics of the same batch
+fb7c7b4a81_rule_p0_t0,rule,F6,613,stop_success,False,False,False,False,False,False,,0.008045287802815437,0.008045287802815437,,stop creates no numerical evidence
+fb7c7b4a81_single_p0_t0,single,F6,613,continue_training,False,False,False,True,True,True,True,0.008045287802815437,0.00764503562822938,[],20 steps run
+fb7c7b4a81_single_p0_t0,single,F6,613,fresh_batch,False,False,False,True,False,True,True,0.00764503562822938,0.008585453033447266,[],
+fb7c7b4a81_single_p0_t0,single,F6,613,stop_unresolved,False,False,False,False,False,False,,0.008585453033447266,0.008585453033447266,,stop creates no numerical evidence

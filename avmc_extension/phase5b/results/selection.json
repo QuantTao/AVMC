@@ -1,0 +1,12 @@
+{
+  "qualified_seeds": [
+    3047731,
+    1872952
+  ],
+  "seeds_screened": 2,
+  "cases_tested": 8,
+  "cases_qualified": 8,
+  "stop_reason": "two seeds qualified",
+  "seed_yield": "2/2",
+  "case_yield": "8/8"
+}

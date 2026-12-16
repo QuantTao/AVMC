@@ -1,0 +1,9 @@
+{
+  "used_slots": 2,
+  "decision": "continue",
+  "finite_solve": true,
+  "distinct_states": 13,
+  "finite_nonzero_update": true,
+  "energy_goal_met": null,
+  "scope": "One frozen neural checkpoint; development reconstruction only."
+}

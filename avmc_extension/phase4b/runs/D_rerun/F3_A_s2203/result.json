@@ -1,0 +1,40 @@
+{
+  "case": "F3_A_s2203",
+  "claim": "physical_recovery",
+  "claim_recorded": "physical_recovery",
+  "trace_match": {
+    "match": true,
+    "rows_new": 301,
+    "rows_old": 301,
+    "mismatched_fields": [],
+    "max_abs_diff": 0.0
+  },
+  "truth_match": true,
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.005465009668359648,
+    "E_full": -2.9851164997718893,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9982094442987757,
+    "stable_exact": true
+  },
+  "truth_recorded": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.005465009668359648,
+    "E_full": -2.9851164997718893,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9982094442987757,
+    "stable_exact": true
+  },
+  "attempted": 301,
+  "attempted_recorded": 301,
+  "wall": 32.81667754193768
+}

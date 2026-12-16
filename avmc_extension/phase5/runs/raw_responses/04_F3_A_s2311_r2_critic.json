@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Escl6J1nQxctew1WAesTPCDMz4tpp",
+  "object": "chat.completion",
+  "created": 1796687408,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"partially_supported\",\n  \"previous_prediction_explanation\": \"All 100 post-ridge steps were accepted without retries; the recorded failure preceded the repair. The last solve had an effective ridge of 0.0129 and a finite update. Energy decreased as predicted, but the final batch energy was \u22122.957 J, about 0.36 J below the rough forecast of \u22122.6 J.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.96,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the fresh-chain total energy and standard error at the step-100 weights for comparison with the late training mean of \u22122.955 J, without changing optimizer settings or weights.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The direct solver is stable, local-energy variance has fallen, and late batches still produce nonzero updates. Lower movement is plausible at U/J = 8 and does not by itself justify changing the sampler. One of six audit evaluations and 100 training steps fit the budget without using reserved validation. The audit tests the step-100 state; even agreement well below zero would not establish convergence or validate the weights after further training.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8830,
+    "completion_tokens": 379,
+    "total_tokens": 9209,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 8827,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

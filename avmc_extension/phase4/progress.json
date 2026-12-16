@@ -1,0 +1,39 @@
+{
+  "updated": "2026-11-29",
+  "model_calls": 87,
+  "phase1_3_modified": false,
+  "stages": {
+    "1": "done",
+    "2_native_check": "done_all_pass",
+    "2_matrix": "done_50_runs",
+    "2_ablation": "done_40_runs",
+    "2_L8": "not_run",
+    "3_environment": "done_tests_pass",
+    "4_verifier": "frozen_p4-verifier-1.0",
+    "5_qualification": "done",
+    "5_live": "done",
+    "6": "done"
+  },
+  "qualified_cases": {
+    "F3": [
+      2203,
+      2311,
+      2417,
+      2521
+    ],
+    "F2": [
+      2311,
+      2417,
+      2521
+    ]
+  },
+  "excluded": [
+    "R9",
+    "F6"
+  ],
+  "api_budget": {
+    "main_calls_max": 112,
+    "pilot_calls_max": 8,
+    "hard_cap": 120
+  }
+}

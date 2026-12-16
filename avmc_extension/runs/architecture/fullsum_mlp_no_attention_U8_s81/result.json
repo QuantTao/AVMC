@@ -1,0 +1,14 @@
+{
+  "arm": "mlp_no_attention",
+  "mode": "fullsum",
+  "U": 8.0,
+  "seed": 81,
+  "steps_run": 60,
+  "failure_step": null,
+  "E_full": -2.536378909686034,
+  "E0": -3.017906557782067,
+  "delta": 0.08025460801600552,
+  "condensate_fraction": 0.6804099358110389,
+  "double_occ": 0.227146961732511,
+  "wall": 10.607908875099383
+}

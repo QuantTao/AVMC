@@ -1,0 +1,146 @@
+{
+  "status": "Position-space primary, stepwise serial runs. Qualification pending. Recorded momentum defaults are a compound failure.",
+  "unit": "one blinded case with one paired solver seed, one decision policy and a fixed budget",
+  "dev": [
+    "Position L=N=6 control, check gain and movement over independent seeds",
+    "Position frozen-batch reconstruction and same-batch scale test",
+    "R4 fixed-state development replay",
+    "Small optimization reconstruction at L=N=4, U/J=4 (two probe readouts)"
+  ],
+  "test": [
+    "Position R2 high-U update scale if reproduced in matched stable control and repaired fork",
+    "Position R9 trace-scaled ridge on Mott-like batch if both linear algebra and sampling recovery are independently qualified",
+    "Position healthy control on untouched seed(s)"
+  ],
+  "test_seed_ids": [
+    401,
+    529
+  ],
+  "fallback_seed_ids": [
+    401,
+    529
+  ],
+  "search": {
+    "draw": "uniform without replacement over applicable prevalidated recipes",
+    "rng_independent_of_solver": true
+  },
+  "max_action_slots": 3,
+  "episode_budget": "One CPU job at a time. Set cap from timed complete development episodes incl. cold/warm compilation, probes and fresh audit. Log actual solver time and separate model wait.",
+  "provisional_tolerance": {
+    "metric": "(E_full-E0)/(L*abs(J))",
+    "value": 0.001,
+    "calibrate_on_dev": true
+  },
+  "public_replay_profile": [
+    "system",
+    "basis",
+    "sector",
+    "checkpoint",
+    "E_mc",
+    "se",
+    "E_full",
+    "full_variance",
+    "move_fraction_or_acceptance",
+    "update_norms",
+    "finite_flags",
+    "available_test_results",
+    "elapsed",
+    "remaining_budget",
+    "chain diversity and local-energy tail measurements",
+    "one-batch learning-rate vs raw/applied norm table; matched training trajectories, seeds and occupations"
+  ],
+  "heldout_profile": [
+    "system",
+    "basis",
+    "sector",
+    "checkpoint",
+    "E_mc",
+    "se",
+    "sample_variance",
+    "move_fraction_or_acceptance",
+    "update_norms",
+    "finite_flags",
+    "scalable_test_results",
+    "elapsed",
+    "remaining_budget"
+  ],
+  "private_only": [
+    "case_identity",
+    "injection",
+    "fix_key",
+    "qualification_traces",
+    "E0",
+    "ED_vector",
+    "ED_relative_error",
+    "fidelity",
+    "goal_met",
+    "raw_legacy_logs",
+    "sector_or_fullsum_data_for_scalable_profile",
+    "all-Born local-energy mean and derived discrepancies on scalable runs",
+    "identity and path of tables and inputs from qualification runs"
+  ],
+  "repair_recipes": [
+    {
+      "id": "proposal_ratio",
+      "applies": "asymmetric proposals",
+      "change": "use exact proposal ratio"
+    },
+    {
+      "id": "independent_keys",
+      "applies": "site proposal builder",
+      "change": "split draw keys"
+    },
+    {
+      "id": "longer_mixing",
+      "applies": "both bases",
+      "change": "fixed longer schedule using diversified starts"
+    },
+    {
+      "id": "cap_relaxed",
+      "applies": "complex minSR",
+      "change": "preregister a bounded larger cap or a matched uncapped pilot"
+    },
+    {
+      "id": "sigma_rescale",
+      "applies": "minSR",
+      "change": "scale update with an energy-SD denominator and fixed floor"
+    },
+    {
+      "id": "absolute_ridge",
+      "applies": "minSR",
+      "change": "set an absolute positive floor on the ridge, flag zero-information batches"
+    },
+    {
+      "id": "U_continuation",
+      "applies": "both bases",
+      "change": "fixed path from the Mott side, charge every preparation run"
+    }
+  ],
+  "probe_menu": [
+    "fresh_frozen_chains",
+    "balance_or_matrix_action",
+    "one_batch_lr_sweep",
+    "matched_fullsum_training_no_reference"
+  ],
+  "controls": "Archive the applicable menu for each public basis/sector and optimizer. Menus must agree across healthy and faulty cases with those same public settings.",
+  "holdout": "Optional single position-space L=N=6 coupling (U/J=6 if untouched). ED and all enumerated measurements hidden. Use if the core position comparison is complete.",
+  "claim_policy": "R7 coarse exclusion and healthy controls have separate denominators. A natural case without a gold cause is scored only on verifiable predictions and the locked checkpoint.",
+  "secondary": [
+    "R1 fixed-batch rate response at new conditions: within-family transfer only",
+    "R7 sampler-independent plateau only with matched evidence and qualified momentum comparator; otherwise descriptive"
+  ],
+  "go_no_go": "Freeze gates on development and confirm on unused seeds. A matched control requires finite solves, usable chain movement and same-checkpoint agreement on two fresh audits including doubled length. For R2 vary only energy-SD normalization with nonzero sampling information; for R9 keep cap/scale fixed, and distinguish ridge-only finite zero updates from physical recovery.",
+  "repair_arms": {
+    "R2": {
+      "setting": "energy_sd_floor",
+      "default": null,
+      "example_in_units_of_J_at_J1": 0.01
+    },
+    "R9": {
+      "setting": "absolute_ridge_floor",
+      "default": 0.0,
+      "example": 0.0001
+    }
+  },
+  "primary_position_evidence": "U/J=8 development control, 3 training seeds x 2 independent audits. At U/J=32 both archived fits reach one distinct state and a singular solve. Both the SD fork and a fixed rate matched to the first normalized update survive 60 steps. Classify this as a compound case. A fixed-weight Mott reconstruction isolates the zero-ridge linear-solve mechanism."
+}

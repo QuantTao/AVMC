@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsckcYJ7hEiLvo3vJbID2DIfX37Zf",
+  "object": "chat.completion",
+  "created": 1796687378,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"not_applicable\",\n  \"previous_prediction_explanation\": \"This is round 1; there is no previous prediction to score.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"missing_regularization\",\n  \"p_diagnosis\": 0.98,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Add a positive diagonal floor to the sample-space metric while leaving the direct solver, learning rate and sampler unchanged.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The failed batch had 207 distinct states, but its 256-sample metric had rank 201. With zero effective ridge, the condition number was infinite and the raw update was nonfinite. The absolute ridge directly addresses that failure; its value and the 100 training steps are within bounds. Check that the next solve reports positive effective ridge, finite conditioning and an accepted finite update. That would support numerical repair, not establish the forecast energy of \u22122.6 or physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7031,
+    "completion_tokens": 292,
+    "total_tokens": 7323,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7028,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

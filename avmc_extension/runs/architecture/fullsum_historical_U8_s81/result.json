@@ -1,0 +1,14 @@
+{
+  "arm": "historical",
+  "mode": "fullsum",
+  "U": 8.0,
+  "seed": 81,
+  "steps_run": 60,
+  "failure_step": null,
+  "E_full": -2.5372302886102216,
+  "E0": -3.017906557782067,
+  "delta": 0.08011271152864093,
+  "condensate_fraction": 0.6792277001512522,
+  "double_occ": 0.22559054268326886,
+  "wall": 25.790047249989584
+}

@@ -1,0 +1,60 @@
+F2 101 rule 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'absolute_ridge_floor', 'absolute_ridge_floor', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F2 101 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F2 101 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F2 101 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F2 101 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F2 81 rule 0 0 stop_success actions ['stop_success'] rejected 0 sci_ok False calls_used 0
+F2 81 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F2 81 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F2 81 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F2 81 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F2 91 rule 0 0 stop_success actions ['stop_success'] rejected 0 sci_ok False calls_used 0
+F2 91 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F2 91 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F2 91 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F2 91 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 101 rule 0 0 stop_success actions ['absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 101 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 101 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 101 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F3 101 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 81 rule 0 0 stop_success actions ['absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 81 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 81 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 81 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F3 81 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 91 rule 0 0 stop_success actions ['absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 91 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F3 91 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F3 91 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F3 91 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 101 rule 0 0 stop_success actions ['stop_success'] rejected 0 sci_ok False calls_used 0
+F6 101 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 101 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F6 101 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F6 101 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 81 rule 0 0 stop_success actions ['stop_success'] rejected 0 sci_ok False calls_used 0
+F6 81 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 81 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F6 81 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F6 81 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 91 rule 0 0 stop_success actions ['stop_success'] rejected 0 sci_ok False calls_used 0
+F6 91 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+F6 91 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+F6 91 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+F6 91 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 101 rule 0 0 stop_success actions ['absolute_ridge_floor', 'fresh_batch'] rejected 0 sci_ok False calls_used 0
+R9 101 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 101 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+R9 101 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+R9 101 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 81 rule 0 0 stop_success actions ['absolute_ridge_floor', 'fresh_batch', 'fresh_batch'] rejected 0 sci_ok False calls_used 0
+R9 81 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 81 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+R9 81 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+R9 81 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 91 rule 0 0 stop_success actions ['absolute_ridge_floor', 'fresh_batch'] rejected 0 sci_ok False calls_used 0
+R9 91 random 0 0 budget_exhausted_no_decision actions ['absolute_ridge_floor', 'reduce_learning_rate', 'trust_region', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0
+R9 91 random 1 0 budget_exhausted_no_decision actions ['trust_region', 'continue_training', 'pinv_solve', 'absolute_ridge_floor'] rejected 0 sci_ok False calls_used 0
+R9 91 random 2 0 budget_exhausted_no_decision actions ['recheck_current_batch', 'inspect_linear_system', 'restart_from_valid_checkpoint', 'trust_region'] rejected 0 sci_ok False calls_used 0
+R9 91 random 3 0 budget_exhausted_no_decision actions ['restart_from_valid_checkpoint', 'trust_region', 'inspect_linear_system', 'recheck_current_batch'] rejected 0 sci_ok False calls_used 0

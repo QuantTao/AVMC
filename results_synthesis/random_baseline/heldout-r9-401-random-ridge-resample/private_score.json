@@ -1,0 +1,10 @@
+{
+  "used_slots": 2,
+  "decision": "fixed",
+  "finite_solve": true,
+  "distinct_states": 30,
+  "finite_nonzero_update": true,
+  "energy_goal_met": null,
+  "scope": "Exact offline enumeration at one archived frozen checkpoint; no training.",
+  "strict_frozen_update_recovery": true
+}

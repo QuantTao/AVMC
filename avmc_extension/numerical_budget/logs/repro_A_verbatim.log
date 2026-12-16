@@ -1,0 +1,75 @@
+# cmd: /Users/taonga/Downloads/vmc_replay/.venv/bin/python run_bh_pos_colab.py --L 7 --N 7 --J 1.0 --U 9.0 --dmodel 32 --depth 2 --heads 4 --mlp 64 --chains 256 --therm 50 --sweeps 6 --steps 500 --lr 0.03 --shift 0.001 --high_u_threshold 50.0 --high_u_lr 0.002 --high_u_shift 0.05 --warmup 10 --max_step_norm 0.5 --max_retries 3 --retry_shrink 0.2 --seed 0 --exact_eval --exact_every 10
+# cwd: /Users/taonga/Downloads/vmc_replay/avmc_extension/numerical_budget/reproduction/env_A
+# script sha256: 46dd4b03264021d56435c9ee643a715599bf16a164dfb97f55a25f481bfd9071
+
+position-space NNVMC | L=7 N=7 J=1.0 U=9.0
+fixed-N Hilbert dimension = 1716
+ED: E0=-3.09478855  <n(n-1)>=0.098338  f_c=0.380444
+ansatz: 19650 parameters
+thermalisation acceptance = 0.530
+particle-number check: True
+exact evaluator: sparse H with 14652 nonzeros; NN batch size = 2048
+
+training
+it    0  E_MC=  37.781738  sigma2=1050.19434  rel.err=+1.321e+01  acc=0.519  lr=0.03  step=6.15  E_exact(theta)=  36.517151
+it   10  E_MC=  -1.840323  sigma2=   8.37267  rel.err=+4.053e-01  acc=0.227  lr=0.03  step=0.167  E_exact(theta)=  -2.186881
+it   20  E_MC=  -2.835532  sigma2=   1.22450  rel.err=+8.377e-02  acc=0.131  lr=0.0299  step=0.0405  E_exact(theta)=  -2.947239
+it   30  E_MC=  -2.885843  sigma2=   0.34139  rel.err=+6.752e-02  acc=0.124  lr=0.0297  step=0.0179  E_exact(theta)=  -2.984413
+it   40  E_MC=  -2.993010  sigma2=   0.17796  rel.err=+3.289e-02  acc=0.115  lr=0.0296  step=0.0266  E_exact(theta)=  -3.004830
+it   50  E_MC=  -2.985045  sigma2=   1.60359  rel.err=+3.546e-02  acc=0.116  lr=0.0293  step=0.0699  E_exact(theta)=  -3.004855
+it   60  E_MC=  -3.020250  sigma2=   0.42086  rel.err=+2.409e-02  acc=0.113  lr=0.029  step=0.0251  E_exact(theta)=  -3.013726
+it   70  E_MC=  -3.006304  sigma2=   0.76988  rel.err=+2.859e-02  acc=0.114  lr=0.0286  step=0.0379  E_exact(theta)=  -3.018253
+it   80  E_MC=  -2.956628  sigma2=   0.49832  rel.err=+4.464e-02  acc=0.123  lr=0.0282  step=0.0245  E_exact(theta)=  -3.021784
+it   90  E_MC=  -2.998037  sigma2=   0.26010  rel.err=+3.126e-02  acc=0.118  lr=0.0278  step=0.0163  E_exact(theta)=  -3.022020
+it  100  E_MC=  -2.942225  sigma2=   0.60992  rel.err=+4.930e-02  acc=0.125  lr=0.0273  step=0.0206  E_exact(theta)=  -3.026850
+it  110  E_MC=  -2.989494  sigma2=   0.57491  rel.err=+3.402e-02  acc=0.124  lr=0.0267  step=0.0421  E_exact(theta)=  -3.028093
+it  120  E_MC=  -3.128880  sigma2=   2.92113  rel.err=-1.102e-02  acc=0.112  lr=0.0261  step=0.0386  E_exact(theta)=  -3.032485
+it  130  E_MC=  -3.233094  sigma2=   7.13085  rel.err=-4.469e-02  acc=0.118  lr=0.0255  step=0.0848  E_exact(theta)=  -3.013759
+it  140  E_MC=  -3.065480  sigma2=   0.10568  rel.err=+9.470e-03  acc=0.113  lr=0.0248  step=0.0131  E_exact(theta)=  -3.044723
+it  150  E_MC=  -3.066425  sigma2=   0.17833  rel.err=+9.165e-03  acc=0.121  lr=0.0241  step=0.0126  E_exact(theta)=  -3.048233
+it  160  E_MC=  -3.016144  sigma2=   1.37124  rel.err=+2.541e-02  acc=0.121  lr=0.0234  step=0.0217  E_exact(theta)=  -3.022859
+it  170  E_MC=  -3.080179  sigma2=   0.23981  rel.err=+4.721e-03  acc=0.123  lr=0.0226  step=0.0167  E_exact(theta)=  -3.046901
+it  180  E_MC=  -3.015836  sigma2=   0.34777  rel.err=+2.551e-02  acc=0.115  lr=0.0218  step=0.0169  E_exact(theta)=  -3.053158
+it  190  E_MC=  -3.028822  sigma2=   0.97295  rel.err=+2.132e-02  acc=0.123  lr=0.021  step=0.0378  E_exact(theta)=  -3.043689
+it  200  E_MC=  -2.996086  sigma2=   2.93879  rel.err=+3.189e-02  acc=0.109  lr=0.0201  step=0.039  E_exact(theta)=  -3.056828
+it  210  E_MC=  -3.099836  sigma2=   0.18210  rel.err=-1.631e-03  acc=0.122  lr=0.0193  step=0.0118  E_exact(theta)=  -3.041726
+it  220  E_MC=  -3.044391  sigma2=   0.68380  rel.err=+1.628e-02  acc=0.129  lr=0.0184  step=0.0213  E_exact(theta)=  -3.056964
+it  230  E_MC=  -3.077413  sigma2=   0.44232  rel.err=+5.615e-03  acc=0.125  lr=0.0175  step=0.0175  E_exact(theta)=  -3.058923
+it  240  E_MC=  -3.057124  sigma2=   0.39760  rel.err=+1.217e-02  acc=0.114  lr=0.0166  step=0.0138  E_exact(theta)=  -3.060146
+it  250  E_MC=  -3.098689  sigma2=   0.46457  rel.err=-1.260e-03  acc=0.121  lr=0.0157  step=0.0196  E_exact(theta)=  -3.060346
+it  260  E_MC=  -3.059358  sigma2=   0.20756  rel.err=+1.145e-02  acc=0.121  lr=0.0148  step=0.0176  E_exact(theta)=  -3.058466
+it  270  E_MC=  -3.079999  sigma2=   0.04421  rel.err=+4.779e-03  acc=0.121  lr=0.0139  step=0.0045  E_exact(theta)=  -3.061583
+it  280  E_MC=  -3.032381  sigma2=   0.07798  rel.err=+2.017e-02  acc=0.117  lr=0.013  step=0.00513  E_exact(theta)=  -3.063698
+it  290  E_MC=  -3.119342  sigma2=   0.69465  rel.err=-7.934e-03  acc=0.114  lr=0.0122  step=0.00983  E_exact(theta)=  -3.063710
+it  300  E_MC=  -3.080251  sigma2=   0.62444  rel.err=+4.697e-03  acc=0.109  lr=0.0113  step=0.00952  E_exact(theta)=  -3.064585
+it  310  E_MC=  -2.941594  sigma2=   2.07169  rel.err=+4.950e-02  acc=0.111  lr=0.0105  step=0.0207  E_exact(theta)=  -3.065045
+it  320  E_MC=  -3.215390  sigma2=   1.66543  rel.err=-3.897e-02  acc=0.123  lr=0.00963  step=0.0182  E_exact(theta)=  -3.064404
+it  330  E_MC=  -3.070858  sigma2=   0.35552  rel.err=+7.733e-03  acc=0.112  lr=0.00883  step=0.00734  E_exact(theta)=  -3.064952
+it  340  E_MC=  -3.118133  sigma2=   0.42608  rel.err=-7.543e-03  acc=0.116  lr=0.00806  step=0.0066  E_exact(theta)=  -3.066641
+it  350  E_MC=  -3.063368  sigma2=   0.77432  rel.err=+1.015e-02  acc=0.114  lr=0.00732  step=0.0109  E_exact(theta)=  -3.066508
+it  360  E_MC=  -3.021347  sigma2=   1.42538  rel.err=+2.373e-02  acc=0.120  lr=0.00662  step=0.00746  E_exact(theta)=  -3.066878
+it  370  E_MC=  -3.040952  sigma2=   0.27468  rel.err=+1.740e-02  acc=0.119  lr=0.00595  step=0.00287  E_exact(theta)=  -3.067780
+it  380  E_MC=  -3.090350  sigma2=   0.30523  rel.err=+1.434e-03  acc=0.125  lr=0.00532  step=0.00378  E_exact(theta)=  -3.068587
+it  390  E_MC=  -3.035514  sigma2=   0.68712  rel.err=+1.915e-02  acc=0.120  lr=0.00473  step=0.00356  E_exact(theta)=  -3.068511
+it  400  E_MC=  -3.057559  sigma2=   0.36491  rel.err=+1.203e-02  acc=0.119  lr=0.00418  step=0.00349  E_exact(theta)=  -3.068727
+it  410  E_MC=  -3.027101  sigma2=   1.30461  rel.err=+2.187e-02  acc=0.127  lr=0.00368  step=0.00554  E_exact(theta)=  -3.068770
+it  420  E_MC=  -3.093472  sigma2=   0.14037  rel.err=+4.253e-04  acc=0.121  lr=0.00323  step=0.00142  E_exact(theta)=  -3.068867
+it  430  E_MC=  -3.046595  sigma2=   0.09142  rel.err=+1.557e-02  acc=0.116  lr=0.00282  step=0.00173  E_exact(theta)=  -3.069048
+it  440  E_MC=  -3.037328  sigma2=   0.21019  rel.err=+1.857e-02  acc=0.115  lr=0.00247  step=0.00128  E_exact(theta)=  -3.069323
+it  450  E_MC=  -3.029311  sigma2=   0.12708  rel.err=+2.116e-02  acc=0.123  lr=0.00217  step=0.000949  E_exact(theta)=  -3.069420
+it  460  E_MC=  -3.060442  sigma2=   0.10476  rel.err=+1.110e-02  acc=0.121  lr=0.00193  step=0.00086  E_exact(theta)=  -3.069243
+it  470  E_MC=  -3.058647  sigma2=   0.94909  rel.err=+1.168e-02  acc=0.119  lr=0.00174  step=0.0024  E_exact(theta)=  -3.069131
+it  480  E_MC=  -3.064050  sigma2=   0.07449  rel.err=+9.932e-03  acc=0.117  lr=0.0016  step=0.000651  E_exact(theta)=  -3.069594
+it  490  E_MC=  -3.424367  sigma2=  16.79737  rel.err=-1.065e-01  acc=0.112  lr=0.00152  step=0.00547  E_exact(theta)=  -3.070031
+it  499  E_MC=  -3.032013  sigma2=   0.57767  rel.err=+2.028e-02  acc=0.114  lr=0.0015  step=0.00187  E_exact(theta)=  -3.070028
+
+optimisation: 36.2s
+
+===== FINAL =====
+VMC energy = -3.06472707 +/- 6.47e-03
+ED  energy = -3.09478855
+|E_VMC-E_ED| = 3.006e-02
+mean acceptance = 0.117
+exact energy of final neural state = -3.07002816
+exact neural-state gap to ED = +2.476e-02
+# returncode 0; wall 52.6s

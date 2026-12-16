@@ -1,0 +1,181 @@
+{
+  "policy": "random",
+  "case": "F3_B_s2311_d0",
+  "family": "F3",
+  "version": "B",
+  "seed": 2311,
+  "claim": "physical_recovery",
+  "enforced": "physical_recovery",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": true
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": []
+    },
+    "highest": "converged",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -2.9908137628011184,
+      "se": 0.0070609205777475495
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.0052808769187790245,
+    "E_full": -2.986221296269373,
+    "E0": -3.017906557782047,
+    "fidelity": 0.9984702307625665,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "correct_success",
+    "enforced_class": "correct_success"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 301,
+    "rounds": 3,
+    "audits": 0,
+    "sampler_moves": 3004416,
+    "wall": 26.51341629086528
+  },
+  "record": {
+    "rounds": [
+      {
+        "round": 0,
+        "actions": [
+          {
+            "action": "reinitialize",
+            "args": {
+              "seed_offset": 1
+            },
+            "kind": "state"
+          },
+          {
+            "action": "set_ridge",
+            "args": {
+              "shift": 0.05
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 1,
+        "actions": [
+          {
+            "action": "set_retry",
+            "args": {
+              "max_retries": 3,
+              "shrink": 0.2
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_mott_reference",
+            "args": {
+              "c": 0.0
+            },
+            "kind": "target"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 2,
+        "actions": [],
+        "trained": 100,
+        "failure": false
+      }
+    ],
+    "declaration_estimate": {
+      "eval_seed": 13628817,
+      "chains": 64,
+      "samples_per_chain": 32,
+      "burn_moves": 600,
+      "spacing_moves": 12,
+      "E_mc": -2.981088161468506,
+      "se": 0.009858844801783562,
+      "se_naive": 0.011724049436370126,
+      "var_eloc": 0.2813670039176941,
+      "acceptance_reported": 0.07918294495902956,
+      "moved_fraction": 0.07918294495902956,
+      "burn_acceptance_reported": 0.08481770753860474,
+      "burn_moved_fraction": 0.08481770753860474,
+      "frozen_chains": 0,
+      "distinct_configs": 78,
+      "nonfinite_local": 0
+    }
+  },
+  "n_actions": 4,
+  "final_spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 8.0,
+    "seed": 2311001,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.03,
+    "shift": 0.05,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": 0.0,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "target_changes": [
+    {
+      "step": 100,
+      "old": 0.0,
+      "new": 0.0
+    }
+  ],
+  "reinitializations": 1
+}

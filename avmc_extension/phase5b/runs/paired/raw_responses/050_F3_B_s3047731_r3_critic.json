@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi3aSUy5bpiQISl7wxMZgPkOSySa",
+  "object": "chat.completion",
+  "created": 1796707774,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At fixed weights, the fresh-chain energy was \u22122.929 J with SE 0.012 J, close to the predicted \u22123.0 J. The probe found 31 distinct configurations, exceeding the predicted 15, and had metric rank 30. No optimizer step was requested or taken.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.99,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 100 post-repair steps were accepted. At the resulting weights, the fresh-chain estimate gives E + 2 SE = \u22122.904 J, well below the 0 J trial bound. All 64 audit chains moved, no local energy was nonfinite, and the separate probe energy (\u22122.944 J) agrees with the audit. This supports physical recovery without further training or audit expenditure. It does not bound the gap to the variational optimum, so convergence is not established.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10622,
+    "completion_tokens": 389,
+    "total_tokens": 11011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10619,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 116,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

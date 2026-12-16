@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi6kLKwWKGnrZLa6bd7AnhAABVse",
+  "object": "chat.completion",
+  "created": 1796707970,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At unchanged step-200 weights, the fresh estimates were -0.7163 and -0.7258 J, both within 0.03 J of the late training mean of -0.699 J. Their difference of 0.0095 J was smaller than the combined SE of 0.023 J, and their upper two-SE limits were -0.675 and -0.705 J, both below zero. No training was requested, so the audits did not provide a new test of step stability.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 post-rollback steps were finite and accepted. Two distinct-seed fresh-chain audits at the declared weights credibly place the energy below the 0 J trial bound. Many audit chains stayed fixed; this is plausible given 97.7% unit filling, though agreement across seeds cannot exclude shared bias from undersampling rare defects. The audits support physical recovery but do not bound the gap to the variational optimum to 0.01 J per site. Declaring with no actions or training preserves the audited state and the reserved validation budget.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12327,
+    "completion_tokens": 320,
+    "total_tokens": 12647,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12324,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

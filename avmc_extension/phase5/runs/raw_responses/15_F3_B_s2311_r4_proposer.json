@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EscnzuYB38ODO6tkuIOz8B1hzn4hZ",
+  "object": "chat.completion",
+  "created": 1796687587,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"The direct solve failed with zero effective ridge, but all 200 post-repair updates were accepted. At step 199 the effective ridge was 0.00199 and the uncapped update norm was 0.00785. The endpoint fresh-chain energy of -2.969 J agrees with the last 50-step training mean of -2.984 J.\",\n      \"evidence_against\": \"The endpoint local-energy variance was still 0.235 J\u00b2. Stable updates and a reproducible energy do not establish that optimization is complete.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 7.5% of proposals moved in the endpoint energy audit, so rare configurations could be undersampled.\",\n      \"evidence_against\": \"None of the 64 fresh chains froze, and together they visited 71 configurations. The separate probe found 29 configurations with metric rank 28, consistent with the late training batches.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.98,\n    \"details\": \"I expect an independent fresh-chain estimate at the declared weights within 0.08 J of -2.97 J total, with its upper two-SE limit below zero. I expect no failed solves during reserved validation.\"\n  },\n  \"falsifier\": \"A fresh-chain estimate outside the predicted range by more than sampling uncertainty would challenge energy reproducibility. An upper two-SE limit at or above zero would fail to validate physical recovery; a nonfinite solve would falsify the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"At the unchanged declaration weights, the fresh-chain total energy was -2.9693 J with SE 0.0093 J and no nonfinite local energies. Its upper two-SE limit, -2.9507 J, is below the unit-filling trial bound of 0 J. This supports physical recovery, but does not bound the gap to the variational optimum within 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11663,
+    "completion_tokens": 511,
+    "total_tokens": 12174,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 11660,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

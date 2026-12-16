@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiAu9qsv617JqPSZ6gIqx1kczL1p",
+  "object": "chat.completion",
+  "created": 1796708228,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.98,\n      \"evidence_for\": \"After rollback, all 200 updates were accepted without retries or nonfinite energies. The last 50 averaged -0.736 J with no capped or zero-information updates. Two fresh-chain estimates at the final weights differed by only 0.016 J, about one combined SE.\",\n      \"evidence_against\": \"Rare configurations remain difficult to sample: the two audits reported local-energy variances of 0.040 and 0.454 J\u00b2. Their agreement supports a below-bound energy more strongly than it establishes its precise value.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.02,\n      \"evidence_for\": \"In the final audits, 41 and 37 of 64 chains never moved during measurement, so rare doublon-hole configurations could be underrepresented.\",\n      \"evidence_against\": \"At U/J = 32, the observed 97.7% unit filling makes low movement plausible. The audits sampled 12 and 14 distinct configurations, and both energies agreed with the late training mean.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.73645,\n    \"details\": \"No further training is requested, so the last training batch is unchanged. I expect independent validation to find a total energy near -0.74 J with E + 2 SE below 0 J.\"\n  },\n  \"falsifier\": \"A fresh validation estimate with E + 2 SE at or above 0 J would fail the below-bound test. A failed or nonfinite validation update would contradict the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"At the unchanged step-200 weights, distinct evaluation seeds gave total energies of -0.7432 \u00b1 0.0066 J and -0.7271 \u00b1 0.0148 J (one SE). Their upper two-SE limits, -0.7301 and -0.6976 J, both beat the 0 J trial bound. Together with 200 finite accepted updates, this supports physical recovery in the modified Mott-reference family. It does not establish proximity to the variational optimum within 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12152,
+    "completion_tokens": 624,
+    "total_tokens": 12776,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12149,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 82,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

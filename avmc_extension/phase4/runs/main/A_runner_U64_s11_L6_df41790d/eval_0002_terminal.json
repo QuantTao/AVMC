@@ -1,0 +1,53 @@
+{
+  "k": 2,
+  "terminal": true,
+  "params_sha256": "21c49dee4d79c31b8a2df6d712144c4fc2d54e3c06e288a36024cfde67482aee",
+  "ckpt": "ckpt_0002_terminal.npz",
+  "exact": {
+    "E0": -0.374912637466529,
+    "dim": 462,
+    "ED_max_config_prob": 0.994155088258926,
+    "ED_p_unit": 0.994155088258926,
+    "ED_double_occ": 0.0019518031497372864,
+    "ED_participation": 1.0117902249825745,
+    "spectral_gap": 58.96334166856157,
+    "exact_nonfinite": true,
+    "E_full": "nan"
+  },
+  "mc": {
+    "eval_seed": 6566927,
+    "chains": 64,
+    "samples_per_chain": 32,
+    "burn_moves": 600,
+    "spacing_moves": 12,
+    "E_mc": "nan",
+    "se": null,
+    "se_naive": "nan",
+    "var_eloc": "nan",
+    "acceptance_reported": 0.0,
+    "moved_fraction": 0.0,
+    "burn_acceptance_reported": 0.0,
+    "burn_moved_fraction": 0.0,
+    "frozen_chains": 64,
+    "distinct_configs": 55,
+    "nonfinite_local": 2048
+  },
+  "mc2x": {
+    "eval_seed": 6566928,
+    "chains": 64,
+    "samples_per_chain": 64,
+    "burn_moves": 600,
+    "spacing_moves": 12,
+    "E_mc": "nan",
+    "se": null,
+    "se_naive": "nan",
+    "var_eloc": "nan",
+    "acceptance_reported": 0.0,
+    "moved_fraction": 0.0,
+    "burn_acceptance_reported": 0.0,
+    "burn_moved_fraction": 0.0,
+    "frozen_chains": 64,
+    "distinct_configs": 53,
+    "nonfinite_local": 4096
+  }
+}

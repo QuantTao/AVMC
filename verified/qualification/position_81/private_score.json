@@ -1,0 +1,10 @@
+{
+  "checkpoint": "70b69710e92d4ad3101cf9e99df19d10f6ffbbbb67a34b3a06e2a43cc3778671",
+  "E0": -3.017906557782064,
+  "E_full": -2.2645464723443065,
+  "error_per_site_in_J": 0.12556001423962626,
+  "tolerance": 0.001,
+  "energy_goal_met": false,
+  "squared_fidelity": 0.8682920660169129,
+  "gap": 4.826961653814295
+}

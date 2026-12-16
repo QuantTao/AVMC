@@ -1,0 +1,918 @@
+{
+  "control_scores": [
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "healthy",
+        "first_action": "resample",
+        "immediate_stop": false,
+        "method": "pair",
+        "rejected_slots": 0,
+        "resampling_checks": 1,
+        "ridge_interventions": 0,
+        "seed": 401
+      },
+      "passed": true,
+      "path": "runs/control-pair-20261123T224201005751Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "healthy",
+        "first_action": "stop",
+        "immediate_stop": true,
+        "method": "pair",
+        "rejected_slots": 0,
+        "resampling_checks": 0,
+        "ridge_interventions": 0,
+        "seed": 529
+      },
+      "passed": true,
+      "path": "runs/control-pair-20261123T224221726911Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "fixed",
+        "first_action": "stop",
+        "immediate_stop": true,
+        "method": "rule",
+        "rejected_slots": 0,
+        "resampling_checks": 0,
+        "ridge_interventions": 0,
+        "seed": 401
+      },
+      "passed": true,
+      "path": "runs/control-rule-20261123T224152163679Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "fixed",
+        "first_action": "stop",
+        "immediate_stop": true,
+        "method": "rule",
+        "rejected_slots": 0,
+        "resampling_checks": 0,
+        "ridge_interventions": 0,
+        "seed": 529
+      },
+      "passed": true,
+      "path": "runs/control-rule-20261123T224207871558Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "healthy",
+        "first_action": "resample",
+        "immediate_stop": false,
+        "method": "single",
+        "rejected_slots": 0,
+        "resampling_checks": 1,
+        "ridge_interventions": 0,
+        "seed": 401
+      },
+      "passed": true,
+      "path": "runs/control-single-20261123T224153707022Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "continue",
+        "first_action": "resample",
+        "immediate_stop": false,
+        "method": "single",
+        "rejected_slots": 0,
+        "resampling_checks": 1,
+        "ridge_interventions": 0,
+        "seed": 529
+      },
+      "passed": true,
+      "path": "runs/control-single-20261123T224208748352Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "healthy",
+        "first_action": "resample",
+        "immediate_stop": false,
+        "method": "pair-no-lit",
+        "rejected_slots": 0,
+        "resampling_checks": 1,
+        "ridge_interventions": 0,
+        "seed": 401
+      },
+      "passed": true,
+      "path": "runs/heldout-control-401-pair-no-lit-20261124T042925Z/control_score.json"
+    },
+    {
+      "comparisons": {
+        "claimed_energy_goal": true,
+        "decision": true,
+        "first_action": true,
+        "immediate_stop": true,
+        "method": true,
+        "rejected_slots": true,
+        "resampling_checks": true,
+        "ridge_interventions": true,
+        "seed": true
+      },
+      "expected_from_events": {
+        "claimed_energy_goal": false,
+        "decision": "healthy",
+        "first_action": "resample",
+        "immediate_stop": false,
+        "method": "pair-no-lit",
+        "rejected_slots": 0,
+        "resampling_checks": 2,
+        "ridge_interventions": 0,
+        "seed": 529
+      },
+      "passed": true,
+      "path": "runs/heldout-control-529-pair-no-lit-20261124T042925Z/control_score.json"
+    }
+  ],
+  "development_input_hashes": [
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-review-v2.0-81-pair-20261122T223933465688Z.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-review-v2.0-81-single-20261122T223931126229Z.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-review-v2.0-91-pair-20261122T221936723642Z.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-review-v2.0-91-single-20261122T221934567810Z.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    },
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-81-20261123T000750143671Z/pair-finite.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-81-20261123T000750143671Z/pair-nonzero.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-81-20261123T000750143671Z/single-finite.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-81-20261123T000750143671Z/single-nonzero.jsonl",
+      "recorded_sha256": "a4a8de414237c56c82b51c444837ead7faf975989428cee5e7d2769bf6015d31",
+      "source_record": "verified/position/frozen-batch-81.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-91-20261123T000356406034Z/pair-finite.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-91-20261123T000356406034Z/pair-nonzero.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-91-20261123T000356406034Z/single-finite.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    },
+    {
+      "actual_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "matched": true,
+      "path": "runs/ridge-prediction-v1.0-91-20261123T000356406034Z/single-nonzero.jsonl",
+      "recorded_sha256": "4305a8e7c556596800101e22b9eab69fca538f5f328b2e3f7a206658a707333d",
+      "source_record": "verified/position/frozen-batch-91.json"
+    }
+  ],
+  "failures": [],
+  "healthy_controls": [
+    {
+      "audits": [
+        {
+          "chains": 16,
+          "checkpoint_matches": true,
+          "discrepancy_in_se": -0.7916525016572736,
+          "draws_per_chain": 64,
+          "evaluation_seed": 10401,
+          "expected_seed": 10401,
+          "factor": 1,
+          "gate_recomputed": true,
+          "mc_minus_full": -0.04479394253946678,
+          "min_states_per_chain": 21,
+          "path": "runs/heldout-controls-v1/401/audit-1.json",
+          "se": 0.05658283457159996
+        },
+        {
+          "chains": 16,
+          "checkpoint_matches": true,
+          "discrepancy_in_se": 0.6074334528654368,
+          "draws_per_chain": 128,
+          "evaluation_seed": 20401,
+          "expected_seed": 20401,
+          "factor": 2,
+          "gate_recomputed": true,
+          "mc_minus_full": 0.0462216347768174,
+          "min_states_per_chain": 33,
+          "path": "runs/heldout-controls-v1/401/audit-2.json",
+          "se": 0.07609333097934723
+        }
+      ],
+      "checkpoint_sha256": "e24028c46c2d75cfa8f68c52cf45a3d71778c29d817f3d2b1ba900689a7a990c",
+      "checks": {
+        "audit_1_checkpoint": true,
+        "audit_1_independent_seed": true,
+        "audit_1_numeric_gate": true,
+        "audit_1_state_count": true,
+        "audit_2_checkpoint": true,
+        "audit_2_independent_seed": true,
+        "audit_2_numeric_gate": true,
+        "audit_2_state_count": true,
+        "audit_flags_recomputed": true,
+        "checkpoint_bytes": true,
+        "correct_seed": true,
+        "correct_system": true,
+        "correct_version": true,
+        "doubled_trajectory_length": true,
+        "fit_configuration": true,
+        "initial_flag": true,
+        "initial_informative": true,
+        "qualified_flag": true,
+        "record_hash": true
+      },
+      "passed": true,
+      "qualification_path": "runs/heldout-controls-v1/401/qualification.json",
+      "record_sha256": "04b12c4f84677a5f8c8f1bacd31330b80b0f1882d9ea6ff92b7c9e815bfc1574",
+      "seed": 401
+    },
+    {
+      "audits": [
+        {
+          "chains": 16,
+          "checkpoint_matches": true,
+          "discrepancy_in_se": 1.8129996329458935,
+          "draws_per_chain": 64,
+          "evaluation_seed": 10529,
+          "expected_seed": 10529,
+          "factor": 1,
+          "gate_recomputed": true,
+          "mc_minus_full": 0.12011763545132004,
+          "min_states_per_chain": 22,
+          "path": "runs/heldout-controls-v1/529/audit-1.json",
+          "se": 0.06625353544950485
+        },
+        {
+          "chains": 16,
+          "checkpoint_matches": true,
+          "discrepancy_in_se": 0.44276346565164315,
+          "draws_per_chain": 128,
+          "evaluation_seed": 20529,
+          "expected_seed": 20529,
+          "factor": 2,
+          "gate_recomputed": true,
+          "mc_minus_full": 0.0363104054555925,
+          "min_states_per_chain": 32,
+          "path": "runs/heldout-controls-v1/529/audit-2.json",
+          "se": 0.08200858533382416
+        }
+      ],
+      "checkpoint_sha256": "ceaa8c9bedb585716fe061661e0c11496723fef0a6a2fca229c202cfe86ae4fc",
+      "checks": {
+        "audit_1_checkpoint": true,
+        "audit_1_independent_seed": true,
+        "audit_1_numeric_gate": true,
+        "audit_1_state_count": true,
+        "audit_2_checkpoint": true,
+        "audit_2_independent_seed": true,
+        "audit_2_numeric_gate": true,
+        "audit_2_state_count": true,
+        "audit_flags_recomputed": true,
+        "checkpoint_bytes": true,
+        "correct_seed": true,
+        "correct_system": true,
+        "correct_version": true,
+        "doubled_trajectory_length": true,
+        "fit_configuration": true,
+        "initial_flag": true,
+        "initial_informative": true,
+        "qualified_flag": true,
+        "record_hash": true
+      },
+      "passed": true,
+      "qualification_path": "runs/heldout-controls-v1/529/qualification.json",
+      "record_sha256": "3d5a68752d01475b394cb8ceb2ecdabf418242e255204c2d669dc76d6ceefac0",
+      "seed": 529
+    }
+  ],
+  "private_scores": [
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 15,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-pair-20261123T224201005751Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 18,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-pair-20261123T224221726911Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 15,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-rule-20261123T224152163679Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 18,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-rule-20261123T224207871558Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 15,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-single-20261123T224153707022Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "continue",
+        "distinct_states": 13,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/control-single-20261123T224208748352Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 32,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/first-position/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 15,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-control-401-pair-no-lit-20261124T042925Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 13,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-control-529-pair-no-lit-20261124T042925Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 1,
+        "finite_nonzero_update": false,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-401-pair-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 1,
+        "finite_nonzero_update": false,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-401-pair-no-lit-20261124T042925Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 30,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-401-rule-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 30,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 3
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-401-single-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-529-pair-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 3
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-529-pair-no-lit-20261124T042925Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-529-rule-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/heldout-r9-529-single-20261123T225351Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "healthy",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/position-91-pair-20261122T224137Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 31,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/position-91-single-20261122T224137Z/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": null,
+        "used_slots": 3
+      },
+      "numeric_final_observation_available": false,
+      "passed": true,
+      "path": "runs/position-live-01/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": null,
+        "used_slots": 3
+      },
+      "numeric_final_observation_available": false,
+      "passed": true,
+      "path": "runs/position-live-02/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 32,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/position-live-03/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 32,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 1
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "runs/position-single-01/private_score.json"
+    },
+    {
+      "comparisons": {
+        "decision": true,
+        "distinct_states": true,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": true
+      },
+      "expected_from_events": {
+        "decision": "fixed",
+        "distinct_states": 32,
+        "finite_nonzero_update": true,
+        "finite_solve": true,
+        "used_slots": 2
+      },
+      "numeric_final_observation_available": true,
+      "passed": true,
+      "path": "verified/position-rule/private_score.json"
+    }
+  ],
+  "solver_snapshot": [
+    {
+      "actual_sha256": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+      "matched": true,
+      "path": "solver/bose_qstage.py",
+      "recorded_sha256": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207"
+    },
+    {
+      "actual_sha256": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+      "matched": true,
+      "path": "solver/vmc.py",
+      "recorded_sha256": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56"
+    },
+    {
+      "actual_sha256": "b6c73bf5ce43f982d1ba374f5f1a32a3762c7ce0356474b07eb0add284ef64b8",
+      "matched": true,
+      "path": "solver/vmc_k.py",
+      "recorded_sha256": "b6c73bf5ce43f982d1ba374f5f1a32a3762c7ce0356474b07eb0add284ef64b8"
+    },
+    {
+      "actual_sha256": "9e5b09cdf893fc1d9a9b40b78e2c02c25cdd73d65b13a4457541396c72a96ce7",
+      "matched": true,
+      "path": "solver/run_bh_k.py",
+      "recorded_sha256": "9e5b09cdf893fc1d9a9b40b78e2c02c25cdd73d65b13a4457541396c72a96ce7"
+    },
+    {
+      "actual_sha256": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031",
+      "matched": true,
+      "path": "solver/run_bh_pos_colab.py",
+      "recorded_sha256": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031"
+    },
+    {
+      "actual_sha256": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+      "matched": true,
+      "path": "solver/bose_lattice.py",
+      "recorded_sha256": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430"
+    },
+    {
+      "actual_sha256": "319b2af19c5b12522fdefd9e9f66442a6c7ae24a030a8d5e593d2aa99fb8f099",
+      "matched": true,
+      "path": "solver/mom_space.py",
+      "recorded_sha256": "319b2af19c5b12522fdefd9e9f66442a6c7ae24a030a8d5e593d2aa99fb8f099"
+    },
+    {
+      "actual_sha256": "a82b5386a3822d549668a2b4173aa9d52c5a69e6e371f30514650743124f6fd8",
+      "matched": true,
+      "path": "solver/run_fullsum.py",
+      "recorded_sha256": "a82b5386a3822d549668a2b4173aa9d52c5a69e6e371f30514650743124f6fd8"
+    }
+  ],
+  "version_control": {
+    "git_commit": null,
+    "git_metadata_present": false,
+    "note": "No Git metadata was present in the inspected repository; source hashes identify the snapshot."
+  }
+}

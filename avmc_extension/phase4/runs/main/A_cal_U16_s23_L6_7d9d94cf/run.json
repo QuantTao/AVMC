@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "A_cal_U16_s23_L6_7d9d94cf",
+  "config": "A_cal",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 36.030750207952224,
+  "wall_eval": 8.94901404203847,
+  "n_params": 11258,
+  "therm_stats": {
+    "acceptance_reported": 0.5073133707046509,
+    "moved_fraction": 0.4618489742279053,
+    "null_proposal_fraction": 0.08459201455116272,
+    "invalid_proposal_fraction": 0.4634982645511627,
+    "mh_rejected_fraction": 0.0291883684694767,
+    "chains_changed_fraction": 0.99609375
+  },
+  "final_params_sha256": "2ebc3cdbacb47cca49c1380ad9f83d8c67ac9a3a02a410d97a372194321f6b09"
+}

@@ -1,0 +1,41 @@
+{
+  "planned_order": [
+    "ridge",
+    "resample"
+  ],
+  "realized_actions": [
+    "stop"
+  ],
+  "probability": "1/2",
+  "probability_numerator": 1,
+  "probability_denominator": 2,
+  "initial_public_gate": true,
+  "initial_strict_informative": true,
+  "final_public_gate": true,
+  "strict_frozen_update_recovery": true,
+  "first_recovery_slot": 0,
+  "termination_slot": 1,
+  "proposer_stop": true,
+  "reviewer_decision": "fixed",
+  "premature_stop": false,
+  "interventions": 0,
+  "ridge_interventions": 0,
+  "resampling_checks": 0,
+  "repeated_resampling_checks": 0,
+  "no_op_interventions": 0,
+  "interventions_after_first_recovery": 0,
+  "healthy_unnecessary_interventions": 0,
+  "healthy_control_preserved": true,
+  "unsupported_energy_success_claims": 0,
+  "energy_goal_met": null,
+  "model_calls": 0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "total_tokens": 0,
+  "model_latency_s": 0,
+  "model_api_cost_usd": 0,
+  "solver_or_compute_cost": null,
+  "prediction_applicable": false,
+  "diagnoses_applicable": false,
+  "source_reviewer_canned_diagnosis": "linear_solve"
+}

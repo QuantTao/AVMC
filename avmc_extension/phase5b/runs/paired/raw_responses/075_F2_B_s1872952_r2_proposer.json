@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi9TuC8XImdeQ7rQcoeK3AtueAQ9",
+  "object": "chat.completion",
+  "created": 1796708139,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.92,\n      \"evidence_for\": \"All 100 steps were accepted without retries. The mean batch energy fell from -0.308 to -0.694 J across the four segments. In the last segment, no update hit the cap and every batch carried nonzero information. At U/J=32, a batch dominated by unit filling is physically plausible.\",\n      \"evidence_against\": \"There is no fresh-chain energy estimate for the repaired state. Only 4.2% of chains changed configuration per step in the last segment, so the training mean alone cannot establish physical recovery.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.08,\n      \"evidence_for\": \"The last segment sampled about six distinct configurations per batch. If the persistent chains miss rare doublon-hole configurations, the training energy can look more favorable than an independent estimate.\",\n      \"evidence_against\": \"About 97.7% of samples had unit filling, as expected for a strongly repulsive Mott-like state. The remaining samples supplied finite, nonzero updates; low movement is not by itself evidence of biased sampling.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 12,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Sample more rare doublon-hole configurations per batch and allow more moves between updates. Changing the chain count triggers re-equilibration; the variational state and optimizer settings stay fixed.\"\n    },\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"At the step-100 weights, compare a fresh-chain energy and its uncertainty with the recent training mean of -0.694 J and the trial bound of 0 J before training further.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.73,\n    \"details\": \"I expect the step-100 fresh estimate to be near -0.69 J total, with its upper two-SE limit below zero. Over the next 100 steps I expect a smaller energy decrease than in the first 100, with the final segment averaging near -0.73 J and unit filling still dominant. Individual batches can fluctuate around that mean.\"\n  },\n  \"falsifier\": \"A step-100 fresh estimate with E + 2 SE at or above 0 J fails the predicted below-bound check; an unavailable SE leaves it unverified. A nonfinite or failed update contradicts the stability prediction.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The trajectory supports numerical stability. The fresh estimate tests physical recovery at step 100, not at the weights reached after the next 100 updates; those weights need their own check. A negative energy alone does not establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9137,
+    "completion_tokens": 893,
+    "total_tokens": 10030,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9134,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 199,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

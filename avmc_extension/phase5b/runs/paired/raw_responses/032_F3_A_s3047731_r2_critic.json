@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi0QmzPXw2u6DFu37Mbk5DUcAARW",
+  "object": "chat.completion",
+  "created": 1796707578,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"partially_supported\",\n  \"previous_prediction_explanation\": \"All 100 new steps were accepted after the ridge change, and the last solve had an effective ridge of 0.0153 and a finite, nonzero update. The energy decreased as predicted, but the final batch reached \u22122.968 J, about 0.47 J below the \u22122.5 J forecast.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the energy and its standard error on fresh chains at the step-100 weights. Compare the result with the recent training mean of \u22122.965 J and the 0 J trial bound without changing optimizer settings.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The optimizer is taking finite steps with no zero-information batches. In the last segment, 54% of chains changed per batch despite the increased unit-filling weight, so reduced diversity alone does not justify changing the sampler. One fresh-chain estimate and 100 training steps fit the audit, round and optimizer budgets. The estimate tests the state before those steps; it does not certify the resulting weights or establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8930,
+    "completion_tokens": 426,
+    "total_tokens": 9356,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 8927,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 89,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

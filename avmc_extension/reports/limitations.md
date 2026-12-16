@@ -1,0 +1,15 @@
+# Limitations
+
+1. **Sample sizes.** There are 3 development seeds and 2 reserved seeds per family, and the live pilot covers 3 development episodes (one model trial each). No statistical superiority claim is possible. All tables report raw counts.
+2. **Held-out comparison.** It was run with one model trial per case (8 cases per arm). Because no agent declared success, the verification ablation for agents is uninformative. A second trial was not run.
+2b. **Confounded comparison with Phase I.** prompt-v2.0, the reviewer schema and the live environment all changed together. The reversal from over-claiming to under-claiming cannot be attributed to any single factor.
+2c. **Frozen private R9 rule.** It requires an informative final update, which conflicts with the natural-concentration finding. It is kept as frozen, and the conflict is footnoted.
+3. **Platform dependence.** The F2 signatures depend on float32 rounding. On this Mac, seed 81 at lr = 0.1 does not NaN, while it did in the cloud sweep. Mechanism labels are stable, but exact steps and values are not.
+4. **Gate revisions during development.** gates-1.0 → 1.1 → 1.2 were all made on development evidence, before any model call or held-out run, and are recorded in `protocol/CHANGELOG.md`. They are still post-hoc relative to the dev numerical results that motivated them.
+5. **Random baseline.** The 11-action menu with 4 slots has 7,920 ordered sequences per case. Each sequence requires live numerics, so exact enumeration was infeasible. Four reproducible policy seeds per case were used instead. Because the same policy seed gives the same permutation on every case, the random arms are correlated across cases. Gate-coupled random search almost never reaches verified success within 4 slots, because it must hit both a correct repair and `continue_training`.
+6. **Public trial bound.** The bound E ≤ 0 (Mott product state) exists only at unit filling. Elsewhere `trial_upper_bound` is the condensate energy or none. The lower bound −2|J|N is rigorous but loose.
+7. **Scientific outcome at 60 steps.** No sampled arm at any U/J meets δ ≤ 0.001. Only full-sum optimization at U/J = 32 does. "Scientific OK" in the episode scoring therefore means "stable and not worse than the simple trial state". It does not mean ground-state accuracy.
+8. **Literature access.** Most cards are abstract-only or metadata-only. html_partial locations come from an extraction tool and should be spot-checked before citation.
+9. **Agent observation realism.** The F6 case tells the agent that a step-normalization repair was applied earlier. A researcher would know that, but it is still a hint. The menu is fixed, so the agents select among prevalidated interventions. This is not open-ended discovery.
+10. **ESS.** The unchanged evaluator does not return per-draw traces, so the effective sample size is not estimated. Chain movement (frozen chains, acceptance) and between-chain SE are reported instead.
+11. **Small rings.** Nothing here bears on the thermodynamic superfluid–Mott transition.

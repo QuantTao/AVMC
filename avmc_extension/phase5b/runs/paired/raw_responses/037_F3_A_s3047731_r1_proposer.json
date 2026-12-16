@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Esi1Ucz94ndCaOT3RWcxjekmElxf3",
+  "object": "chat.completion",
+  "created": 1796707644,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"singular_linear_solve\",\"probability\":0.49,\"evidence_for\":\"The step produced lr_applied=nan, raw/applied update norms nan, cond_T_plus_ridge=inf, ridge_effective=0, and rank_min=168 with a large sample-space metric, consistent with an ill-conditioned or singular SR/MinSR linear system. The literature cards note pseudo-inverse/ridge remedies for rank-deficient T.\",\"evidence_against\":\"Acceptance and moved_fraction are nonzero, and the energy is finite, so the sampler and forward pass are not completely broken. Also the batch is diverse (distinct_mean 199), which argues against a totally collapsed one-state T=0 case.\"},{\"label\":\"poor_mixing\",\"probability\":0.26,\"evidence_for\":\"Acceptance_reported is only ~0.53 with moved_fraction ~0.48 and high energy variance, so chains may be correlated or insufficiently equilibrated for stable metric estimates. Poor mixing can inflate condition numbers and destabilize the update even when the energy looks finite.\",\"evidence_against\":\"Distinct_states is high (199/256) and chains_changed is ~0.996, which is much healthier than a severely frozen sampler. The problem appears in the solve rather than obviously in the sampler alone.\"},{\"label\":\"missing_regularization\",\"probability\":0.18,\"evidence_for\":\"The effective ridge is exactly 0.0 and the solver is using plain solve rather than pinv, which is risky for MinSR/SR when the metric is noisy or rank-deficient. The evidence and literature explicitly suggest damping or pseudo-inverse handling for small eigenvalues.\",\"evidence_against\":\"A ridge-free solve can still work if the batch is well conditioned; the current metric rank is not tiny relative to the sample space, so regularization may not be the only issue.\"},{\"label\":\"estimator_error\",\"probability\":0.07,\"evidence_for\":\"NaNs appear in lr_applied and update norms while energies remain finite, which can happen if a downstream estimator or normalization term is malformed. The zero_info_fraction is 0.0, so the update path is using nontrivial statistics that could be miscomputed.\",\"evidence_against\":\"The failure signature is tightly aligned with linear algebra degeneracy (cond infinite, ridge zero) rather than a broad measurement bug. No evidence of nonfinite energies or obviously corrupted observables.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_solver\",\"args\":{\"solve\":\"pinv\"},\"semantics\":\"setting\",\"intended_effect\":\"Switch the SR/MinSR linear solve to a pseudo-inverse path so near-null directions are truncated instead of producing NaN updates.\"},{\"name\":\"set_ridge\",\"args\":{\"shift\":0.01,\"abs_ridge\":0.0},\"semantics\":\"setting\",\"intended_effect\":\"Add modest diagonal damping to stabilize the metric inversion while keeping the shift small enough to preserve learning signal.\"},{\"name\":\"set_step_cap\",\"args\":{\"cap\":0.5},\"semantics\":\"setting\",\"intended_effect\":\"Limit any recovered update norm so the next step cannot explode if the solve is still poorly conditioned.\"}],\"train_steps\":12,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":18.9,\"details\":\"With pseudo-inverse plus modest ridge and a finite step cap, the next updates should become finite and conservative. I expect the batch energy to drop from 24.77 to roughly the high teens over 12 steps, though not yet near convergence; variance should remain sizable but update NaNs should disappear.\"},\"falsifier\":\"If after the intervention the next fresh batch still reports lr_applied=nan or applied_update_norm=nan, or if the energy rises above the current 24.77 without any finite accepted step, then the singular-solve diagnosis is wrong or incomplete.\",\"claim\":\"unresolved\",\"claim_justification\":\"The current run is numerically unhealthy but not enough evidence exists to claim convergence or physical recovery. A finite energy with NaN update scaling points to a fixable optimizer pathology, so the honest outcome before another audited update is unresolved.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 6649,
+    "completion_tokens": 867,
+    "total_tokens": 7516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

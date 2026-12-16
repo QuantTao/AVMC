@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-EshsHyc1MBBjKv81PCgkLKHvCKOK5",
+  "object": "chat.completion",
+  "created": 1796707073,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"excessive_step_size\",\"probability\":0.7,\"evidence_for\":\"Step 1 produced an enormous negative energy spike (-1.37e12) immediately after a large raw update (~7.3e10) with lr\u22480.1 and no cap, followed by NaNs at step 2. Param norm also exploded from ~22.6 to ~46.2 then ~7.3e10, consistent with an unstable step size rather than a benign convergence pattern.\",\"evidence_against\":\"The first step accepted and the sampler still had nonzero acceptance/movement, so the failure is not purely a dead sampler; also the cond median improved from ~1.43e4 to ~7.7e3 before the NaN, suggesting the instability may be intertwined with solver/conditioning issues.\"},{\"label\":\"missing_regularization\",\"probability\":0.18,\"evidence_for\":\"The solver is running with abs_ridge=0 and shift=0.01 only, while the trajectory shows extremely large updates and then NaNs, which is compatible with insufficient damping for an ill-conditioned SR/MinSR system. Literature cards emphasize ridge/damping as stabilizers in similar VMC optimizers.\",\"evidence_against\":\"A modest shift is already present, and the dominant symptom is a catastrophic update magnitude at high lr; that points more directly to step size than to pure regularization absence.\"},{\"label\":\"poor_mixing\",\"probability\":0.07,\"evidence_for\":\"Acceptance fell sharply from ~0.53 to ~0.14 and moved_fraction to ~0.095 by step 1, indicating worsening chain movement; poor mixing can degrade the SR metric and update quality.\",\"evidence_against\":\"Distinct states remained high (199 then 86) and zero_info_fraction was still 0 before the NaN, so the batch was not yet collapsed by sampling. The failure happens too abruptly to be explained by mixing alone.\"},{\"label\":\"singular_linear_solve\",\"probability\":0.05,\"evidence_for\":\"The update path is MinSR/SR-like with condition numbers in the 7e3-1e4 range, then NaN appears at step 2 with zero_info_fraction=1.0 and rank/cond becoming NaN, which is consistent with a linear solve that became numerically singular or undefined.\",\"evidence_against\":\"The system did not show a clear zero-rank collapse before the failure; the rank_min was still 85 at step 1 and the update magnitude was already huge, so solve singularity may be a downstream consequence rather than the root cause.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_step_cap\",\"args\":{\"cap\":0.5},\"semantics\":\"setting\",\"intended_effect\":\"Bound the SR/MinSR direction to prevent runaway parameter jumps and test whether the catastrophic energy excursion is primarily a step-norm instability.\"},{\"name\":\"set_ridge\",\"args\":{\"shift\":0.02,\"abs_ridge\":0.001},\"semantics\":\"setting\",\"intended_effect\":\"Increase numerical damping to improve conditioning of the sample-space solve and reduce sensitivity to noisy or near-singular metric directions.\"},{\"name\":\"set_lr\",\"args\":{\"peak\":0.02},\"semantics\":\"setting\",\"intended_effect\":\"Lower the effective learning rate substantially while keeping optimization active, aiming to preserve finite updates and recover a stable descent regime.\"},{\"name\":\"probe_batch\",\"args\":{},\"semantics\":\"evidence\",\"intended_effect\":\"Check whether the current weights still admit a finite diverse batch and whether the metric/update statistics remain well-defined before committing more training.\"}],\"train_steps\":20,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":-0.5,\"details\":\"With a smaller peak lr, added ridge, and a moderate step cap, the next short block should avoid NaNs and should move the batch energy downward from the present unstable regime. I expect a finite fresh batch and a final batch energy below 0, but not close to variational convergence yet.\"},\"falsifier\":\"If the probe batch still returns NaN/zero-info despite the intervention, or if 20 training steps produce continued NaNs, zero acceptance, or a higher finite batch energy than the current best batch, then the diagnosis of step-size/conditioning instability is false.\",\"claim\":\"numerical_recovery\",\"claim_justification\":\"The current failure mode is numerical rather than physical: the run produced finite updates before diverging to NaN, and the most plausible remedy is stabilization via lower lr plus stronger damping/capping. I am not claiming convergence or physical recovery because the present trajectory is far from a trustworthy optimum and the exact ground-state level is unknown.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7128,
+    "completion_tokens": 982,
+    "total_tokens": 8110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

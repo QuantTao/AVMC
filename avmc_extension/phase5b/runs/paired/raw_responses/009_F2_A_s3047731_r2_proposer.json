@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EshtfkmdjNONn0EhiklJWPGTBBLKd",
+  "object": "chat.completion",
+  "created": 1796707159,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.85,\n      \"evidence_for\": \"After rollback and step control, all 100 steps were accepted. The last 25 averaged -0.646 J, with no cap hits or zero-information batches. At U/J = 32, concentration near unit filling is physically plausible.\",\n      \"evidence_against\": \"The energy comes from persistent training chains. The last two segment means agree, but that does not establish either an unbiased energy or convergence.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.12,\n      \"evidence_for\": \"Only 4.5% of chains changed per batch in the last segment. With four sweeps, rare doublon-hole configurations may be sampled at the wrong frequency.\",\n      \"evidence_against\": \"At 97.2% unit filling, few changed chains are expected even at equilibrium. The batches still contained multiple configurations and produced finite, nonzero updates.\"\n    },\n    {\n      \"label\": \"poor_variational_state\",\n      \"probability\": 0.03,\n      \"evidence_for\": \"The mean energy improved by only 0.007 J between the last two segments while the local-energy variance remained above 3 J\u00b2. The state may still assign inaccurate amplitudes to rare configurations.\",\n      \"evidence_against\": \"The variance is still declining, and the small difference in segment means is within batch fluctuations. There is no evidence yet of a persistent variational limit.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Test the -0.646 J training mean against a fresh-chain estimate and its uncertainty at step 100, before further updates change the state.\"\n    },\n    {\n      \"name\": \"set_sampling\",\n      \"args\": {\n        \"chains\": 512,\n        \"sweeps\": 12,\n        \"p_local\": 0.5\n      },\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Double the number of chains to sample more rare defects per update and allow more moves between batches. Retain the proposal mixture, learning rate schedule, ridge and cap.\"\n    }\n  ],\n  \"train_steps\": 100,\n  \"prediction\": {\n    \"energy_trend\": \"decrease\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -0.7,\n    \"details\": \"I expect the step-100 fresh estimate to be within 0.15 J of -0.65 J, with its upper two-SE limit below zero. Over the next 100 steps I expect a modest decrease, with the final 25-batch mean between -0.78 and -0.62 J rather than another large transient.\"\n  },\n  \"falsifier\": \"A fresh estimate above -0.45 J with SE below 0.05 J would contradict the interpretation that the late training mean represents the state. Any nonfinite step would falsify the stability prediction; a final 25-batch mean above -0.62 J would falsify the predicted energy range.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"The replay establishes finite optimizer steps. A fresh-chain measurement is needed to support physical recovery, and a negative energy alone would not establish convergence.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9004,
+    "completion_tokens": 1076,
+    "total_tokens": 10080,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9001,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 328,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

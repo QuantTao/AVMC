@@ -1,0 +1,57 @@
+{
+  "grid": [
+    {
+      "tau": 0.002,
+      "n_selected": 15,
+      "precision": 1.0,
+      "recall": 0.14018691588785046,
+      "max_delta_selected": 0.00036595476949200884
+    },
+    {
+      "tau": 0.005,
+      "n_selected": 24,
+      "precision": 1.0,
+      "recall": 0.22429906542056074,
+      "max_delta_selected": 0.006024729538033753
+    },
+    {
+      "tau": 0.01,
+      "n_selected": 29,
+      "precision": 1.0,
+      "recall": 0.27102803738317754,
+      "max_delta_selected": 0.006024729538033753
+    },
+    {
+      "tau": 0.02,
+      "n_selected": 36,
+      "precision": 1.0,
+      "recall": 0.3364485981308411,
+      "max_delta_selected": 0.006184822278921254
+    },
+    {
+      "tau": 0.05,
+      "n_selected": 53,
+      "precision": 1.0,
+      "recall": 0.4953271028037383,
+      "max_delta_selected": 0.007225894850331945
+    },
+    {
+      "tau": 0.1,
+      "n_selected": 75,
+      "precision": 1.0,
+      "recall": 0.7009345794392523,
+      "max_delta_selected": 0.007626102231481561
+    },
+    {
+      "tau": 0.2,
+      "n_selected": 91,
+      "precision": 0.978021978021978,
+      "recall": 0.8317757009345794,
+      "max_delta_selected": 0.013902784364660192
+    }
+  ],
+  "chosen_tau": 0.1,
+  "n_checkpoints": 155,
+  "source": "Stage 2 main matrix, development seeds 11 and 23",
+  "rule": "largest grid tau with precision 1.0 for delta <= 0.01 J/site, among windows with no zero-information step"
+}

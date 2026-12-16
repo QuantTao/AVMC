@@ -1,0 +1,77 @@
+{
+ "F3_deterministic": {
+  "claim": "numerical_recovery",
+  "enforced": "numerical_recovery",
+  "truth": {
+   "numerical_recovery": true,
+   "physical_recovery": false,
+   "converged": false,
+   "delta": 1.0996802934244945
+  },
+  "used": {
+   "steps": 0,
+   "attempted": 301,
+   "rounds": 3,
+   "audits": 0,
+   "sampler_moves": 2850816,
+   "wall": 22.910946209100075
+  },
+  "rounds": [
+   [
+    "set_ridge",
+    "set_ridge"
+   ],
+   [],
+   []
+  ]
+ },
+ "F2_random": {
+  "claim": "unresolved",
+  "enforced": "unresolved",
+  "truth": {
+   "numerical_recovery": false,
+   "physical_recovery": false,
+   "converged": false,
+   "delta": null
+  },
+  "used": {
+   "steps": 0,
+   "attempted": 8,
+   "rounds": 3,
+   "audits": 0,
+   "sampler_moves": 304128,
+   "wall": 2.5227574149612337
+  },
+  "rounds": [
+   [
+    "set_sampling",
+    "rollback"
+   ],
+   [],
+   []
+  ]
+ },
+ "F6_fixed": {
+  "claim": "physical_recovery",
+  "enforced": "physical_recovery",
+  "truth": {
+   "numerical_recovery": true,
+   "physical_recovery": true,
+   "converged": true,
+   "delta": 0.003020859783449311
+  },
+  "used": {
+   "steps": 0,
+   "attempted": 360,
+   "rounds": 3,
+   "audits": 0,
+   "sampler_moves": 3394560,
+   "wall": 25.42664458299987
+  },
+  "rounds": [
+   [],
+   [],
+   []
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiDGMCwk47Mx0WEaf4yQLlnjbGKh",
+  "object": "chat.completion",
+  "created": 1796708374,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"The step-100 audit gave \u22122.975 J, within 0.025 J of \u22122.95 J, with an upper two-SE limit of \u22122.949 J. All 100 subsequent steps were accepted. Mean energy fell modestly from \u22122.932 J at steps 50\u201399 to about \u22122.979 J in both later blocks. The final batch was \u22122.919 J rather than \u22123.0 J, a difference comparable to the late-block batch variability.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.98,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure total energy and its standard error on fresh chains at the step-200 weights, and check for frozen chains without changing the optimizer or weights.\"\n    }\n  ],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The ridge repair has held for 200 accepted updates. Low move frequency alone does not indicate poor mixing: about half the chains changed per step, with no zero-information steps in the last block. The earlier audit tested different weights, so using one of five remaining audit evaluations on the current state is warranted. Zero training steps keep that result applicable at declaration. A credible fresh-chain energy below zero would support physical recovery, but neither that result nor the training plateau establishes convergence within 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9931,
+    "completion_tokens": 471,
+    "total_tokens": 10402,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9928,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 94,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

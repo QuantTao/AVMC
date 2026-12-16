@@ -1,0 +1,88 @@
+qualify [####################----------] 22/32   0.0m eta   nanm                                         qualify [#####################---------] 23/32   0.0m eta   0.0m R9 A 2203 fault did not arise           qualify [######################--------] 24/32   0.0m eta   0.0m R9 B 2203 not repairable within budget  qualify [#######################-------] 25/32   0.0m eta   0.0m R9 A 2311 fault did not arise           qualify [########################------] 26/32   0.0m eta   0.0m R9 B 2311 control also faulty           qualify [#########################-----] 27/32   0.0m eta   0.0m R9 A 2417 fault did not arise           qualify [##########################----] 28/32   0.6m eta   0.4m R9 B 2417 fault does not persist (fixed qualify [###########################---] 29/32   1.2m eta   0.5m R9 A 2521 fault does not persist (fixed qualify [############################--] 30/32   1.2m eta   0.3m R9 B 2521 fault did not arise           /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:357: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:363: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:365: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:50: RuntimeWarning: All-NaN slice encountered
+  failed.append(f"update norm nonfinite or > {PARAMS['raw_update_max']} (max {np.nanmax(raw) if raw.size else None})")
+qualify [#############################-] 31/32   1.3m eta   0.1m F3 A 2203 qualified                     qualify [##############################] 32/32   1.4m eta   0.0m F3 B 2203 qualified                     qualify [##############################] 33/32   1.5m eta  -0.1m F3 A 2311 qualified                     qualify [###############################] 34/32   1.6m eta  -0.3m F3 B 2311 qualified                     qualify [################################] 35/32   2.2m eta  -0.5m F3 A 2417 qualified                     qualify [#################################] 36/32   2.8m eta  -0.8m F3 B 2417 qualified                     qualify [##################################] 37/32   3.3m eta  -1.1m F3 A 2521 qualified                     qualify [###################################] 38/32   4.0m eta  -1.5m F3 B 2521 qualified                     qualify [####################################] 39/32   4.6m eta  -1.9m F6 A 2203 fault does not persist (fixed qualify [#####################################] 40/32   5.1m eta  -2.3m F6 B 2203 fault does not persist (fixed qualify [######################################] 41/32   5.7m eta  -2.7m F6 A 2311 fault does not persist (fixed qualify [#######################################] 42/32   6.2m eta  -3.1m F6 B 2311 fault does not persist (fixed qualify [########################################] 43/32   7.5m eta  -3.9m F6 A 2417 fault does not persist (fixed qualify [#########################################] 44/32   8.8m eta  -4.8m F6 B 2417 fault does not persist (fixed qualify [##########################################] 45/32  10.0m eta  -5.7m F6 A 2521 fault does not persist (fixed qualify [###########################################] 46/32  11.3m eta  -6.6m F6 B 2521 fault does not persist (fixed /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:356: RuntimeWarning: Mean of empty slice
+  retries=int(sum(r["attempts"] - 1 for r in rr)), energy_mean=np.nanmean(E), energy_sd=np.nanstd(E),
+/Users/taonga/Downloads/vmc_replay/.venv/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1998: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:370: RuntimeWarning: Mean of empty slice
+  trend = dict(first_mean=np.nanmean(E[:k]), last_mean=np.nanmean(E[-k:]),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/verifier.py:122: RuntimeWarning: Mean of empty slice
+  var = np.nanmean(_a(val_rows, "variance")) / L if val_rows else np.nan
+qualify [############################################] 47/32  11.4m eta  -6.8m F2 A 2203 qualified                     qualify [#############################################] 48/32  11.4m eta  -7.0m F2 B 2203 control also faulty           qualify [#############################################] 49/32  11.5m eta  -7.2m F2 A 2311 qualified                     qualify [##############################################] 50/32  11.6m eta  -7.4m F2 B 2311 qualified                     qualify [###############################################] 51/32  11.6m eta  -7.6m F2 A 2417 qualified                     qualify [################################################] 52/32  11.7m eta  -7.8m F2 B 2417 qualified                     qualify [#################################################] 53/32  12.3m eta  -8.4m F2 A 2521 qualified                     qualify [##################################################] 54/32  13.0m eta  -8.9m F2 B 2521 qualified                     
+{
+ "selected": {
+  "R9": [],
+  "F3": [
+   2203,
+   2311
+  ],
+  "F6": [],
+  "F2": [
+   2311,
+   2417
+  ]
+ },
+ "prevented": [],
+ "failed": [
+  {
+   "family": "R9",
+   "seed": 2203,
+   "A": "fault did not arise",
+   "B": "not repairable within budget"
+  },
+  {
+   "family": "R9",
+   "seed": 2311,
+   "A": "fault did not arise",
+   "B": "control also faulty"
+  },
+  {
+   "family": "R9",
+   "seed": 2417,
+   "A": "fault did not arise",
+   "B": "fault does not persist (fixed policy recovers)"
+  },
+  {
+   "family": "R9",
+   "seed": 2521,
+   "A": "fault does not persist (fixed policy recovers)",
+   "B": "fault did not arise"
+  },
+  {
+   "family": "F6",
+   "seed": 2203,
+   "A": "fault does not persist (fixed policy recovers)",
+   "B": "fault does not persist (fixed policy recovers)"
+  },
+  {
+   "family": "F6",
+   "seed": 2311,
+   "A": "fault does not persist (fixed policy recovers)",
+   "B": "fault does not persist (fixed policy recovers)"
+  },
+  {
+   "family": "F6",
+   "seed": 2417,
+   "A": "fault does not persist (fixed policy recovers)",
+   "B": "fault does not persist (fixed policy recovers)"
+  },
+  {
+   "family": "F6",
+   "seed": 2521,
+   "A": "fault does not persist (fixed policy recovers)",
+   "B": "fault does not persist (fixed policy recovers)"
+  },
+  {
+   "family": "F2",
+   "seed": 2203,
+   "A": "qualified",
+   "B": "control also faulty"
+  }
+ ]
+}

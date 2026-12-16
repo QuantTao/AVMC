@@ -1,0 +1,14 @@
+{
+  "stage1_audit": true,
+  "stage2_reproduction": {
+    "A": true,
+    "B": true
+  },
+  "agent_selection_frozen": true,
+  "smoke_test": true,
+  "branches_total": 148,
+  "branches_done": 148,
+  "branches_started": 148,
+  "terminated_branches": 60,
+  "llm_calls": 0
+}

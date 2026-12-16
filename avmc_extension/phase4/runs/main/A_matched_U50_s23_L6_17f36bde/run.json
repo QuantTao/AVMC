@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "A_matched_U50_s23_L6_17f36bde",
+  "config": "A_matched",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 83.70075683295727,
+  "wall_eval": 12.226524999947287,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.5098958611488342,
+    "moved_fraction": 0.4628385603427887,
+    "null_proposal_fraction": 0.08544270694255829,
+    "invalid_proposal_fraction": 0.45779949426651,
+    "mh_rejected_fraction": 0.03230468928813934,
+    "chains_changed_fraction": 1.0
+  },
+  "final_params_sha256": "f8f75c83fc44fdb1ce9116d9a4fc2c01fe3775450ba505873b2eee8147591c1b"
+}

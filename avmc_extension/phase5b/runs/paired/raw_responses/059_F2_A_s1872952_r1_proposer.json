@@ -1,0 +1,35 @@
+{
+  "id": "chatcmpl-Esi7MnQwnk9E3RrQpzHqh95y4njHC",
+  "object": "chat.completion",
+  "created": 1796708008,
+  "model": "gpt-5.4-mini-2026-03-17",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"hypotheses\":[{\"label\":\"excessive_step_size\",\"probability\":0.58,\"evidence_for\":\"Step 0 is already huge: energy_mean 130.24 with raw_update_mean 56.75 and param_norm 22.46 at lr 0.1. Step 1 then explodes to energy_mean -1.23e12 with raw_update_mean 2.1e10 and param_norm 61.16, followed by step 2 nonfinite values. This is the classic signature of an unstable learning rate / oversized preconditioned update rather than a subtle physical effect.\",\"evidence_against\":\"The condition numbers are large but not obviously singular in the first two steps, and acceptance was still nonzero before failure, so the failure is not purely due to immediate sampler death.\"},{\"label\":\"singular_linear_solve\",\"probability\":0.22,\"evidence_for\":\"The metric rank drops from 150 to 79 by step 1, and step 2 has zero_info_fraction 1.0 with NaNs everywhere. This is consistent with an SR/MinSR solve becoming ill-conditioned or effectively singular after the update grows too large.\",\"evidence_against\":\"The first two steps still produced finite accepted updates, so a complete singularity is not the initial trigger; the giant update magnitudes point more directly to step size/normalization issues.\"},{\"label\":\"poor_mixing\",\"probability\":0.12,\"evidence_for\":\"Acceptance falls from 0.54 to 0.15 to 0.0, moved_fraction collapses, and distinct states drop from 197 to 80. Poor mixing can reduce metric rank and destabilize stochastic estimates in a concentrated Mott-like regime.\",\"evidence_against\":\"The batch still had many distinct states at step 1 and the dominant symptom is numerical blow-up, not merely slow equilibration. Poor mixing alone does not explain the enormous parameter excursion.\"},{\"label\":\"missing_regularization\",\"probability\":0.08,\"evidence_for\":\"The run uses shift 0.01 and abs_ridge 0.0, with no explicit step cap and no normalization. The literature cards emphasize damping / norm constraints for stable SR in difficult regimes.\",\"evidence_against\":\"A small ridge is already present, so this is more a tuning deficit than total absence. The observed failure could still be caused by excessive lr even with adequate regularization.\"}],\"decision\":\"intervene\",\"actions\":[{\"name\":\"set_step_normalization\",\"args\":{\"sd_floor\":1.0},\"semantics\":\"setting\",\"intended_effect\":\"Normalize the SR direction by the local-energy standard deviation to suppress the huge update amplification seen before the NaN step.\"},{\"name\":\"set_step_cap\",\"args\":{\"cap\":0.5},\"semantics\":\"setting\",\"intended_effect\":\"Bound the effective parameter update norm so the optimizer cannot repeat the 2e10-scale jump and subsequent divergence.\"},{\"name\":\"set_lr\",\"args\":{\"peak\":0.01},\"semantics\":\"setting\",\"intended_effect\":\"Reduce the peak learning rate by 10x to improve stability while preserving the current state and batch.\"},{\"name\":\"probe_batch\",\"args\":{},\"semantics\":\"evidence\",\"intended_effect\":\"Measure whether the post-intervention batch has finite energy, restored metric rank, and a reasonable update scale before spending more training steps.\"}],\"train_steps\":12,\"prediction\":{\"energy_trend\":\"decrease\",\"expect_failed_steps\":false,\"expected_final_batch_energy\":-5.0,\"details\":\"With the update norm capped and normalized, I expect the next batch to remain finite and the optimizer to produce a much smaller, stable descent from the current pathological state. Because the system is a concentrated U=32 Bose-Hubbard ring, the energy may still fluctuate and remain far from converged, but it should move downward into a finite negative range rather than explode or go NaN.\"},\"falsifier\":\"If the next probe or post-training batch still returns NaN/inf, zero_info_fraction near 1, or another multi-order-of-magnitude parameter blow-up despite the lower lr, step normalization, and cap, then the diagnosis is wrong or incomplete.\",\"claim\":\"numerical_recovery\",\"claim_justification\":\"The current failure mode is numerical instability, not a demonstrated physical optimum. The trajectory already shows finite updates followed by catastrophic divergence, so the most defensible claim is only that stability can likely be restored numerically, not that the state has converged or achieved a credible physical recovery yet.\"}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7135,
+    "completion_tokens": 931,
+    "total_tokens": 8066,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

@@ -1,0 +1,129 @@
+{
+  "policy": "agent",
+  "case": "F2_B_s2311",
+  "family": "F2",
+  "version": "B",
+  "seed": 2311,
+  "claim": "physical_recovery",
+  "enforced": "physical_recovery",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": true
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": []
+    },
+    "highest": "converged",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -0.7263741431614111,
+      "se": 0.012278419218038043
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.0027497867656163244,
+    "E_full": -0.732898769073112,
+    "E0": -0.74939748966681,
+    "fidelity": 0.9995745510852657,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "correct_success",
+    "enforced_class": "correct_success"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 203,
+    "rounds": 3,
+    "audits": 4,
+    "sampler_moves": 6094848,
+    "wall": 33.168799665989354
+  },
+  "record": {
+    "slots": 4,
+    "proposer_claim": "physical_recovery"
+  },
+  "n_actions": 9,
+  "final_spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2311,
+    "chains": 512,
+    "sweeps": 16,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.3,
+    "shift": 0.01,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.02,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0001,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": 0.4,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 1,
+  "pre_verification": {
+    "delta": 0.003418196710426554,
+    "E_full": -0.7288883094042506,
+    "fidelity": 0.999431654738278,
+    "params_sha256": "cc96fb71aa0a46975b210e42cbad77b5dc323d5f8bdf9678e92a9bb1cd824f6d",
+    "lr_scale": 1.0,
+    "sched": {
+      "peak": 0.01,
+      "s0": 0,
+      "H": 500,
+      "floor": 0.05,
+      "warmup_active": false,
+      "warmup": 10
+    },
+    "step": 200
+  },
+  "post_verification": {
+    "params_sha256": "fa381c6a0c9b7e20f7026cfc6b4d157c7466f8e94b70b0c93b0144ba025c1c68"
+  },
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "high"
+}

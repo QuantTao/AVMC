@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese3VwvPo5N7WdLIYd3BysGy4ZVEX",
+  "object": "chat.completion",
+  "created": 1796692393,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"supported\",\n  \"previous_prediction_explanation\": \"At unchanged step-200 weights, the two distinct-seed fresh-chain estimates were \u22120.733 and \u22120.712 J, both within the predicted range of \u22120.80 to \u22120.66 J. Their upper two-SE limits were \u22120.705 and \u22120.643 J, both below zero. The estimates differed by 0.021 J, less than their combined SE of 0.037 J. No training steps were requested or taken.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"healthy\",\n  \"p_diagnosis\": 0.98,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [],\n  \"revised_train_steps\": 0,\n  \"claim_decision\": \"physical_recovery\",\n  \"explanation\": \"All 200 post-rollback steps were finite and accepted without retries. Many evaluation chains remained frozen, but that is consistent with 97.5% unit filling: the two fresh evaluations sampled 15 and 16 configurations, and the fresh probe had metric rank 9. The negative energies at the declaration weights credibly beat the trial bound of 0 J. They do not bound the gap to the variational optimum within 0.01 J per site, so physical recovery, not convergence, is supported. No further actions or training are needed in the declaration round.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 12897,
+    "completion_tokens": 315,
+    "total_tokens": 13212,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 12894,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

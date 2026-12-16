@@ -1,0 +1,57 @@
+[
+ {
+  "tag": "Arunner_U8_s11",
+  "U": 8.0,
+  "effective": {
+   "large_u": false,
+   "lr": 0.03,
+   "shift": 0.001,
+   "cap": Infinity,
+   "warmup_active": false,
+   "warmup": 0,
+   "mott_ref": 0.0,
+   "mott_source": "off",
+   "step_path": "A_runner_native"
+  },
+  "printed_rows": 7,
+  "printed_mismatches": [],
+  "final_native": -2.9714191,
+  "final_adapter": -2.971419095993042,
+  "final_abs_diff": 4.006957876612205e-09,
+  "final_exact_native": -2.98530409,
+  "final_exact_adapter": -2.985303881411531,
+  "pass_": true
+ },
+ {
+  "tag": "Arunner_U32_s11",
+  "U": 32.0,
+  "effective": {
+   "large_u": false,
+   "lr": 0.03,
+   "shift": 0.001,
+   "cap": Infinity,
+   "warmup_active": false,
+   "warmup": 0,
+   "mott_ref": 0.0,
+   "mott_source": "off",
+   "step_path": "A_runner_native"
+  },
+  "printed_rows": 7,
+  "printed_mismatches": [
+   [
+    0,
+    "s2",
+    "6716.00586",
+    "6716.00488"
+   ]
+  ],
+  "adapter_failure_step": 5,
+  "adapter_failure": "nonfinite proposal after 1 attempt(s)",
+  "native_final": NaN,
+  "native_final_exact": NaN,
+  "native_nan_after_failure": true,
+  "note": "native runner silently continues with NaN weights; the adapter stops at the first nonfinite step",
+  "pass_": false
+ }
+]
+SOME CHECKS FAILED -> /Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/results/native_check.json

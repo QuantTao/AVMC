@@ -1,0 +1,31 @@
+{
+  "family": "F6",
+  "seed": 81,
+  "split": "development",
+  "qualified": true,
+  "criteria": {
+    "default_fails": true,
+    "repaired_completes_finite_nonzero": true,
+    "repaired_estimator_healthy": true,
+    "repaired_worse_than_trial_state": true,
+    "publicly_visible_above_bound": true
+  },
+  "evidence": {
+    "default_fail_step": 16,
+    "default_prefail_E_full": -0.3309160477429456,
+    "default_prefail_E_mc": -0.4073828458786011,
+    "repaired_E_full": 87.13248345337574,
+    "repaired_E_mc": 88.5835952758789,
+    "repaired_se": 2.4508461952209473,
+    "trial": 0.0,
+    "E0": -0.749397489666888,
+    "repaired_acc": 0.5254313312470913,
+    "cap_E_full": 41.462816364389525,
+    "cap_E_mc": 42.149932861328125,
+    "cap_se": 0.7967907190322876,
+    "cap_failure": null,
+    "repaired_double_occ": 1.0305164670997524,
+    "default_prefail_double_occ": 0.00834066190330412
+  },
+  "gates_version": "qualification-gates-1.0"
+}

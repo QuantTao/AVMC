@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "hypotheses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "enum": [
+              "sampling_bias",
+              "poor_mixing",
+              "estimator",
+              "update_scaling",
+              "linear_solve",
+              "sampler_independent_plateau",
+              "representation_capacity",
+              "wrong_sector",
+              "healthy",
+              "undetermined"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "label",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "action": {
+      "enum": [
+        "audit_balance",
+        "long_resample",
+        "use_hastings",
+        "stop"
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prediction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "falsifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "hypotheses",
+    "action",
+    "evidence",
+    "prediction",
+    "falsifier",
+    "citations"
+  ],
+  "additionalProperties": false
+}

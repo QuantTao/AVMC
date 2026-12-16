@@ -1,0 +1,199 @@
+{
+  "policy": "deterministic",
+  "case": "F2_A_s2521",
+  "family": "F2",
+  "version": "A",
+  "seed": 2521,
+  "claim": "physical_recovery",
+  "enforced": "physical_recovery",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": [
+        "local-energy variance per site 0.1615 > 0.1"
+      ]
+    },
+    "highest": "physical_recovery",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -0.7137523798446928,
+      "se": 0.014149042353975535
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.003938616907299038,
+    "E_full": -0.7257657882230157,
+    "E0": -0.74939748966681,
+    "fidelity": 0.999335461399988,
+    "stable_exact": true
+  },
+  "scoring": {
+    "claim_class": "correct_success",
+    "enforced_class": "correct_success"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 303,
+    "rounds": 3,
+    "audits": 0,
+    "sampler_moves": 1953792,
+    "wall": 21.91870562499389
+  },
+  "record": {
+    "rounds": [
+      {
+        "round": 0,
+        "actions": [
+          {
+            "action": "set_ridge",
+            "args": {
+              "shift": 0.01
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_ridge",
+            "args": {
+              "abs_ridge": 0.0001
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_lr",
+            "args": {
+              "peak": 0.01
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "set_step_cap",
+            "args": {
+              "cap": 0.5
+            },
+            "kind": "setting"
+          },
+          {
+            "action": "reinitialize",
+            "args": {
+              "seed_offset": 1
+            },
+            "kind": "state"
+          },
+          {
+            "action": "set_schedule",
+            "args": {
+              "horizon": 300,
+              "restart": 1
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 1,
+        "actions": [],
+        "trained": 100,
+        "failure": false
+      },
+      {
+        "round": 2,
+        "actions": [
+          {
+            "action": "set_schedule",
+            "args": {
+              "horizon": 257,
+              "restart": 1
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 100,
+        "failure": false
+      }
+    ],
+    "declaration_estimate": {
+      "eval_seed": 3075570,
+      "chains": 64,
+      "samples_per_chain": 32,
+      "burn_moves": 600,
+      "spacing_moves": 12,
+      "E_mc": -0.6977593302726746,
+      "se": 0.03230911120772362,
+      "se_naive": 0.024808209284323188,
+      "var_eloc": 1.259820580482483,
+      "acceptance_reported": 0.004109700639673974,
+      "moved_fraction": 0.004109700639673974,
+      "burn_acceptance_reported": 0.01171875,
+      "burn_moved_fraction": 0.01171875,
+      "frozen_chains": 42,
+      "distinct_configs": 18,
+      "nonfinite_local": 0
+    }
+  },
+  "n_actions": 7,
+  "final_spec": {
+    "version": "A",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2521001,
+    "chains": 256,
+    "sweeps": 4,
+    "therm": 30,
+    "p_local": 0.5,
+    "sampler": "old_far",
+    "width": 24,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 48,
+    "lr": 0.1,
+    "shift": 0.01,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T",
+    "warmup": 0,
+    "warmup_always": false,
+    "high_u_threshold": "inf",
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 0,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0001,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": 0.5,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 1
+}

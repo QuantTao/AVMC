@@ -1,0 +1,100 @@
+{
+  "version": "p4-sources-1.0",
+  "generated": "2026-11-28",
+  "note": "Confirmed by Taonga on 2026-11-28: originals are the files in vmc_replay/solver/ (bose_qstage.py 6715..., run_bh_pos_colab.py 5baf..., vmc.py bfa3...); enhanced are run_bh_pos_colab(5)(1).py, vmc.py (Aug 19) and bose_qstage-9.py. The spec filenames do not exist locally.",
+  "spec_files": {
+    "Original AVMC / bose_qstage(1).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "A/bose_qstage.py = solver/bose_qstage.py",
+      "sha256": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+      "note": "byte-identical to the enhanced bose_qstage-9.py"
+    },
+    "Original AVMC / run_bh_pos_colab(6).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "A/run_bh_pos_colab.py = solver/run_bh_pos_colab.py",
+      "sha256": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031",
+      "note": "executed natively as preset A_runner; the faultlab AVMC loop (A_cal) is kept as the Phase II/III environment variant"
+    },
+    "Original AVMC / vmc(6).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "A/vmc.py",
+      "file": {
+        "path": "/Users/taonga/Downloads/vmc0.py",
+        "sha256": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+        "bytes": 9229,
+        "mtime": "2026-08-12 17:19",
+        "lines": 245
+      },
+      "reason": "identical to solver/vmc.py and vmc1.py; the only difference to the enhanced vmc.py is the 'far' proposal (null moves possible)"
+    },
+    "Enhanced / bose_qstage-9(3).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "B/bose_qstage.py",
+      "file": {
+        "path": "/Users/taonga/Downloads/bose_qstage-9.py",
+        "sha256": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+        "bytes": 5823,
+        "mtime": "2026-08-13 16:53",
+        "lines": 129
+      }
+    },
+    "Enhanced / run_bh_pos_colab(5)(1)(1).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "B/run_bh_pos_colab.py",
+      "file": {
+        "path": "/Users/taonga/Downloads/run_bh_pos_colab(5)(1).py",
+        "sha256": "60b35e6274d2e2de79d133a0e600db5db7d782257cd4d3bb13a244b9d0833c62",
+        "bytes": 13583,
+        "mtime": "2026-08-19 15:26",
+        "lines": 328
+      },
+      "reason": "contains --high_u_threshold 50, warmup, max_step_norm, retries, Mott reference"
+    },
+    "Enhanced / vmc(7).py": {
+      "status": "confirmed by Taonga",
+      "chosen": "B/vmc.py",
+      "file": {
+        "path": "/Users/taonga/Downloads/vmc.py",
+        "sha256": "cb2da300b1082004f9515ebf18b40b0231469db5ee55082f01a88484841f4b7b",
+        "bytes": 9241,
+        "mtime": "2026-08-19 15:19",
+        "lines": 245
+      },
+      "reason": "corrected far proposal (src + randint(1,L)) % L"
+    }
+  },
+  "archive": {
+    "A/bose_lattice.py": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+    "A/bose_qstage.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "A/faultlab_lab.py": "680afe5437c0ee4abb3ef17aafa99dc943bc976ec7739d4f005c1b63d404c38a",
+    "A/phase2_engine.py": "15a419e33c1b571359d122e1ea726f6f7163231a61da6a7aa8869ea5b4abab7a",
+    "A/replay_physics.py": "f379faed36a14c5ebeb8b7bd737f5a19ffac7816c3d25ab6f430b61ba267e2b7",
+    "A/replay_train.py": "32c5c64df0015dbef180b721bdf0ce465cd11eb349a0182b4c3c7e935f81a276",
+    "A/run_bh_pos_colab.py": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031",
+    "A/vmc.py": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+    "B/bose_lattice.py": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+    "B/bose_qstage.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "B/run_bh_pos_colab.py": "60b35e6274d2e2de79d133a0e600db5db7d782257cd4d3bb13a244b9d0833c62",
+    "B/vmc.py": "cb2da300b1082004f9515ebf18b40b0231469db5ee55082f01a88484841f4b7b",
+    "candidates/bose_qstage-2(2)(1).py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "candidates/bose_qstage-9.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "candidates/bose_qstage.py": "1aed265f4523a7190676be3cfe5e05ab6200ec432bbc4d967bf2e3a730d8ef6d",
+    "candidates/run_bh_pos_colab(5)(1).py": "60b35e6274d2e2de79d133a0e600db5db7d782257cd4d3bb13a244b9d0833c62",
+    "candidates/run_bh_pos_colab(5).py": "46dd4b03264021d56435c9ee643a715599bf16a164dfb97f55a25f481bfd9071",
+    "candidates/run_bh_pos_colab.py": "5baf3f79e3b5da697a56ad979caa6f888fca76e37ebec38b22a5ae7ad305d031",
+    "candidates/vmc.py": "cb2da300b1082004f9515ebf18b40b0231469db5ee55082f01a88484841f4b7b",
+    "candidates/vmc0.py": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+    "candidates/vmc1.py": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+    "candidates/vmcx.py": "da77f161530cd73c8c0c11a20f71bf4d331fda881d3bb9ca52ebe4fce08ae9ba",
+    "candidates/vmcxx.py": "a51098a84cfe138f9c0ce8fd8f81d81e7b221e96bc7ccb1341e0623ecf4023f8"
+  },
+  "live_files_used_by_VMC_A": {
+    "solver/vmc.py": "bfa3422b57b74f691a2dcef38298060d82e13421a18243532994e5a0f647ff56",
+    "solver/bose_qstage.py": "6715fb4774d5c393794e660d45cb35fc389e93d732d6655ddd4ed96054058207",
+    "solver/bose_lattice.py": "0c73d8add10689aad8f6469c69e4fd4e510bdf44f85edaf1f55cee08eacf6430",
+    "faultlab/lab.py": "680afe5437c0ee4abb3ef17aafa99dc943bc976ec7739d4f005c1b63d404c38a",
+    "replay/train.py": "32c5c64df0015dbef180b721bdf0ce465cd11eb349a0182b4c3c7e935f81a276",
+    "replay/physics.py": "f379faed36a14c5ebeb8b7bd737f5a19ffac7816c3d25ab6f430b61ba267e2b7",
+    "avmc_extension/src/fault_lab/engine.py": "15a419e33c1b571359d122e1ea726f6f7163231a61da6a7aa8869ea5b4abab7a"
+  }
+}

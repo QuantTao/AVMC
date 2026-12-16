@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Esi97HYhWlgIR9OuqgkbXBWpqy1yY",
+  "object": "chat.completion",
+  "created": 1796708117,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"not_applicable\",\n  \"previous_prediction_explanation\": \"This is the first decision round; there is no prior prediction to test.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"excessive_step_size\",\n  \"p_diagnosis\": 0.97,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore the weights from before either oversized update.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.008},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Lower the peak from 0.3 to 0.008 and clear the persistent retry shrink.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.3},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Limit each finite applied update to norm 0.3 without relying on the raw direction being small.\"\n    },\n    {\n      \"name\": \"set_mott_reference\",\n      \"args\": {\"c\": 2.8},\n      \"semantics\": \"target\",\n      \"intended_effect\": \"Bias the variational state toward unit filling while allowing doublon-hole fluctuations, with re-equilibration for the changed state.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The first update had norm 170 against a parameter norm of 26 while all chains were moving. The loss of movement and the batch energy far below the rigorous lower bound came afterward. Rollback addresses the damage that retry shrink cannot undo. All four actions are within bounds, and 100 steps fit the budget. Check that applied norms stay at or below 0.3; a cap cannot repair a nonfinite direction. Finite steps would support numerical recovery, but neither low diversity nor a negative training batch establishes physical recovery. Test the changed state with a fresh-chain energy estimate and its uncertainty.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7750,
+    "completion_tokens": 699,
+    "total_tokens": 8449,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7747,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 217,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

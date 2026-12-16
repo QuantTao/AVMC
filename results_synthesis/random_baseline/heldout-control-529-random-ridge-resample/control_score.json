@@ -1,0 +1,11 @@
+{
+  "method": "random",
+  "seed": 529,
+  "first_action": "stop",
+  "immediate_stop": true,
+  "ridge_interventions": 0,
+  "resampling_checks": 0,
+  "decision": "fixed",
+  "claimed_energy_goal": false,
+  "rejected_slots": 0
+}

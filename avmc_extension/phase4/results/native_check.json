@@ -1,0 +1,212 @@
+{
+  "sampler": [
+    {
+      "version": "A",
+      "variant": "old_far",
+      "identical_chains": true,
+      "identical_acceptance": true,
+      "acceptance_reported": 0.06310546398162842,
+      "moved_fraction": 0.01787109300494194,
+      "null_proposal_fraction": 0.08355468511581421,
+      "invalid_proposal_fraction": 0.4640234410762787,
+      "mh_rejected_fraction": 0.4728710949420929,
+      "chains_changed_fraction": 0.9765625
+    },
+    {
+      "version": "B",
+      "variant": "corrected",
+      "identical_chains": true,
+      "identical_acceptance": true,
+      "acceptance_reported": 0.016640624031424522,
+      "moved_fraction": 0.016640624031424522,
+      "null_proposal_fraction": 0.0,
+      "invalid_proposal_fraction": 0.4971874952316284,
+      "mh_rejected_fraction": 0.4861718714237213,
+      "chains_changed_fraction": 0.9375
+    }
+  ],
+  "local_energy": [
+    {
+      "version": "B",
+      "U": 8.0,
+      "mott_ref": 0.0,
+      "E_from_eloc": 32.0,
+      "E_from_H": 31.999999999999993,
+      "abs_diff": 7.105427357601002e-15
+    },
+    {
+      "version": "B",
+      "U": 64.0,
+      "mott_ref": 3.8123094930796992,
+      "E_from_eloc": 256.0,
+      "E_from_H": 255.99999999999994,
+      "abs_diff": 5.684341886080802e-14
+    },
+    {
+      "version": "A",
+      "U": 32.0,
+      "mott_ref": 0.0,
+      "E_from_eloc": 192.0,
+      "E_from_H": 192.0,
+      "abs_diff": 0.0
+    }
+  ],
+  "A": [
+    {
+      "U": 8.0,
+      "steps_native": 60,
+      "steps_adapter": 60,
+      "native_failure": false,
+      "adapter_failure": false,
+      "energies_identical": true,
+      "lr_identical": true,
+      "acceptance_identical": true,
+      "checkpoint_native": "8ac78cf51b8b434221758f175022ca950b04622043f669dff26693affd7150f2",
+      "checkpoint_adapter": "8ac78cf51b8b434221758f175022ca950b04622043f669dff26693affd7150f2",
+      "checkpoint_identical": true
+    },
+    {
+      "U": 32.0,
+      "steps_native": 60,
+      "steps_adapter": 60,
+      "native_failure": false,
+      "adapter_failure": false,
+      "energies_identical": true,
+      "lr_identical": true,
+      "acceptance_identical": true,
+      "checkpoint_native": "a62313a035eb5e8ac89b2ea5cc8211fc1c26b893969c935ef7b6f8235257df49",
+      "checkpoint_adapter": "a62313a035eb5e8ac89b2ea5cc8211fc1c26b893969c935ef7b6f8235257df49",
+      "checkpoint_identical": true
+    }
+  ],
+  "B": [
+    {
+      "tag": "B_U8_s11",
+      "U": 8.0,
+      "threshold": 50.0,
+      "effective": {
+        "large_u": false,
+        "lr": 0.03,
+        "shift": 0.001,
+        "cap": "inf",
+        "warmup_active": false,
+        "warmup": 10,
+        "mott_ref": 0.0,
+        "mott_source": "off",
+        "step_path": "B_native"
+      },
+      "printed_rows": 7,
+      "printed_mismatches": [],
+      "exact_mismatches": [],
+      "final_native": -2.98041534,
+      "final_adapter": -2.98041534,
+      "final_abs_diff": 4.2382812814878434e-09,
+      "final_exact_native": -2.96953879,
+      "final_exact_adapter": -2.9695387481915865,
+      "adapter_failure": false,
+      "pass_": true
+    },
+    {
+      "tag": "B_U64_s11",
+      "U": 64.0,
+      "threshold": 50.0,
+      "effective": {
+        "large_u": true,
+        "lr": 0.002,
+        "shift": 0.05,
+        "cap": 0.5,
+        "warmup_active": true,
+        "warmup": 10,
+        "mott_ref": 3.8123094930796992,
+        "mott_source": "automatic large-U",
+        "step_path": "B_native"
+      },
+      "printed_rows": 7,
+      "printed_mismatches": [],
+      "exact_mismatches": [],
+      "final_native": -0.1356826,
+      "final_adapter": -0.1356826,
+      "final_abs_diff": 2.243614183328191e-09,
+      "final_exact_native": -0.14817189,
+      "final_exact_adapter": -0.1481718728542805,
+      "adapter_failure": false,
+      "pass_": true
+    },
+    {
+      "tag": "B_U32_s11_thr32",
+      "U": 32.0,
+      "threshold": 32,
+      "effective": {
+        "large_u": true,
+        "lr": 0.002,
+        "shift": 0.05,
+        "cap": 0.5,
+        "warmup_active": true,
+        "warmup": 10,
+        "mott_ref": 3.119162312519754,
+        "mott_source": "automatic large-U",
+        "step_path": "B_native"
+      },
+      "printed_rows": 7,
+      "printed_mismatches": [],
+      "exact_mismatches": [],
+      "final_native": -0.43351203,
+      "final_adapter": -0.43351203,
+      "final_abs_diff": 2.0320129467954473e-09,
+      "final_exact_native": -0.43334519,
+      "final_exact_adapter": -0.43334504239673177,
+      "adapter_failure": false,
+      "pass_": true
+    }
+  ],
+  "all_pass": true,
+  "A_runner": [
+    {
+      "tag": "Arunner_U8_s11",
+      "U": 8.0,
+      "effective": {
+        "large_u": false,
+        "lr": 0.03,
+        "shift": 0.001,
+        "cap": "inf",
+        "warmup_active": false,
+        "warmup": 0,
+        "mott_ref": 0.0,
+        "mott_source": "off",
+        "step_path": "A_runner_native"
+      },
+      "printed_rows": 7,
+      "printed_mismatches": [],
+      "final_native": -2.9714191,
+      "final_adapter": -2.971419095993042,
+      "final_abs_diff": 4.006957876612205e-09,
+      "final_exact_native": -2.98530409,
+      "final_exact_adapter": -2.985303881411531,
+      "pass_": true
+    },
+    {
+      "tag": "Arunner_U32_s11",
+      "U": 32.0,
+      "effective": {
+        "large_u": false,
+        "lr": 0.03,
+        "shift": 0.001,
+        "cap": "inf",
+        "warmup_active": false,
+        "warmup": 0,
+        "mott_ref": 0.0,
+        "mott_source": "off",
+        "step_path": "A_runner_native"
+      },
+      "printed_rows": 7,
+      "printed_mismatches": [],
+      "adapter_failure_step": 5,
+      "adapter_failure": "nonfinite proposal after 1 attempt(s)",
+      "native_final": "nan",
+      "native_final_exact": "nan",
+      "native_nan_after_failure": true,
+      "note": "native runner silently continues with NaN weights; the adapter stops at the first nonfinite step",
+      "pass_": true
+    }
+  ]
+}

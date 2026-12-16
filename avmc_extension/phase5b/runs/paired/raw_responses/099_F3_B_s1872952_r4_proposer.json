@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiFV3etmTgnLxyR1v0sbvDymSx0x",
+  "object": "chat.completion",
+  "created": 1796708513,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"After the zero-ridge solve failed, all 200 steps with a positive ridge were accepted. At the final weights, the fresh-chain energy was -2.997 \u00b1 0.023 J total, within 0.016 J of the last-50 training mean.\",\n      \"evidence_against\": \"One of 64 audit chains was frozen. Agreement with the training mean does not rule out bias from rarely visited configurations.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 8% of audit proposals moved, so some configurations could be undersampled.\",\n      \"evidence_against\": \"The fresh chains visited 80 distinct configurations, 63 of 64 chains moved, and no sampled local energy was nonfinite. The low move rate did not produce a detectable discrepancy with the late training mean.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": null,\n    \"details\": \"No new training batch is requested. I predict an independent fresh-chain estimate at the unchanged weights within 0.10 J of -3.00 J total, with its upper two-SE limit below 0 J.\"\n  },\n  \"falsifier\": \"A fresh estimate outside [-3.10, -2.90] J would miss the energy forecast. An independent audit with an upper two-SE limit at or above 0 J would fail to confirm physical recovery.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The optimizer remained stable for 200 post-repair steps. The audit at the declaration weights gave an upper two-SE energy of -2.952 J total, below the unit-filling trial bound of 0 J. This supports physical recovery; it does not bound the gap to the variational optimum to 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 11053,
+    "completion_tokens": 466,
+    "total_tokens": 11519,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 11050,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

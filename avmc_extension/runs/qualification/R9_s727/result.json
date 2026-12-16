@@ -1,0 +1,40 @@
+{
+  "family": "R9",
+  "seed": 727,
+  "split": "reserved",
+  "qualified": true,
+  "criteria": {
+    "collapse_and_nonfinite_solve": true,
+    "filling_control_finite": true
+  },
+  "evidence": {
+    "fail_step": 22,
+    "distinct_path": [
+      30,
+      27,
+      27,
+      24,
+      24,
+      22,
+      16,
+      21,
+      18,
+      17,
+      14,
+      14,
+      9,
+      9,
+      5,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      3,
+      1
+    ],
+    "last_T64_trace": 0.0
+  },
+  "gates_version": "qualification-gates-1.0"
+}

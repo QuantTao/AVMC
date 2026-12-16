@@ -1,0 +1,28 @@
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:352: RuntimeWarning: Mean of empty slice
+  eloc_variance_mean=np.nanmean(V), lr_applied_mean=np.nanmean(_arr(rr, "lr_applied")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:358: RuntimeWarning: Mean of empty slice
+  raw_update_mean=np.nanmean(_arr(rr, "raw_update_norm")), applied_update_mean=np.nanmean(_arr(rr, "applied_update_norm")),
+/Users/taonga/Downloads/vmc_replay/avmc_extension/phase4/src/env.py:360: RuntimeWarning: All-NaN slice encountered
+  cond_median=np.nanmedian(_arr(rr, "cond_T_plus_ridge")), rank_min=np.nanmin(_arr(rr, "metric_rank")),
+{
+  "A": {
+    "round1": {
+      "proposer_tokens_est": 7552,
+      "critic_tokens_est": 8297
+    },
+    "round4": {
+      "proposer_tokens_est": 9320,
+      "critic_tokens_est": 10065
+    }
+  },
+  "B": {
+    "round1": {
+      "proposer_tokens_est": 7576,
+      "critic_tokens_est": 8321
+    },
+    "round4": {
+      "proposer_tokens_est": 9345,
+      "critic_tokens_est": 10089
+    }
+  }
+}

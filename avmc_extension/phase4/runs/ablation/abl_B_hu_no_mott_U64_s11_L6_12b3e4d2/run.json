@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_B_hu_no_mott_U64_s11_L6_12b3e4d2",
+  "config": "abl_B_hu_no_mott",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 38.088544166996144,
+  "wall_eval": 8.099293624982238,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.5475390553474426,
+    "moved_fraction": 0.5475390553474426,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.4445442855358124,
+    "mh_rejected_fraction": 0.007916666567325592,
+    "chains_changed_fraction": 0.9921875
+  },
+  "final_params_sha256": "730edc138cdb0d0505d044881aff3db69359b11e722ede6389fd4770dec5796a"
+}

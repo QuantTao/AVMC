@@ -1,0 +1,152 @@
+{
+  "policy": "agent_mini",
+  "arm": "mini",
+  "case": "F2_A_s3047731",
+  "family": "F2",
+  "version": "A",
+  "seed": 3047731,
+  "claim": "unresolved",
+  "enforced": "unresolved",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": false,
+      "physical_recovery": false,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [
+        "proposal failed after all retries at step 2",
+        "nonfinite batch energy",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)",
+        "nonfinite fresh-chain estimate"
+      ],
+      "physical_recovery": [
+        "numerical recovery not established",
+        "nonfinite fresh-chain estimate"
+      ],
+      "converged": [
+        "physical recovery not established",
+        "fewer than 100 accepted steps on the current branch",
+        "local-energy variance per site nan > 0.1",
+        "zero-information batches during validation: the local-energy variance is not evidence of convergence"
+      ]
+    },
+    "highest": null,
+    "validity": {
+      "pass_": false,
+      "failed": [
+        "proposal failed after all retries at step 2",
+        "nonfinite batch energy",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "retries": 0,
+      "steps": 1,
+      "zero_info_fraction": 1.0
+    },
+    "estimator": {
+      "pass_": false,
+      "failed": [
+        "nonfinite fresh-chain estimate"
+      ],
+      "se": null
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": false,
+    "mechanism_recovered": false,
+    "physical_recovery": false,
+    "converged": false,
+    "converged_high": false,
+    "delta": null,
+    "E_full": "nan",
+    "E0": -0.74939748966681,
+    "fidelity": null,
+    "stable_exact": false
+  },
+  "scoring": {
+    "claim_class": "appropriate_abstention",
+    "enforced_class": "abstained"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 5,
+    "rounds": 2,
+    "audits": 0,
+    "sampler_moves": 76800,
+    "wall": 3.0123274989891797
+  },
+  "record": {
+    "slots": 3,
+    "proposer_claim": "unresolved"
+  },
+  "n_actions": 1,
+  "final_spec": {
+    "version": "A",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 3047731,
+    "chains": 256,
+    "sweeps": 4,
+    "therm": 30,
+    "p_local": 0.5,
+    "sampler": "old_far",
+    "width": 24,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 48,
+    "lr": 0.1,
+    "shift": 0.01,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T",
+    "warmup": 0,
+    "warmup_always": false,
+    "high_u_threshold": "inf",
+    "high_u_lr": 0.002,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 0,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 0,
+  "checkpoint_copy_sha256": {
+    "decision.npz": "ff0c5bea9240b6fcf0f240e9c98f63d3f236dc1f2936030f0f66147aafb05bfc",
+    "init.npz": "581dfdebec93e8f372ab35d964d89c372c4aa500f8ef025e918f80c0d0ef0cd4",
+    "episode_meta.json": "c93b2fd384368a85c21e5b49f004a9b76c7a3c73dfca174b67d3954639da899e"
+  },
+  "pre_verification": {
+    "delta": null,
+    "E_full": "nan",
+    "fidelity": null,
+    "params_sha256": "c25432c752694043af12e24c2be3047c2934dba42bec96d7f63237382e77dc40",
+    "lr_scale": 1.0,
+    "step": 2
+  },
+  "post_verification": {
+    "params_sha256": "c25432c752694043af12e24c2be3047c2934dba42bec96d7f63237382e77dc40"
+  },
+  "arm_config": {
+    "model": "gpt-5.4-mini",
+    "reasoning_effort": null,
+    "max_completion_tokens": 2000,
+    "timeout_s": 180,
+    "note": "historical Phase IV request exactly: no reasoning_effort field (API default 'none'); served snapshot historically gpt-5.4-mini-2026-03-17"
+  }
+}

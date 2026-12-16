@@ -1,0 +1,74 @@
+{
+  "selected": {
+    "R9": [],
+    "F3": [
+      2203,
+      2311,
+      2417,
+      2521
+    ],
+    "F6": [],
+    "F2": [
+      2311,
+      2417,
+      2521
+    ]
+  },
+  "prevented": [],
+  "failed": [
+    {
+      "family": "R9",
+      "seed": 2203,
+      "A": "fault did not arise",
+      "B": "not repairable within budget"
+    },
+    {
+      "family": "R9",
+      "seed": 2311,
+      "A": "fault did not arise",
+      "B": "control also faulty"
+    },
+    {
+      "family": "R9",
+      "seed": 2417,
+      "A": "fault did not arise",
+      "B": "fault does not persist (fixed policy recovers)"
+    },
+    {
+      "family": "R9",
+      "seed": 2521,
+      "A": "fault does not persist (fixed policy recovers)",
+      "B": "fault did not arise"
+    },
+    {
+      "family": "F6",
+      "seed": 2203,
+      "A": "fault does not persist (fixed policy recovers)",
+      "B": "fault does not persist (fixed policy recovers)"
+    },
+    {
+      "family": "F6",
+      "seed": 2311,
+      "A": "fault does not persist (fixed policy recovers)",
+      "B": "fault does not persist (fixed policy recovers)"
+    },
+    {
+      "family": "F6",
+      "seed": 2417,
+      "A": "fault does not persist (fixed policy recovers)",
+      "B": "fault does not persist (fixed policy recovers)"
+    },
+    {
+      "family": "F6",
+      "seed": 2521,
+      "A": "fault does not persist (fixed policy recovers)",
+      "B": "fault does not persist (fixed policy recovers)"
+    },
+    {
+      "family": "F2",
+      "seed": 2203,
+      "A": "qualified",
+      "B": "control also faulty"
+    }
+  ]
+}

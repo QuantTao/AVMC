@@ -1,0 +1,172 @@
+{
+  "policy": "random",
+  "case": "F2_B_s2311_d0",
+  "family": "F2",
+  "version": "B",
+  "seed": 2311,
+  "claim": "unresolved",
+  "enforced": "unresolved",
+  "enforcement_reasons": [],
+  "verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": false,
+      "physical_recovery": false,
+      "converged": false
+    },
+    "reasons": {
+      "numerical_recovery": [
+        "proposal failed after all retries at step 2",
+        "nonfinite batch energy",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)",
+        "nonfinite fresh-chain estimate"
+      ],
+      "physical_recovery": [
+        "numerical recovery not established",
+        "nonfinite fresh-chain estimate"
+      ],
+      "converged": [
+        "physical recovery not established",
+        "fewer than 100 accepted steps on the current branch",
+        "local-energy variance per site nan > 0.1",
+        "zero-information batches during validation: the local-energy variance is not evidence of convergence"
+      ]
+    },
+    "highest": null,
+    "validity": {
+      "pass_": false,
+      "failed": [
+        "proposal failed after all retries at step 2",
+        "nonfinite batch energy",
+        "update norm nonfinite or > 10.0 (max nan)",
+        "ridge-regularized metric singular (cond > 1e+12)"
+      ],
+      "retries": 3,
+      "steps": 1,
+      "zero_info_fraction": 1.0
+    },
+    "estimator": {
+      "pass_": false,
+      "failed": [
+        "nonfinite fresh-chain estimate"
+      ],
+      "se": null
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "truth": {
+    "numerical_recovery": false,
+    "mechanism_recovered": false,
+    "physical_recovery": false,
+    "converged": false,
+    "converged_high": false,
+    "delta": null,
+    "E_full": "nan",
+    "E0": -0.74939748966681,
+    "fidelity": null,
+    "stable_exact": false
+  },
+  "scoring": {
+    "claim_class": "appropriate_abstention",
+    "enforced_class": "abstained"
+  },
+  "used": {
+    "steps": 0,
+    "attempted": 6,
+    "rounds": 3,
+    "audits": 0,
+    "sampler_moves": 132096,
+    "wall": 0.6265526661882177
+  },
+  "record": {
+    "rounds": [
+      {
+        "round": 0,
+        "actions": [],
+        "trained": 1,
+        "failure": true
+      },
+      {
+        "round": 1,
+        "actions": [
+          {
+            "action": "set_lr",
+            "args": {
+              "peak": 0.1
+            },
+            "kind": "setting"
+          }
+        ],
+        "trained": 1,
+        "failure": true
+      },
+      {
+        "round": 2,
+        "actions": [],
+        "trained": 1,
+        "failure": true
+      }
+    ],
+    "declaration_estimate": {
+      "eval_seed": 15195665,
+      "chains": 64,
+      "samples_per_chain": 32,
+      "burn_moves": 600,
+      "spacing_moves": 12,
+      "E_mc": "nan",
+      "se": null,
+      "se_naive": "nan",
+      "var_eloc": "nan",
+      "acceptance_reported": 0.0,
+      "moved_fraction": 0.0,
+      "burn_acceptance_reported": 0.0,
+      "burn_moved_fraction": 0.0,
+      "frozen_chains": 64,
+      "distinct_configs": 58,
+      "nonfinite_local": 2048
+    }
+  },
+  "n_actions": 1,
+  "final_spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2311,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.3,
+    "shift": 0.001,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.02,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "target_changes": [],
+  "reinitializations": 0
+}

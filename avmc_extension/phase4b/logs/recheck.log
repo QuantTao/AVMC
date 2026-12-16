@@ -1,0 +1,3 @@
+B F3_A_s2203 {'result_fields_identical': False, 'differing': ['verdict', 'verifier_mc'], 'checkpoints_identical': True}
+S2 F3_B_s2311 {'result_fields_identical': False, 'differing': ['verdict', 'verifier_mc'], 'checkpoints_identical': True}
+C F3_A_s2417 {'result_fields_identical': False, 'differing': ['verdict', 'verifier_mc'], 'checkpoints_identical': True}

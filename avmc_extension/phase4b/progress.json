@@ -1,0 +1,19 @@
+{
+ "updated": "2026-11-29 13:03",
+ "model_calls": 0,
+ "provenance": "14/14",
+ "runs_done": {
+  "B": 14,
+  "C": 14,
+  "S1": 8,
+  "S2": 8,
+  "D_rerun": 14
+ },
+ "expected": {
+  "B": 14,
+  "C": 14,
+  "S1": 8,
+  "S2": 8,
+  "D_rerun": 14
+ }
+}

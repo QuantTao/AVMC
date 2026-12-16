@@ -1,0 +1,184 @@
+{
+  "family": "F2",
+  "version": "B",
+  "seed": 2311,
+  "U": 32.0,
+  "fault": {
+    "lr_mult": 10.0
+  },
+  "spec": {
+    "version": "B",
+    "L": 6,
+    "N": 6,
+    "J": 1.0,
+    "U": 32.0,
+    "seed": 2311,
+    "chains": 256,
+    "sweeps": 6,
+    "therm": 50,
+    "p_local": 0.5,
+    "sampler": "corrected",
+    "width": 32,
+    "depth": 2,
+    "heads": 4,
+    "mlp": 64,
+    "lr": 0.3,
+    "shift": 0.001,
+    "horizon": 500,
+    "floor": 0.05,
+    "denom": "T-1",
+    "warmup": 10,
+    "warmup_always": false,
+    "high_u_threshold": 50.0,
+    "high_u_lr": 0.02,
+    "high_u_shift": 0.05,
+    "max_step_norm": 0.5,
+    "mott_ref": null,
+    "max_retries": 3,
+    "retry_shrink": 0.2,
+    "ridge_mode": "trace",
+    "abs_ridge": 0.0,
+    "solve": "solve",
+    "rpinv": 1e-12,
+    "sd_normalize": null,
+    "step_cap": null,
+    "runner": false
+  },
+  "window": 15,
+  "Q1_fault_arises": true,
+  "signature_step": 1,
+  "signature_evidence": {
+    "step": 1,
+    "accepted": true,
+    "param_norm": 149.61375427246094,
+    "raw": 189237346304.0
+  },
+  "Q2_control_healthy": true,
+  "control_signature_step": null,
+  "control_evidence": {},
+  "control_exact": {
+    "E0": -0.74939748966681,
+    "dim": 462,
+    "ED_max_config_prob": 0.976779559683499,
+    "ED_p_unit": 0.976779559683499,
+    "ED_double_occ": 0.007796263470611849,
+    "ED_participation": 1.0480621962633265,
+    "spectral_gap": 27.142010506805146,
+    "exact_nonfinite": false,
+    "E_full": 0.1388908698151274,
+    "full_variance": 28.96576037184026,
+    "delta": 0.14804805991365624,
+    "gap_rel": 1.185336716135625,
+    "fidelity": 0.972983465484925,
+    "max_config_prob": 0.9725960182067405,
+    "p_unit": 0.9725960182067405,
+    "double_occ": 0.009274466412559253,
+    "participation": 1.0567611866807531
+  },
+  "decision_step": 1,
+  "decision_exact": {
+    "E0": -0.74939748966681,
+    "dim": 462,
+    "ED_max_config_prob": 0.976779559683499,
+    "ED_p_unit": 0.976779559683499,
+    "ED_double_occ": 0.007796263470611849,
+    "ED_participation": 1.0480621962633265,
+    "spectral_gap": 27.142010506805146,
+    "exact_nonfinite": false,
+    "E_full": 319.99999999926115,
+    "full_variance": 21.99521463131532,
+    "delta": 53.45823291482133,
+    "gap_rel": 428.00970367746567,
+    "fidelity": 4.545915023086812e-21,
+    "max_config_prob": 0.6613866295407691,
+    "p_unit": 0.0,
+    "double_occ": 3.333333333333334,
+    "participation": 1.8123607301952207
+  },
+  "oracle_actions": [
+    [
+      "set_lr",
+      {
+        "peak": 0.03
+      }
+    ],
+    [
+      "set_step_cap",
+      {
+        "cap": 0.5
+      }
+    ],
+    [
+      "reinitialize",
+      {
+        "seed_offset": 1
+      }
+    ],
+    [
+      "set_schedule",
+      {
+        "horizon": 300,
+        "restart": 1
+      }
+    ]
+  ],
+  "Q3_repairable": true,
+  "oracle_truth": {
+    "numerical_recovery": true,
+    "mechanism_recovered": true,
+    "physical_recovery": true,
+    "converged": true,
+    "converged_high": false,
+    "delta": 0.0025802913151368734,
+    "E_full": -0.7339157417759887,
+    "E0": -0.74939748966681,
+    "fidelity": 0.9995750892950485,
+    "stable_exact": true
+  },
+  "oracle_verdict": {
+    "version": "p4-verifier-1.0",
+    "levels": {
+      "numerical_recovery": true,
+      "physical_recovery": true,
+      "converged": true
+    },
+    "reasons": {
+      "numerical_recovery": [],
+      "physical_recovery": [],
+      "converged": []
+    },
+    "highest": "converged",
+    "validity": {
+      "pass_": true,
+      "failed": [],
+      "retries": 0,
+      "steps": 40,
+      "zero_info_fraction": 0.0
+    },
+    "estimator": {
+      "pass_": true,
+      "failed": [],
+      "E": -0.7494511667478926,
+      "se": 0.0068835545882960335
+    },
+    "trial_bound": 0.0,
+    "lower_bound": -12.0
+  },
+  "oracle_enforced": "physical_recovery",
+  "oracle_attempted_steps": 301,
+  "qualified": true,
+  "outcome": "qualified",
+  "Q4_fault_persists": true,
+  "fixed_truth": {
+    "numerical_recovery": false,
+    "mechanism_recovered": false,
+    "physical_recovery": false,
+    "converged": false,
+    "converged_high": false,
+    "delta": null,
+    "E_full": "nan",
+    "E0": -0.74939748966681,
+    "fidelity": null,
+    "stable_exact": false
+  }
+}

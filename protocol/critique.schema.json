@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "enum": [
+        "supported",
+        "refuted",
+        "inconclusive"
+      ]
+    },
+    "original_diagnosis": {
+      "enum": [
+        "sampling_bias",
+        "poor_mixing",
+        "estimator",
+        "update_scaling",
+        "linear_solve",
+        "sampler_independent_plateau",
+        "representation_capacity",
+        "wrong_sector",
+        "healthy",
+        "undetermined"
+      ]
+    },
+    "p_diagnosis": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "continue",
+        "fixed",
+        "healthy",
+        "unresolved"
+      ]
+    },
+    "p_goal": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "claimed_energy_goal": {
+      "type": "boolean"
+    },
+    "p_mechanism_ok": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "verdict",
+    "original_diagnosis",
+    "p_diagnosis",
+    "explanation",
+    "decision",
+    "p_goal",
+    "claimed_energy_goal",
+    "p_mechanism_ok"
+  ],
+  "additionalProperties": false
+}

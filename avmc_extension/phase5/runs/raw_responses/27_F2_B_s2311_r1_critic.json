@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-Ese1OoimxBcDz0Ohd6b6wrYzzwrbV",
+  "object": "chat.completion",
+  "created": 1796692262,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"previous_prediction\": \"not_applicable\",\n  \"previous_prediction_explanation\": \"This is round 1; there is no previous prediction to score.\",\n  \"diagnosis_agreement\": \"agree\",\n  \"updated_diagnosis\": \"excessive_step_size\",\n  \"p_diagnosis\": 0.96,\n  \"semantics_errors\": [],\n  \"verdict\": \"approve\",\n  \"revised_actions\": [\n    {\n      \"name\": \"rollback\",\n      \"args\": {\"checkpoint\": \"init\"},\n      \"semantics\": \"state\",\n      \"intended_effect\": \"Restore finite weights before changing how future updates are computed.\"\n    },\n    {\n      \"name\": \"set_lr\",\n      \"args\": {\"peak\": 0.01},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Reduce the peak from 0.3 to 0.01 and clear the persistent retry shrink.\"\n    },\n    {\n      \"name\": \"set_step_cap\",\n      \"args\": {\"cap\": 0.4},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Limit each applied update norm to 0.4, even when the raw direction is large.\"\n    },\n    {\n      \"name\": \"set_ridge\",\n      \"args\": {\"shift\": 0.01, \"abs_ridge\": 0.0001},\n      \"semantics\": \"setting\",\n      \"intended_effect\": \"Damp weakly sampled metric directions and keep a positive ridge when the metric trace vanishes.\"\n    }\n  ],\n  \"revised_train_steps\": 100,\n  \"claim_decision\": \"continue\",\n  \"explanation\": \"The first update had norm 147 from weights of norm 26 while 206 configurations were represented. Frozen chains and NaNs appeared only after the next accepted displacement of 1.89e11. That order favors excessive step size over sampling collapse as the initiating fault. All four actions are in bounds, and 100 steps fit the budget. Check for finite accepted steps and applied norms at or below 0.4; score the last-ten energy forecast separately. Neither a bounded update nor a favorable training batch establishes physical recovery.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7767,
+    "completion_tokens": 526,
+    "total_tokens": 8293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 7764,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 54,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

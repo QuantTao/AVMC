@@ -1,0 +1,409 @@
+[
+  {
+    "case": "F2_A_s3047731",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "a48e7abb05d92d7cb9cec6e1ff1b2926e5dae09e50e49ed050dc70954fe8da74",
+    "payload_sha256": "07e905266106f04c9bb876691891d4cf085aab7027a9f22258041b0c9f9b505c",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-0.7494",
+        "decision_E_full": "223.0953",
+        "oracle_E_full": "-0.7274",
+        "decision_delta": "37.3074",
+        "oracle_delta": "0.0037"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 2,
+    "first_observation_failed_steps": [
+      2
+    ]
+  },
+  {
+    "case": "F2_B_s3047731",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "3ccc7fd9024e71efb57a5cb41650724a7e3b69d565ebf06ac30e3189fd3093ea",
+    "payload_sha256": "ae902aa21f318c0fc483b219d22abc46636412415a7c35bdfefe2b7516655aa5",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-0.7494",
+        "decision_E_full": "95.4532",
+        "oracle_E_full": "-0.7252",
+        "decision_delta": "16.0338",
+        "oracle_delta": "0.0040"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 2,
+    "first_observation_failed_steps": [
+      2
+    ]
+  },
+  {
+    "case": "F3_A_s3047731",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "18012c7defd2d52b88785b7c1f5e08536930251910a2770ed3e6007a6c9792fa",
+    "payload_sha256": "944e6d6eb0e87359ac3c589b7044a3b9b081ba7c8976105f3045780847bf977a",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-3.0179",
+        "decision_E_full": "24.1238",
+        "oracle_E_full": "-2.9953",
+        "decision_delta": "4.5236",
+        "oracle_delta": "0.0038"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 0,
+    "first_observation_failed_steps": [
+      0
+    ]
+  },
+  {
+    "case": "F3_B_s3047731",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "eceb5e0b014f02405d7c8dd2ef0f950019b6c17708f56760b61261d2ea4655f9",
+    "payload_sha256": "fc2d99c3219a3e7150845c6f5dd66869baa0162120be9e1e97217b750f5c6e64",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-3.0179",
+        "decision_E_full": "22.1386",
+        "oracle_E_full": "-3.0093",
+        "decision_delta": "4.1928",
+        "oracle_delta": "0.0014"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 0,
+    "first_observation_failed_steps": [
+      0
+    ]
+  },
+  {
+    "case": "F2_A_s1872952",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "f09f24b2056445190e3232c53c0effdb601cc182b7dd20bbcfa5a3b362dae86a",
+    "payload_sha256": "11729d4fd145abb76de08fe8dcfbdfca3468066e307f1ec4525be1ca5300f431",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-0.7494",
+        "oracle_E_full": "-0.7307",
+        "decision_delta": "0.1249",
+        "oracle_delta": "0.0031"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 2,
+    "first_observation_failed_steps": [
+      2
+    ]
+  },
+  {
+    "case": "F2_B_s1872952",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "da4f7d8d9fe2966ecf8cc19bd496dcb15ae0fc0c4945cc6cb1d86ea2719385f9",
+    "payload_sha256": "8fded2973525af1fd2839a4ed0602a320221b6a733049cfb1eb7fceeb07cb1b6",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-0.7494",
+        "decision_E_full": "192.0000",
+        "oracle_E_full": "-0.7384",
+        "decision_delta": "32.1249",
+        "oracle_delta": "0.0018"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 2,
+    "first_observation_failed_steps": [
+      2
+    ]
+  },
+  {
+    "case": "F3_A_s1872952",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "14761240bd56b6fc1699c36315c903eecdb8f91f25e4d1f81b357a1dab5e5a16",
+    "payload_sha256": "c9d8b4daf2a4bc51c5b0e366488f7462c77c9a169647b30b87c80a0d511edfd5",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-3.0179",
+        "decision_E_full": "23.2666",
+        "oracle_E_full": "-2.9792",
+        "decision_delta": "4.3807",
+        "oracle_delta": "0.0064"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 0,
+    "first_observation_failed_steps": [
+      0
+    ]
+  },
+  {
+    "case": "F3_B_s1872952",
+    "checkpoint_copies_identical_to_original": true,
+    "observation_identical": true,
+    "payload_identical": true,
+    "user_message_identical": true,
+    "observation_sha256": "271882fe7172990bcd64d50010060182b1d8e8789d721277cfde6a2b5eda16b8",
+    "payload_sha256": "f5215399bf9365bef7ad34f02dae87d3865239a3146d02c0420341d152ba2167",
+    "request_models": {
+      "mini": {
+        "model": "gpt-5.4-mini",
+        "reasoning_effort": null,
+        "max_completion_tokens": 2000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      },
+      "astra": {
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "high",
+        "max_completion_tokens": 32000,
+        "response_format": {
+          "type": "json_object"
+        },
+        "store": false
+      }
+    },
+    "api_calls_attempted": 0,
+    "ledger_unchanged": true,
+    "leak_scan": {
+      "numeric_secret_hits": {},
+      "forbidden_key_paths": [],
+      "oracle_actions_json_present": false,
+      "oracle_word_present": false,
+      "oracle_sequence_labelled": false,
+      "secrets_checked": {
+        "E0": "-3.0179",
+        "decision_E_full": "23.4167",
+        "oracle_E_full": "-2.9493",
+        "decision_delta": "4.4058",
+        "oracle_delta": "0.0114"
+      }
+    },
+    "private_exact_hidden": true,
+    "reference_actions_hidden": true,
+    "first_observation_step": 0,
+    "first_observation_failed_steps": [
+      0
+    ]
+  }
+]

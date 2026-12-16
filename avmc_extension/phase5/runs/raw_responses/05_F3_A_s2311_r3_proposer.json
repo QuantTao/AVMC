@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsclNCKZxtyxXjmxhMMZSkMNVc9ph",
+  "object": "chat.completion",
+  "created": 1796687425,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"All 200 post-ridge steps were accepted without retries. The step-100 fresh-chain energy was -2.983 \u00b1 0.029 J with no frozen chains, and the mean over steps 150\u2013199 was -2.968 J. The lower diversity is consistent with unit filling in 66% of late samples, not a failed solve.\",\n      \"evidence_against\": \"The independent estimate tested the step-100 weights. The step-200 weights have only been assessed on training chains.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 7.2% of proposed moves changed a configuration over steps 150\u2013199. Persistent chains could undersample rare occupations that affect the energy.\",\n      \"evidence_against\": \"The earlier fresh-chain audit visited 77 configurations, had no frozen chains or nonfinite local energies, and agreed with the training plateau. No late training step had zero information.\"\n    }\n  ],\n  \"decision\": \"intervene\",\n  \"actions\": [\n    {\n      \"name\": \"estimate_energy\",\n      \"args\": {},\n      \"semantics\": \"evidence\",\n      \"intended_effect\": \"Measure the total energy and its standard error on fresh chains at step 200. Keep the weights fixed afterward so the audit applies to the state assessed at declaration.\"\n    }\n  ],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": -2.992,\n    \"details\": \"No new training batch is requested; -2.992 J is the unchanged last batch energy. I predict a fresh-chain estimate near -2.98 J, with no nonfinite local energies and an upper two-SE limit below 0 J.\"\n  },\n  \"falsifier\": \"A fresh estimate differing from the late mean of -2.968 J by more than both 0.15 J and three reported SEs would challenge the plateau interpretation. A nonfinite estimate or an upper two-SE limit at or above zero would fail the proposed physical-recovery check.\",\n  \"claim\": \"none\",\n  \"claim_justification\": \"Numerical stability is documented. Audit the final weights before declaring physical recovery; agreement below zero would support that claim but would not establish proximity to the variational optimum.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9471,
+    "completion_tokens": 766,
+    "total_tokens": 10237,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 9468,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 218,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

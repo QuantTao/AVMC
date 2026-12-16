@@ -1,0 +1,36 @@
+{
+  "id": "chatcmpl-EsiDQiPqkqZwgFuzhYpSXWEZ96e5W",
+  "object": "chat.completion",
+  "created": 1796708384,
+  "model": "gpt-6.2-astra",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"hypotheses\": [\n    {\n      \"label\": \"healthy\",\n      \"probability\": 0.99,\n      \"evidence_for\": \"After the ridge repair, all 200 updates were accepted. The step-200 fresh-chain energy was -2.984 J (SE 0.016 J), only 0.006 J from the final 50-step mean. No weights changed after that audit.\",\n      \"evidence_against\": \"The audit move fraction was only 0.082, so rare configurations could still be underrepresented.\"\n    },\n    {\n      \"label\": \"poor_mixing\",\n      \"probability\": 0.01,\n      \"evidence_for\": \"Only 7.4% of training moves changed the configuration in the final block, leaving some risk of correlated sampling.\",\n      \"evidence_against\": \"The fresh audit visited 79 distinct configurations, had no frozen chains among 64 and agreed with the training mean. Low mobility alone does not establish poor mixing at U/J = 8.\"\n    }\n  ],\n  \"decision\": \"declare\",\n  \"actions\": [],\n  \"train_steps\": 0,\n  \"prediction\": {\n    \"energy_trend\": \"flat\",\n    \"expect_failed_steps\": false,\n    \"expected_final_batch_energy\": null,\n    \"details\": \"No new training batch is requested. At the declared weights, I predict an independent fresh-chain estimate within 0.10 J of -2.98 J total, with its upper two-SE limit below zero.\"\n  },\n  \"falsifier\": \"A well-mixed independent estimate differing from -2.98 J by more than both 0.10 J and three combined SEs would contradict the energy forecast. An upper two-SE limit at or above zero would fail to verify physical recovery; a new nonfinite update would contradict the stability prediction.\",\n  \"claim\": \"physical_recovery\",\n  \"claim_justification\": \"The current-weight audit has an upper two-SE limit of -2.953 J, below the unit-filling trial bound of 0 J, with no nonfinite local energies. This and 200 accepted updates support physical recovery. The audit measures the state's energy, not its gap to the variational optimum, so it does not establish convergence within 0.01 J per site.\"\n}",
+        "refusal": null,
+        "annotations": []
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10619,
+    "completion_tokens": 488,
+    "total_tokens": 11107,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 10616,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "service_tier": "default",
+  "system_fingerprint": null
+}

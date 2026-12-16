@@ -1,0 +1,20 @@
+{
+  "status": "done",
+  "run_id": "abl_A_matched_corrected_sampler_U8_s11_L6_144ff0fd",
+  "config": "abl_A_matched_corrected_sampler",
+  "failure": null,
+  "steps_completed": 500,
+  "attempted_proposals": 500,
+  "wall_train": 36.566798167070374,
+  "wall_eval": 8.134586291969754,
+  "n_params": 19618,
+  "therm_stats": {
+    "acceptance_reported": 0.5472916960716248,
+    "moved_fraction": 0.5472916960716248,
+    "null_proposal_fraction": 0.0,
+    "invalid_proposal_fraction": 0.4445703327655792,
+    "mh_rejected_fraction": 0.00813802145421505,
+    "chains_changed_fraction": 0.99609375
+  },
+  "final_params_sha256": "ea8003c39a307621f316dc59964edc2b83699996c5990bed6a751e3d65c02015"
+}

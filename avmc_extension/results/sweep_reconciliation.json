@@ -1,0 +1,132 @@
+{
+  "stated_total": 382,
+  "stated_categories": {
+    "controls": 36,
+    "perturb": 264,
+    "followup": 86
+  },
+  "stated_category_sum": 386,
+  "planned_counts": {
+    "controls": 36,
+    "perturb": 264,
+    "followup": 94
+  },
+  "planned_total_with_overlap": 394,
+  "planned_unique_names": 386,
+  "perturb_followup_name_overlap": [
+    "lr_x10_U1_s81",
+    "lr_x10_U1_s91",
+    "lr_x10_U3.3_s81",
+    "lr_x10_U3.3_s91",
+    "lr_x10_U32_s81",
+    "lr_x10_U32_s91",
+    "lr_x10_U8_s81",
+    "lr_x10_U8_s91"
+  ],
+  "controls_followup_name_overlap": [],
+  "followup_unique_after_overlap": 86,
+  "archive_run_dirs": 386,
+  "csv_rows": 386,
+  "csv_duplicate_names": 0,
+  "csv_equals_archive": true,
+  "results_jsonl_lines": 402,
+  "results_jsonl_unique_names": 386,
+  "results_jsonl_repeated_names": {
+    "no_layernorm_U1_s81": 2,
+    "no_layernorm_U1_s91": 2,
+    "no_layernorm_U3.3_s81": 2,
+    "no_layernorm_U3.3_s91": 2,
+    "no_layernorm_U8_s81": 2,
+    "no_layernorm_U32_s81": 2,
+    "no_layernorm_U8_s91": 2,
+    "no_layernorm_U32_s91": 2,
+    "embed_continuous_U1_s81": 2,
+    "embed_continuous_U1_s91": 2,
+    "embed_continuous_U3.3_s81": 2,
+    "embed_continuous_U3.3_s91": 2,
+    "embed_continuous_U8_s81": 2,
+    "embed_continuous_U32_s81": 2,
+    "embed_continuous_U8_s91": 2,
+    "embed_continuous_U32_s91": 2
+  },
+  "harness_errors": [
+    "no_layernorm_U1_s81",
+    "no_layernorm_U1_s91",
+    "no_layernorm_U3.3_s81",
+    "no_layernorm_U3.3_s91",
+    "no_layernorm_U8_s81",
+    "no_layernorm_U32_s81",
+    "no_layernorm_U8_s91",
+    "no_layernorm_U32_s91",
+    "embed_continuous_U1_s81",
+    "embed_continuous_U1_s91",
+    "embed_continuous_U3.3_s81",
+    "embed_continuous_U3.3_s91",
+    "embed_continuous_U8_s81",
+    "embed_continuous_U32_s81",
+    "embed_continuous_U8_s91",
+    "embed_continuous_U32_s91",
+    "lr_x10_U16_s91",
+    "lr_x10_L4_U32_s91",
+    "lr_x10_L8_U32_s81",
+    "lr_x10_L8_U32_s91"
+  ],
+  "unique_config_hashes": 378,
+  "duplicate_config_groups": {
+    "6e5cd4f529b93532da191e836c18f8dda1a42f0dfb6c869faf3e906a1c45b4a7": [
+      "ctl_L6_U1_s81",
+      "default_U1_s81"
+    ],
+    "0571412b0cf6f8395c5f0868c87214bd6303d7bda8393a25959dda1a21945fe4": [
+      "ctl_L6_U1_s91",
+      "default_U1_s91"
+    ],
+    "810b1bd30b6ca26c386b6a7ecb3adc4f1b46e21d2628abe79b1b7d162c394709": [
+      "ctl_L6_U3.3_s81",
+      "default_U3.3_s81"
+    ],
+    "5d189a8bb4c615ce760ca27dcafb73b8892074fbcb7945448061905e746272c9": [
+      "ctl_L6_U3.3_s91",
+      "default_U3.3_s91"
+    ],
+    "3af79e3ae898fa3e9189d8a772c72308d983acc0582ec51b86979322c34250f9": [
+      "ctl_L6_U32_s81",
+      "default_U32_s81"
+    ],
+    "4c8db4eac3f4c467ee90046418f52fe1341c4158aaf68f49c567f6850438997c": [
+      "ctl_L6_U32_s91",
+      "default_U32_s91"
+    ],
+    "b1cc8ebfcd3fd73e65238f224214085afee266775aab9f6751e3ea1120638777": [
+      "ctl_L6_U8_s81",
+      "default_U8_s81"
+    ],
+    "f275aefb084ed00d76265f78d55987fe7b801cfbf051d84a3852135e7f5fd292": [
+      "ctl_L6_U8_s91",
+      "default_U8_s91"
+    ]
+  },
+  "audited_runs": 382,
+  "unaudited_runs": [
+    "lr_x10_L4_U32_s91",
+    "lr_x10_L8_U32_s81",
+    "lr_x10_L8_U32_s91",
+    "lr_x10_U16_s91"
+  ],
+  "mechanism_counts": {
+    "none_detected": 234,
+    "F1": 75,
+    "undertraining_step_limiter": 11,
+    "F6": 4,
+    "F7": 8,
+    "above_trial_bound_unclassified": 2,
+    "undertraining_low_lr": 8,
+    "F2": 7,
+    "F5": 16,
+    "F4": 10,
+    "frozen_or_zero_update": 3,
+    "F3": 8
+  },
+  "classification_rule": "Candidate mechanism rule (first match): ridge_mode=zero & nonfinite_solve -> F3; nonfinite_local or local_abs_max>1e6 or param_norm>1e4 with lr>=0.03 -> F2; param_scale<1 & HUGE_STEP -> F4; (out_init_std>0.1 or param_scale>1) -> F5; key_reuse!=none or center=False or chains>=128 at U>=24 without NaN -> F7 (concealment candidate); energy_sd_floor or norm_cap set & ABOVE_TRIAL_BOUND -> F6 if U>=16 else undertraining_step_limiter; lr<0.01 & ABOVE_TRIAL_BOUND -> undertraining_low_lr; nonfinite_solve & train_distinct_min<=2 -> F1; remaining NONFINITE -> unclassified_nonfinite; ABOVE_TRIAL_BOUND -> above_trial_bound_unclassified; ZERO_UPDATE or EVAL_CHAINS_FROZEN -> frozen_or_zero_update; else none_detected. Labels are heuristic; a high E_full at a short budget is not by itself a failure.",
+  "status_note": "All sweep cases are development/discovery evidence, not held-out validation."
+}

@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "pdf_rendered": true,
+  "figures": [
+    {
+      "pdf": "development_prediction_wording.pdf",
+      "pages": 1,
+      "embedded_truetype": true,
+      "png_size": [
+        2734,
+        1024
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "pdf": "healthy_control_preservation.pdf",
+      "pages": 1,
+      "embedded_truetype": true,
+      "png_size": [
+        2674,
+        934
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "pdf": "heldout_method_comparison.pdf",
+      "pages": 1,
+      "embedded_truetype": true,
+      "png_size": [
+        3094,
+        934
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    {
+      "pdf": "seed401_reviewer_comparison.pdf",
+      "pages": 1,
+      "embedded_truetype": true,
+      "png_size": [
+        3059,
+        1114
+      ],
+      "png_dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  ],
+  "rendered_pdf_visual_inspection": "All four final rendered PDFs inspected: no overlap, clipping, missing labels or glyph problems observed."
+}
